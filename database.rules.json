@@ -1,0 +1,40 @@
+{
+  "rules": {
+    "kbt_avis_globaux": {
+      ".read": true,
+      "$id": {
+        ".write": "!data.exists()",
+        ".validate": "newData.hasChildren(['nom', 'note', 'commentaire', 'date']) && newData.child('nom').isString() && newData.child('nom').val().length <= 30 && newData.child('commentaire').isString() && newData.child('commentaire').val().length <= 200"
+      }
+    },
+    "kbt_reservations_payees": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "kbt_creneaux_en_attente": {
+      ".read": true,
+      "$date": {
+        "$id": {
+          ".write": "auth != null || !data.exists()",
+          ".validate": "newData.hasChildren(['slot', 'expire_at'])"
+        }
+      }
+    },
+    "kbt_reservations_temp": {
+      ".read": "auth != null",
+      ".write": true
+    },
+    "kbt_reservations_admin": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null || (!data.exists() && newData.child('statut').val() === 'a_verifier')"
+      }
+    },
+    "kbt_fitness_abonnements": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null || (!data.exists() && newData.child('statut').val() === 'a_verifier')"
+      }
+    }
+  }
+}

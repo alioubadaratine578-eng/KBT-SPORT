@@ -13,6 +13,7 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 const database = firebase.database();
+const auth = firebase.auth();
 
 // ============================================
 // CONFIGURATION
@@ -21,9 +22,6 @@ const WAVE_LINK = "https://pay.wave.com/m/M_sn_BGrpfVLX6coi/c/sn/";
 const OM_LINK = "tel:%23144%2339%23619506%23";
 const VALIDATION_DELAY_MS = 30 * 60 * 1000;
 
-// CODES ADMIN
-const ADMIN_PASSWORD_TERRAIN = "KBT2026";
-const ADMIN_PASSWORD_FITNESS = "KBTFIT2026";
 
 // ============================================
 // CRÉNEAUX BLOQUÉS
@@ -149,13 +147,14 @@ function dateLocaleISO(date = new Date()) {
     return `${annee}-${mois}-${jour}`;
 }
 
+// Créneaux en attente, lisibles publiquement (aucune donnée personnelle) : { date: { resId: { slot, expire_at } } }
+let creneauxEnAttente = {};
+
 function getCreneauxPending(dateStr) {
     const now = Date.now();
     const pending = [];
-    reservationsAdmin.forEach((r) => {
-        if (r.date === dateStr && r.statut === 'a_verifier' && r.expire_at && r.expire_at > now) {
-            r.slot.split(', ').forEach(s => pending.push(s.trim()));
-        }
+    Object.values(creneauxEnAttente[dateStr] || {}).forEach((c) => {
+        if (c.expire_at && c.expire_at > now) c.slot.split(', ').forEach(s => pending.push(s.trim()));
     });
     return pending;
 }
@@ -500,6 +499,7 @@ window.confirmerPaiement = async function () {
             expire_at: expire_at,
             confirmedAt: firebase.database.ServerValue.TIMESTAMP
         });
+        await database.ref(`kbt_creneaux_en_attente/${dateRes}/${res.id}`).set({ slot: res.slot, expire_at: expire_at });
         await database.ref(`kbt_reservations_temp/${res.id}`).remove();
 
         hideLoader();
@@ -529,7 +529,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (footerYear) footerYear.textContent = new Date().getFullYear();
 
     initialiserApplication();
-    chargerAbonnementsFitness();
     initialiserFormulaireFitness();
     initAdminTerrain();
     initAdminFitness();
@@ -546,16 +545,9 @@ function initialiserApplication() {
         genererCreneaux();
     });
 
-    database.ref('kbt_reservations_admin').on('value', (snapshot) => {
-        reservationsAdmin = [];
-        const data = snapshot.val();
-        if (data) {
-            Object.keys(data).forEach(key => {
-                reservationsAdmin.push({ firebaseKey: key, ...data[key] });
-            });
-        }
+    database.ref('kbt_creneaux_en_attente').on('value', (snapshot) => {
+        creneauxEnAttente = snapshot.val() || {};
         genererCreneaux();
-        if (isAdminTerrain) renderAdmin();
     });
 
     database.ref('kbt_avis_globaux').orderByChild('date').limitToLast(50).on('value', (snapshot) => {
@@ -568,7 +560,6 @@ function initialiserApplication() {
         renderAvis();
     });
 
-    setInterval(nettoyerReservationsExpirees, 30000);
 
     function genererCreneaux() {
         const slotsContainer = document.getElementById('slots-container');
@@ -735,17 +726,6 @@ function initialiserApplication() {
         };
     }
 
-    setInterval(() => {
-        const limite = Date.now() - 30 * 60 * 1000;
-        database.ref('kbt_reservations_temp').once('value').then((snap) => {
-            const data = snap.val() || {};
-            Object.keys(data).forEach((key) => {
-                if (data[key].createdAt && data[key].createdAt < limite) {
-                    database.ref(`kbt_reservations_temp/${key}`).remove();
-                }
-            });
-        });
-    }, 5 * 60 * 1000);
 
     document.addEventListener('click', function(e) {
         const target = e.target.closest('button.ripple');
@@ -757,6 +737,7 @@ function initialiserApplication() {
     });
 }
 
+// Appelée uniquement pour un administrateur connecté
 async function nettoyerReservationsExpirees() {
     const now = Date.now();
     const snap = await database.ref('kbt_reservations_admin').once('value');
@@ -765,6 +746,15 @@ async function nettoyerReservationsExpirees() {
         const r = data[key];
         if (r.statut === 'a_verifier' && r.expire_at && r.expire_at < now) {
             database.ref(`kbt_reservations_admin/${key}`).remove();
+            database.ref(`kbt_creneaux_en_attente/${r.date}/${key}`).remove();
+        }
+    });
+    const tempSnap = await database.ref('kbt_reservations_temp').once('value');
+    const temps = tempSnap.val() || {};
+    const limite = now - 30 * 60 * 1000;
+    Object.keys(temps).forEach((key) => {
+        if (temps[key].createdAt && temps[key].createdAt < limite) {
+            database.ref(`kbt_reservations_temp/${key}`).remove();
         }
     });
 }
@@ -775,19 +765,15 @@ async function nettoyerReservationsExpirees() {
 function initAdminTerrain() {
     const btn = document.getElementById('btn-ouvrir-admin-terrain');
     if (!btn) return;
-    btn.onclick = () => {
-        const saisie = prompt("🔐 Code Admin Terrain :");
-        if (saisie === ADMIN_PASSWORD_TERRAIN) {
-            document.getElementById('admin-panel-terrain').style.display = 'block';
-            isAdminTerrain = true;
-            renderAdmin();
-            showToast("Bienvenue Admin Terrain ! ⚽", "success");
-            setTimeout(() => {
-                document.getElementById('admin-panel-terrain').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 150);
-        } else if (saisie !== null) {
-            showToast("Code incorrect", "error");
-        }
+    btn.onclick = async () => {
+        if (!(await demanderConnexionAdmin())) return;
+        document.getElementById('admin-panel-terrain').style.display = 'block';
+        isAdminTerrain = true;
+        renderAdmin();
+        showToast("Bienvenue Admin Terrain ! ⚽", "success");
+        setTimeout(() => {
+            document.getElementById('admin-panel-terrain').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 150);
     };
 }
 
@@ -802,21 +788,57 @@ window.fermerAdminTerrain = function () {
 function initAdminFitness() {
     const btn = document.getElementById('btn-ouvrir-admin-fitness');
     if (!btn) return;
-    btn.onclick = () => {
-        const saisie = prompt("🔐 Code Admin Fitness :");
-        if (saisie === ADMIN_PASSWORD_FITNESS) {
-            document.getElementById('admin-panel-fitness').style.display = 'block';
-            isAdminFitness = true;
-            renderAdminFitness();
-            showToast("Bienvenue Admin Fitness ! 💃", "success");
-            setTimeout(() => {
-                document.getElementById('admin-panel-fitness').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 150);
-        } else if (saisie !== null) {
-            showToast("Code incorrect", "error");
-        }
+    btn.onclick = async () => {
+        if (!(await demanderConnexionAdmin())) return;
+        document.getElementById('admin-panel-fitness').style.display = 'block';
+        isAdminFitness = true;
+        renderAdminFitness();
+        showToast("Bienvenue Admin Fitness ! 💃", "success");
+        setTimeout(() => {
+            document.getElementById('admin-panel-fitness').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 150);
     };
 }
+
+// ============================================
+// CONNEXION ADMIN (Firebase Authentication)
+// ============================================
+async function demanderConnexionAdmin() {
+    if (auth.currentUser) return true;
+    const email = prompt("Email administrateur :");
+    if (!email) return false;
+    const motDePasse = prompt("Mot de passe :");
+    if (!motDePasse) return false;
+    try {
+        await auth.signInWithEmailAndPassword(email.trim(), motDePasse);
+        return true;
+    } catch (err) {
+        showToast("Identifiants incorrects", "error");
+        return false;
+    }
+}
+
+function demarrerEcouteAdmin() {
+    database.ref('kbt_reservations_admin').on('value', (snapshot) => {
+        reservationsAdmin = [];
+        const data = snapshot.val();
+        if (data) Object.keys(data).forEach(key => reservationsAdmin.push({ firebaseKey: key, ...data[key] }));
+        if (isAdminTerrain) renderAdmin();
+    });
+    chargerAbonnementsFitness();
+}
+
+auth.onAuthStateChanged((user) => {
+    if (user) {
+        demarrerEcouteAdmin();
+        nettoyerReservationsExpirees();
+    } else {
+        database.ref('kbt_reservations_admin').off();
+        database.ref('kbt_fitness_abonnements').off();
+        reservationsAdmin = [];
+        abonnementsFitness = [];
+    }
+});
 
 window.fermerAdminFitness = function () {
     document.getElementById('admin-panel-fitness').style.display = 'none';
@@ -1138,6 +1160,7 @@ window.validerReservation = async function (key) {
     const nouvelles = [...new Set([...reserves, ...mesCreneaux])];
     await database.ref(`kbt_reservations_payees/${dateRes}`).set(nouvelles);
     await database.ref(`kbt_reservations_admin/${key}`).update({ statut: 'valide', expire_at: null, valideAt: firebase.database.ServerValue.TIMESTAMP });
+    await database.ref(`kbt_creneaux_en_attente/${res.date}/${key}`).remove();
     const phone = res.phone.startsWith("221") ? res.phone : "221" + res.phone;
     const msg = `*KBT SPORT - CONFIRMATION*%0A%0ABonjour ${res.name}, votre paiement a bien été reçu !%0AVotre réservation du ${res.date} sur le créneau *${res.slot}* (${res.equipeA} vs ${res.equipeB}) est validée. 👍`;
     window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
@@ -1147,7 +1170,9 @@ window.validerReservation = async function (key) {
 
 window.rejeterReservation = async function (key) {
     if (!confirm("Rejeter cette réservation ?")) return;
+    const res = reservationsAdmin.find(r => r.firebaseKey === key);
     await database.ref(`kbt_reservations_admin/${key}`).remove();
+    if (res) await database.ref(`kbt_creneaux_en_attente/${res.date}/${key}`).remove();
     showToast("Réservation rejetée.", "info");
 };
 
