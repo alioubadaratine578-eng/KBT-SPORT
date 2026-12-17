@@ -37,12 +37,14 @@ create table clients (
   unique (site_id, telephone)
 );
 
--- Terrains et salles
+-- Tout ce qui se réserve : terrains, salles, véhicules…
+-- Les champs propres à chaque type (ex : immatriculation d'un véhicule) vont dans « attributs »
 create table ressources (
   id uuid primary key default gen_random_uuid(),
   site_id uuid not null references sites(id) on delete cascade,
   nom text not null,
-  type text not null check (type in ('terrain', 'salle')),
+  type text not null check (type in ('terrain', 'salle', 'vehicule', 'autre')),
+  attributs jsonb not null default '{}'::jsonb,
   actif boolean not null default true
 );
 
