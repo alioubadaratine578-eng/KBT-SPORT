@@ -1,0 +1,15 @@
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { supabaseServer } from '@/lib/supabase/server';
+
+// Valider ou rejeter une réservation. Les règles d'accès vérifient que l'utilisateur est bien membre du site.
+export async function changerStatut(id: string, statut: 'valide' | 'rejete') {
+  const supabase = await supabaseServer();
+  const { error } = await supabase
+    .from('reservations')
+    .update({ statut, expire_at: null })
+    .eq('id', id);
+  if (error) throw new Error(error.message);
+  revalidatePath('/espace');
+}

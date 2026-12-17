@@ -1,0 +1,70 @@
+import { supabaseServer } from '@/lib/supabase/server';
+import { changerStatut } from './actions';
+
+const fmt = (iso: string) =>
+  new Date(iso).toLocaleString('fr-FR', { timeZone: 'Africa/Dakar', dateStyle: 'short', timeStyle: 'short' });
+
+export default async function PageEspace() {
+  const supabase = await supabaseServer();
+  const { data: reservations, error } = await supabase
+    .from('reservations')
+    .select('id, nom_client, telephone, debut, fin, statut, prix_total, acompte, mode_paiement, equipe_a, equipe_b, ressources(nom)')
+    .order('debut', { ascending: true });
+
+  if (error) {
+    return <main><p className="message-err">Erreur : {error.message}</p></main>;
+  }
+
+  return (
+    <main>
+      <h1>Espace personnel</h1>
+      <p style={{ color: 'var(--discret)' }}>Réservations du site, de la plus proche à la plus lointaine.</p>
+
+      <div className="carte">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Terrain</th>
+              <th>Client</th>
+              <th>Acompte</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(reservations ?? []).map((r: any) => (
+              <tr key={r.id}>
+                <td>{fmt(r.debut)}</td>
+                <td>{Array.isArray(r.ressources) ? r.ressources[0]?.nom : r.ressources?.nom}</td>
+                <td>
+                  {r.nom_client}<br />
+                  <small style={{ color: 'var(--discret)' }}>{r.telephone}</small>
+                  {r.equipe_a && <><br /><small>{r.equipe_a} vs {r.equipe_b}</small></>}
+                </td>
+                <td>
+                  {Number(r.acompte).toLocaleString('fr-FR')} F<br />
+                  <small style={{ color: 'var(--discret)' }}>{r.mode_paiement}</small>
+                </td>
+                <td><span className={`badge ${r.statut}`}>{r.statut}</span></td>
+                <td>
+                  {r.statut === 'en_attente' && (
+                    <>
+                      <form className="inline" action={changerStatut.bind(null, r.id, 'valide')}>
+                        <button type="submit">Valider</button>
+                      </form>{' '}
+                      <form className="inline" action={changerStatut.bind(null, r.id, 'rejete')}>
+                        <button type="submit" className="secondaire">Rejeter</button>
+                      </form>
+                    </>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {(reservations ?? []).length === 0 && <p style={{ color: 'var(--discret)' }}>Aucune réservation.</p>}
+      </div>
+    </main>
+  );
+}
