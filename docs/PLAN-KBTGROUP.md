@@ -13,6 +13,16 @@
 - Expiration automatique des réservations non payées (pg_cron, après 30 minutes).
 - Interface : site public (réservation) et espace personnel (tableau des réservations, clients, validation des paiements).
 
+## Phase 1b : location de voitures (prochaine)
+- Véhicules comme ressources réservables (`ressources.type = 'vehicule'`, détails dans `attributs` : immatriculation, marque, kilométrage).
+- Contrat de location, caution, état des lieux (départ et retour), kilométrage, retours en retard.
+- Réutilise le planning et les réservations de la phase 1 : un véhicule ne peut pas être loué deux fois sur la même période.
+
+## Phase 1c : élevage, ventes
+- Animaux (identifiant, espèce, date de naissance, état), lots et ventes.
+- Factures de vente et historique par client.
+- Le suivi sanitaire, l'alimentation et la production viendront après les ventes.
+
 ## Phase 2 : finances
 - Encaissements (acomptes, paiements, espèces) et dépenses, par site.
 - Tableau de bord de rentabilité, consolidé pour le groupe.
