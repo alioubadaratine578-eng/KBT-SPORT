@@ -1,0 +1,122 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { supabaseBrowser } from '@/lib/supabase/browser';
+
+const SITE = process.env.NEXT_PUBLIC_SITE_ID as string;
+
+type Formule = {
+  id: string;
+  type: 'abonnement' | 'seance';
+  libelle: string;
+  frais_inscription: number;
+  prix_periodique: number;
+};
+
+const fcfa = (n: number) => n.toLocaleString('fr-FR') + ' FCFA';
+
+export default function PageSalle() {
+  const supabase = supabaseBrowser();
+
+  const [formules, setFormules] = useState<Formule[]>([]);
+  const [formuleId, setFormuleId] = useState('');
+  const [nom, setNom] = useState('');
+  const [tel, setTel] = useState('');
+  const [mode, setMode] = useState<'wave' | 'orange_money'>('wave');
+  const [message, setMessage] = useState('');
+  const [erreur, setErreur] = useState('');
+  const [envoi, setEnvoi] = useState(false);
+
+  useEffect(() => {
+    supabase
+      .from('formules_salle')
+      .select('id, type, libelle, frais_inscription, prix_periodique')
+      .eq('site_id', SITE)
+      .eq('actif', true)
+      .order('frais_inscription')
+      .then(({ data }) => {
+        const liste = (data ?? []) as Formule[];
+        setFormules(liste);
+        if (liste[0]) setFormuleId(liste[0].id);
+      });
+  }, []);
+
+  const formule = formules.find((f) => f.id === formuleId);
+
+  async function envoyer(e: React.FormEvent) {
+    e.preventDefault();
+    setErreur('');
+    setMessage('');
+    if (!formule) return setErreur('Choisis une formule.');
+    setEnvoi(true);
+    const { error } = await supabase.rpc('creer_inscription_salle', {
+      p_site: SITE,
+      p_formule: formule.id,
+      p_nom: nom,
+      p_telephone: tel,
+      p_mode: mode,
+    });
+    setEnvoi(false);
+    if (error) return setErreur(error.message);
+    setMessage(
+      `Demande enregistrée. Envoie les frais d'inscription de ${fcfa(formule.frais_inscription)} par ${
+        mode === 'wave' ? 'Wave' : 'Orange Money'
+      }. Ton inscription sera confirmée après vérification du paiement.`
+    );
+    setNom('');
+    setTel('');
+  }
+
+  return (
+    <main>
+      <h1>KBT SPORT</h1>
+      <p style={{ color: 'var(--discret)' }}>Inscription à la salle de sport.</p>
+
+      <form onSubmit={envoyer} className="carte">
+        <h2>1. Choisissez votre formule</h2>
+        {formules.map((f) => (
+          <label key={f.id} className={`creneau ${formuleId === f.id ? 'choisi' : ''}`}
+            style={{ display: 'block', cursor: 'pointer', marginBottom: 10 }}>
+            <input
+              type="radio"
+              name="formule"
+              value={f.id}
+              checked={formuleId === f.id}
+              onChange={() => setFormuleId(f.id)}
+              style={{ marginRight: 8 }}
+            />
+            <strong>{f.libelle}</strong>
+            <div style={{ fontSize: 14, color: 'var(--discret)', marginTop: 4 }}>
+              Inscription : {fcfa(f.frais_inscription)} —{' '}
+              {f.type === 'abonnement'
+                ? `puis ${fcfa(f.prix_periodique)} par mois`
+                : `puis ${fcfa(f.prix_periodique)} par séance`}
+            </div>
+          </label>
+        ))}
+
+        <h2 style={{ marginTop: 20 }}>2. Vos informations</h2>
+        <label>Nom complet</label>
+        <input value={nom} onChange={(e) => setNom(e.target.value)} required />
+        <label>Numéro WhatsApp</label>
+        <input type="tel" value={tel} onChange={(e) => setTel(e.target.value)} required />
+        <label>Mode de paiement des frais d'inscription</label>
+        <select value={mode} onChange={(e) => setMode(e.target.value as 'wave' | 'orange_money')}>
+          <option value="wave">Wave</option>
+          <option value="orange_money">Orange Money</option>
+        </select>
+
+        <div className="carte" style={{ marginTop: 16 }}>
+          <div>À payer maintenant : <strong>{fcfa(formule?.frais_inscription ?? 0)}</strong></div>
+        </div>
+
+        <button type="submit" disabled={envoi || !formule}>
+          {envoi ? 'Envoi…' : "M'inscrire"}
+        </button>
+
+        {erreur && <p className="message-err">{erreur}</p>}
+        {message && <p className="message-ok">{message}</p>}
+      </form>
+    </main>
+  );
+}
