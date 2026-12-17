@@ -1,0 +1,48 @@
+:root {
+  --or: #ffc93c;
+  --fond: #0a0b0f;
+  --carte: #14161c;
+  --bordure: #2d3039;
+  --texte: #f5f7fa;
+  --discret: #8a94a6;
+  --vert: #35d07f;
+  --rouge: #ff5b5b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.5;
+  padding: 16px;
+}
+main { max-width: 760px; margin: 0 auto; }
+h1 { color: var(--or); font-size: 1.8rem; margin: 8px 0 4px; }
+h2 { color: var(--or); font-size: 1.2rem; }
+.carte { background: var(--carte); border: 1px solid var(--bordure); border-radius: 12px; padding: 18px; margin: 14px 0; }
+label { display: block; font-weight: 600; color: var(--or); font-size: 0.9rem; margin: 12px 0 6px; }
+input, select {
+  width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--bordure);
+  background: #1c1f28; color: var(--texte); font-size: 1rem;
+}
+button {
+  padding: 12px 18px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer;
+  background: var(--or); color: #0a0b0f; font-size: 1rem; margin-top: 14px;
+}
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+button.secondaire { background: transparent; color: var(--discret); border: 1px solid var(--bordure); }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-top: 8px; }
+.creneau { margin: 0; padding: 10px 6px; font-size: 0.85rem; background: #1c1f28; color: var(--texte); border: 1px solid var(--bordure); }
+.creneau.choisi { background: var(--or); color: #0a0b0f; }
+.creneau.occupe { opacity: 0.35; text-decoration: line-through; }
+.message-ok { color: var(--vert); font-weight: 600; }
+.message-err { color: var(--rouge); font-weight: 600; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--bordure); vertical-align: top; }
+th { color: var(--or); }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; }
+.badge.en_attente { background: #3a2f00; color: var(--or); }
+.badge.valide { background: #0f3324; color: var(--vert); }
+.badge.rejete, .badge.annule { background: #3a1212; color: var(--rouge); }
+form.inline { display: inline; }
