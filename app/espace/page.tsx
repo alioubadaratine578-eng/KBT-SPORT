@@ -1,5 +1,6 @@
 import { supabaseServer } from '@/lib/supabase/server';
 import { changerStatut, changerStatutInscription } from './actions';
+import FormulaireAction from './FormulaireAction';
 
 const fmt = (iso: string) =>
   new Date(iso).toLocaleString('fr-FR', { timeZone: 'Africa/Dakar', dateStyle: 'short', timeStyle: 'short' });
@@ -55,12 +56,8 @@ export default async function PageEspace() {
                 <td>
                   {r.statut === 'en_attente' && (
                     <>
-                      <form className="inline" action={changerStatut.bind(null, r.id, 'valide')}>
-                        <button type="submit">Valider</button>
-                      </form>{' '}
-                      <form className="inline" action={changerStatut.bind(null, r.id, 'rejete')}>
-                        <button type="submit" className="secondaire">Rejeter</button>
-                      </form>
+                      <FormulaireAction action={changerStatut.bind(null, r.id, 'valide')} libelle="Valider" />{' '}
+                      <FormulaireAction action={changerStatut.bind(null, r.id, 'rejete')} libelle="Rejeter" secondaire />
                     </>
                   )}
                 </td>
@@ -103,12 +100,8 @@ export default async function PageEspace() {
                 <td>
                   {i.statut === 'en_attente' && (
                     <>
-                      <form className="inline" action={changerStatutInscription.bind(null, i.id, 'valide')}>
-                        <button type="submit">Valider</button>
-                      </form>{' '}
-                      <form className="inline" action={changerStatutInscription.bind(null, i.id, 'rejete')}>
-                        <button type="submit" className="secondaire">Rejeter</button>
-                      </form>
+                      <FormulaireAction action={changerStatutInscription.bind(null, i.id, 'valide')} libelle="Valider" />{' '}
+                      <FormulaireAction action={changerStatutInscription.bind(null, i.id, 'rejete')} libelle="Rejeter" secondaire />
                     </>
                   )}
                 </td>
