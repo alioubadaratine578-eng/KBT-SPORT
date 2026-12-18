@@ -13,3 +13,14 @@ export async function changerStatut(id: string, statut: 'valide' | 'rejete') {
   if (error) throw new Error(error.message);
   revalidatePath('/espace');
 }
+
+// Valider ou rejeter une inscription à la salle de sport.
+export async function changerStatutInscription(id: string, statut: 'valide' | 'rejete') {
+  const supabase = await supabaseServer();
+  const { error } = await supabase
+    .from('inscriptions_salle')
+    .update({ statut })
+    .eq('id', id);
+  if (error) throw new Error(error.message);
+  revalidatePath('/espace');
+}
