@@ -1,5 +1,5 @@
 import { supabaseServer } from '@/lib/supabase/server';
-import { changerStatut } from './actions';
+import { changerStatut, changerStatutInscription } from './actions';
 
 const fmt = (iso: string) =>
   new Date(iso).toLocaleString('fr-FR', { timeZone: 'Africa/Dakar', dateStyle: 'short', timeStyle: 'short' });
@@ -11,8 +11,13 @@ export default async function PageEspace() {
     .select('id, nom_client, telephone, debut, fin, statut, prix_total, acompte, mode_paiement, equipe_a, equipe_b, ressources(nom)')
     .order('debut', { ascending: true });
 
-  if (error) {
-    return <main><p className="message-err">Erreur : {error.message}</p></main>;
+  const { data: inscriptions, error: errInscriptions } = await supabase
+    .from('inscriptions_salle')
+    .select('id, nom_client, telephone, mode_paiement, montant_inscription, statut, created_at, formules_salle(libelle)')
+    .order('created_at', { ascending: false });
+
+  if (error || errInscriptions) {
+    return <main><p className="message-err">Erreur : {error?.message ?? errInscriptions?.message}</p></main>;
   }
 
   return (
@@ -64,6 +69,54 @@ export default async function PageEspace() {
           </tbody>
         </table>
         {(reservations ?? []).length === 0 && <p style={{ color: 'var(--discret)' }}>Aucune réservation.</p>}
+      </div>
+
+      <h2 style={{ marginTop: '2rem' }}>Inscriptions à la salle</h2>
+      <p style={{ color: 'var(--discret)' }}>Inscriptions reçues depuis la page salle, les plus récentes en premier.</p>
+
+      <div className="carte">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Formule</th>
+              <th>Client</th>
+              <th>Inscription</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(inscriptions ?? []).map((i: any) => (
+              <tr key={i.id}>
+                <td>{fmt(i.created_at)}</td>
+                <td>{Array.isArray(i.formules_salle) ? i.formules_salle[0]?.libelle : i.formules_salle?.libelle}</td>
+                <td>
+                  {i.nom_client}<br />
+                  <small style={{ color: 'var(--discret)' }}>{i.telephone}</small>
+                </td>
+                <td>
+                  {Number(i.montant_inscription).toLocaleString('fr-FR')} F<br />
+                  <small style={{ color: 'var(--discret)' }}>{i.mode_paiement}</small>
+                </td>
+                <td><span className={`badge ${i.statut}`}>{i.statut}</span></td>
+                <td>
+                  {i.statut === 'en_attente' && (
+                    <>
+                      <form className="inline" action={changerStatutInscription.bind(null, i.id, 'valide')}>
+                        <button type="submit">Valider</button>
+                      </form>{' '}
+                      <form className="inline" action={changerStatutInscription.bind(null, i.id, 'rejete')}>
+                        <button type="submit" className="secondaire">Rejeter</button>
+                      </form>
+                    </>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {(inscriptions ?? []).length === 0 && <p style={{ color: 'var(--discret)' }}>Aucune inscription.</p>}
       </div>
     </main>
   );
