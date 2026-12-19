@@ -1,0 +1,120 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { supabaseBrowser } from '@/lib/supabase/browser';
+
+const SITE = process.env.NEXT_PUBLIC_SITE_ID as string;
+
+type Vehicule = {
+  id: string;
+  nom: string;
+  attributs: { categorie?: string; photo?: string } | null;
+  prix_forfait: number | null;
+};
+
+const fcfa = (n: number) => n.toLocaleString('fr-FR') + ' FCFA';
+
+export default function PageTransport() {
+  const supabase = supabaseBrowser();
+
+  const [vehicules, setVehicules] = useState<Vehicule[]>([]);
+  const [choisi, setChoisi] = useState<Vehicule | null>(null);
+  const [nom, setNom] = useState('');
+  const [tel, setTel] = useState('');
+  const [debut, setDebut] = useState('');
+  const [fin, setFin] = useState('');
+  const [message, setMessage] = useState('');
+  const [erreur, setErreur] = useState('');
+  const [envoi, setEnvoi] = useState(false);
+  const [confirme, setConfirme] = useState(false);
+
+  useEffect(() => {
+    supabase
+      .from('ressources')
+      .select('id, nom, attributs, prix_forfait')
+      .eq('site_id', SITE)
+      .eq('type', 'vehicule')
+      .eq('actif', true)
+      .then(({ data, error }) => {
+        if (error) setErreur('Impossible de charger les camions : ' + error.message);
+        else setVehicules((data as Vehicule[]) ?? []);
+      });
+  }, []);
+
+  async function envoyer(e: React.FormEvent) {
+    e.preventDefault();
+    if (!choisi) return;
+    setErreur('');
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      setErreur('Pas de connexion internet. Vérifiez votre connexion puis réessayez.');
+      return;
+    }
+    setEnvoi(true);
+    const { error } = await supabase.rpc('creer_demande_location', {
+      p_site: SITE,
+      p_ressource: choisi.id,
+      p_nom: nom,
+      p_telephone: tel,
+      p_date_debut: debut,
+      p_date_fin: fin,
+      p_message: message,
+    });
+    setEnvoi(false);
+    if (error) {
+      setErreur(error.message);
+      return;
+    }
+    setConfirme(true);
+  }
+
+  if (confirme) {
+    return (
+      <main>
+        <h1>Demande envoyée</h1>
+        <p>Merci {nom}. Le gérant vous contactera sur WhatsApp au {tel} pour confirmer la location.</p>
+      </main>
+    );
+  }
+
+  return (
+    <main>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <img src="/logos/secteur-transport-bleu.png" alt="KBT Transport" style={{ height: 72, background: '#fff', borderRadius: 12, padding: 4 }} />
+        <h1>Location de camions</h1>
+      </div>
+      <p style={{ color: 'var(--discret)' }}>Choisissez un camion, puis envoyez votre demande. Le paiement se fait avec le gérant.</p>
+
+      {vehicules.map((v) => (
+        <div key={v.id} className="carte" style={{ marginBottom: 12 }}>
+          {v.attributs?.photo ? (
+            <img src={v.attributs.photo} alt={v.nom} style={{ width: '100%', borderRadius: 8, marginBottom: 8 }} />
+          ) : (
+            <div style={{ height: 120, borderRadius: 8, background: 'var(--discret)', opacity: 0.2, marginBottom: 8 }} />
+          )}
+          <h2 style={{ margin: '4px 0' }}>{v.nom}</h2>
+          <p style={{ margin: '4px 0', color: 'var(--discret)' }}>
+            {v.prix_forfait != null ? 'Forfait : ' + fcfa(v.prix_forfait) : 'Forfait : prix à venir'}
+          </p>
+          <button type="button" onClick={() => { setChoisi(v); setErreur(''); }}>
+            Réserver
+          </button>
+        </div>
+      ))}
+      {vehicules.length === 0 && !erreur && <p style={{ color: 'var(--discret)' }}>Aucun camion disponible.</p>}
+
+      {choisi && (
+        <form onSubmit={envoyer} className="carte" style={{ marginTop: 16 }}>
+          <h2>Demande pour {choisi.nom}</h2>
+          <label>Nom complet<input value={nom} onChange={(e) => setNom(e.target.value)} required /></label>
+          <label>Numéro WhatsApp<input value={tel} onChange={(e) => setTel(e.target.value)} required /></label>
+          <label>Date de début<input type="date" value={debut} onChange={(e) => setDebut(e.target.value)} required /></label>
+          <label>Date de fin<input type="date" value={fin} onChange={(e) => setFin(e.target.value)} required /></label>
+          <label>Message (facultatif)<textarea value={message} onChange={(e) => setMessage(e.target.value)} rows={3} /></label>
+          <button type="submit" disabled={envoi}>{envoi ? 'Envoi...' : 'Envoyer la demande'}</button>
+          {erreur && <p className="message-err" role="alert">{erreur}</p>}
+        </form>
+      )}
+      {!choisi && erreur && <p className="message-err" role="alert">{erreur}</p>}
+    </main>
+  );
+}

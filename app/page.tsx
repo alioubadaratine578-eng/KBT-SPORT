@@ -41,8 +41,8 @@ const fcfa = (n: number) => n.toLocaleString('fr-FR') + ' FCFA';
 // Secteurs du groupe, affichés en bande sur la page d'accueil
 const SECTEURS = [
   { nom: 'Sports', logo: '/logos/secteur-sports-bleu.png' },
-  { nom: 'Fitness Club', logo: '/logos/secteur-fitness-bleu.png' },
-  { nom: 'Transport', logo: '/logos/secteur-transport-bleu.png' },
+  { nom: 'Fitness Club', logo: '/logos/secteur-fitness-bleu.png', href: '/salle' },
+  { nom: 'Transport', logo: '/logos/secteur-transport-bleu.png', href: '/transport' },
   { nom: 'Logistics', logo: '/logos/secteur-logistics-bleu.png' },
   { nom: 'Commerce', logo: '/logos/secteur-commerce-bleu.png' },
 ];
@@ -152,16 +152,21 @@ export default function PageReservation() {
         <h1>KBT SPORT</h1>
       </div>
       <section style={{ display: 'flex', flexWrap: 'wrap', gap: 12, margin: '16px 0 24px' }}>
-        {SECTEURS.map((s) => (
-          <div key={s.nom} style={{ textAlign: 'center', width: 100 }}>
+        {SECTEURS.map((s) => {
+          const image = (
             <img
               src={s.logo}
               alt={`KBT ${s.nom}`}
               style={{ height: 90, width: 90, objectFit: 'contain', background: '#fff', borderRadius: 12, padding: 4 }}
             />
-            <div style={{ fontSize: 12, marginTop: 4, color: 'var(--discret)' }}>{s.nom}</div>
-          </div>
-        ))}
+          );
+          return (
+            <div key={s.nom} style={{ textAlign: 'center', width: 100 }}>
+              {s.href ? <a href={s.href}>{image}</a> : image}
+              <div style={{ fontSize: 12, marginTop: 4, color: 'var(--discret)' }}>{s.nom}</div>
+            </div>
+          );
+        })}
       </section>
       <p style={{ color: 'var(--discret)' }}>Réservez votre terrain en ligne.</p>
 
