@@ -26,6 +26,12 @@ const STYLE_MENU = `
   padding: 6px 4px; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s;
 }
 .menu-haut a:hover { color: #ffc93c; border-bottom-color: #ffc93c; }
+.bouton-whatsapp {
+  position: fixed; right: 18px; bottom: 18px; z-index: 45;
+  background: #25d366; color: #fff; font-weight: 700; text-decoration: none;
+  padding: 12px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.bouton-whatsapp:hover { transform: translateY(-2px); }
 `;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -33,6 +39,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="fr">
       <body>
         <style>{STYLE_MENU}</style>
+        <a
+          href="https://wa.me/221756418077"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bouton-whatsapp"
+          aria-label="Nous écrire sur WhatsApp"
+        >
+          WhatsApp
+        </a>
         <nav className="menu-haut">
           {LIENS.map((l) => (
             <a key={l.href} href={l.href}>{l.libelle}</a>

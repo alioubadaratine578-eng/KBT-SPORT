@@ -1,4 +1,82 @@
-// Page du secteur élevage (Bergeries KBT). Les produits seront ajoutés plus tard.
+// Page du secteur élevage (KBT Élevage) : animaux regroupés par type, avec bouton Commander.
+
+const WHATSAPP = '221756418077';
+
+type Photo = { src: string; legende?: string };
+type Categorie = { titre: string; animal: string; photos: Photo[] };
+type Groupe = { titre: string; categories: Categorie[] };
+
+const GROUPES: Groupe[] = [
+  {
+    titre: 'Ovins',
+    categories: [
+      {
+        titre: 'Moutons femelles',
+        animal: 'mouton femelle',
+        photos: [1, 2, 3].map((n) => ({ src: `/elevage/femelle-${n}.jpg` })),
+      },
+      {
+        titre: 'Moutons mâles',
+        animal: 'mouton mâle',
+        photos: [1, 2, 3].map((n) => ({ src: `/elevage/belier-${n}.jpg` })),
+      },
+      {
+        titre: 'Moutons Ossawatt mâles',
+        animal: 'mouton Ossawatt mâle',
+        photos: [1, 2, 3].map((n) => ({ src: `/elevage/ossawatt-male-${n}.jpg` })),
+      },
+    ],
+  },
+  {
+    titre: 'Volailles',
+    categories: [
+      {
+        titre: 'Coqs',
+        animal: 'coq',
+        photos: [
+          { src: '/elevage/coq-noir.jpg', legende: 'Coq noir' },
+          { src: '/elevage/coq-peint.jpg', legende: 'Coq aux plumes colorées' },
+          { src: '/elevage/coq-et-poule.jpg', legende: 'Coq et poule' },
+        ],
+      },
+      {
+        titre: 'Poulets',
+        animal: 'poulet',
+        photos: [
+          { src: '/elevage/poule-tachetee.jpg', legende: 'Poule tachetée noire et blanche' },
+          { src: '/elevage/poulet-blanc.jpg', legende: 'Poulet blanc' },
+          { src: '/elevage/poulets-blancs.jpg', legende: 'Poulets blancs' },
+        ],
+      },
+      {
+        titre: 'Pigeons',
+        animal: 'pigeon',
+        photos: [1, 2, 3, 4, 5, 6].map((n) => ({ src: `/elevage/pigeon-${n}.jpg` })),
+      },
+    ],
+  },
+  {
+    titre: 'Lapins',
+    categories: [
+      {
+        titre: 'Lapins domestiques',
+        animal: 'lapin',
+        photos: [
+          { src: '/elevage/lapin-noir-blanc.jpg', legende: 'Lapin noir et blanc' },
+          { src: '/elevage/lapin-angora.jpg', legende: 'Lapin angora' },
+          { src: '/elevage/lapin-noir.jpg', legende: 'Lapin noir' },
+        ],
+      },
+    ],
+  },
+];
+
+function lienCommande(animal: string) {
+  const texte = encodeURIComponent(`Bonjour, je souhaite commander un ${animal} chez KBT Élevage.`);
+  return `https://wa.me/${WHATSAPP}?text=${texte}`;
+}
+
+const grille = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 12 } as const;
 
 export default function PageElevage() {
   return (
@@ -17,102 +95,44 @@ export default function PageElevage() {
         <p style={{ color: 'var(--discret)' }}>
           Optez pour la qualité et l’expérience au service de vos élevages.
         </p>
-        <p style={{ color: 'var(--discret)' }}>Le catalogue des animaux sera bientôt disponible sur cette page.</p>
       </section>
 
-      <section style={{ marginTop: 24 }}>
-        <h2>Les moutons femelles</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 12 }}>
-          {[1, 2, 3].map((n) => (
-            <figure key={n} className="carte" style={{ margin: 0 }}>
-              <img src={`/elevage/femelle-${n}.jpg`} alt={`Mouton femelle ${n}`} style={{ width: '100%', borderRadius: 8 }} />
-            </figure>
+      {GROUPES.map((groupe) => (
+        <section key={groupe.titre} style={{ marginTop: 32 }}>
+          <h2 style={{ borderBottom: '2px solid #ffc93c', paddingBottom: 6 }}>{groupe.titre}</h2>
+
+          {groupe.categories.map((cat) => (
+            <div key={cat.titre} style={{ marginTop: 20 }}>
+              <h3>{cat.titre}</h3>
+              <div style={grille}>
+                {cat.photos.map((p) => (
+                  <figure key={p.src} className="carte" style={{ margin: 0, display: 'flex', flexDirection: 'column' }}>
+                    <img
+                      src={p.src}
+                      alt={p.legende ?? cat.titre}
+                      style={{ width: '100%', borderRadius: 8, background: '#fff' }}
+                    />
+                    {p.legende && (
+                      <figcaption style={{ marginTop: 8, color: 'var(--discret)' }}>{p.legende}</figcaption>
+                    )}
+                    <a
+                      href={lienCommande(cat.animal)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        marginTop: 10, textAlign: 'center', background: '#ffc93c', color: '#0b0f1a',
+                        padding: '10px 12px', borderRadius: 10, fontWeight: 700, textDecoration: 'none',
+                      }}
+                    >
+                      Commander
+                    </a>
+                  </figure>
+                ))}
+              </div>
+            </div>
           ))}
-        </div>
-      </section>
-
-      <section style={{ marginTop: 24 }}>
-        <h2>Mouton Ossawatt mâles</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 12 }}>
-          {[1, 2, 3].map((n) => (
-            <figure key={n} className="carte" style={{ margin: 0 }}>
-              <img src={`/elevage/ossawatt-male-${n}.jpg`} alt={`Mouton Ossawatt mâle ${n}`} style={{ width: '100%', borderRadius: 8 }} />
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <section style={{ marginTop: 24 }}>
-        <h2>Les moutons mâles</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 12 }}>
-          {[1, 2, 3].map((n) => (
-            <figure key={n} className="carte" style={{ margin: 0 }}>
-              <img src={`/elevage/belier-${n}.jpg`} alt={`Mouton mâle ${n}`} style={{ width: '100%', borderRadius: 8 }} />
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <section style={{ marginTop: 24 }}>
-        <h2>Les pigeons : différentes races</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 12 }}>
-          {[1, 2, 3, 4, 5, 6].map((n) => (
-            <figure key={n} className="carte" style={{ margin: 0 }}>
-              <img src={`/elevage/pigeon-${n}.jpg`} alt={`Pigeon, race ${n}`} style={{ width: '100%', borderRadius: 8 }} />
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <section style={{ marginTop: 24 }}>
-        <h2>Les coqs</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 12 }}>
-          <figure className="carte" style={{ margin: 0 }}>
-            <img src="/elevage/coq-noir.jpg" alt="Coq noir" style={{ width: '100%', borderRadius: 8, background: '#fff' }} />
-            <figcaption style={{ marginTop: 8, color: 'var(--discret)' }}>Coq noir</figcaption>
-          </figure>
-          <figure className="carte" style={{ margin: 0 }}>
-            <img src="/elevage/coq-peint.jpg" alt="Coq aux plumes colorées" style={{ width: '100%', borderRadius: 8 }} />
-            <figcaption style={{ marginTop: 8, color: 'var(--discret)' }}>Coq aux plumes colorées</figcaption>
-          </figure>
-          <figure className="carte" style={{ margin: 0 }}>
-            <img src="/elevage/coq-et-poule.jpg" alt="Coq et poule" style={{ width: '100%', borderRadius: 8 }} />
-            <figcaption style={{ marginTop: 8, color: 'var(--discret)' }}>Coq et poule</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section style={{ marginTop: 24 }}>
-        <h2>Les poulets</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 12 }}>
-          {[
-            { src: '/elevage/poule-tachetee.jpg', titre: 'Poule tachetée noire et blanche' },
-            { src: '/elevage/poulet-blanc.jpg', titre: 'Poulet blanc' },
-            { src: '/elevage/poulets-blancs.jpg', titre: 'Poulets blancs' },
-          ].map((p) => (
-            <figure key={p.src} className="carte" style={{ margin: 0 }}>
-              <img src={p.src} alt={p.titre} style={{ width: '100%', borderRadius: 8, background: '#fff' }} />
-              <figcaption style={{ marginTop: 8, color: 'var(--discret)' }}>{p.titre}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <section style={{ marginTop: 24 }}>
-        <h2>Les lapins domestiques</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 12 }}>
-          {[
-            { src: '/elevage/lapin-noir-blanc.jpg', titre: 'Lapin noir et blanc' },
-            { src: '/elevage/lapin-angora.jpg', titre: 'Lapin angora' },
-            { src: '/elevage/lapin-noir.jpg', titre: 'Lapin noir' },
-          ].map((l) => (
-            <figure key={l.src} className="carte" style={{ margin: 0 }}>
-              <img src={l.src} alt={l.titre} style={{ width: '100%', borderRadius: 8 }} />
-              <figcaption style={{ marginTop: 8, color: 'var(--discret)' }}>{l.titre}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
+        </section>
+      ))}
 
       <p style={{ marginTop: 24 }}>
         <a href="/">← Retour à l’accueil</a>
