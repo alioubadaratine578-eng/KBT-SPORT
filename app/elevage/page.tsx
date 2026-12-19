@@ -21,6 +21,17 @@ export default function PageElevage() {
       </section>
 
       <section style={{ marginTop: 24 }}>
+        <h2>Les moutons femelles</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 12 }}>
+          {[1, 2, 3].map((n) => (
+            <figure key={n} className="carte" style={{ margin: 0 }}>
+              <img src={`/elevage/femelle-${n}.jpg`} alt={`Mouton femelle ${n}`} style={{ width: '100%', borderRadius: 8 }} />
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section style={{ marginTop: 24 }}>
         <h2>Les moutons mâles</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 12 }}>
           {[1, 2, 3].map((n) => (
