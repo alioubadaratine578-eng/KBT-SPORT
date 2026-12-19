@@ -34,7 +34,7 @@ export default function PageElevage() {
       <section style={{ marginTop: 24 }}>
         <h2>Mouton Ossawatt mâles</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 12 }}>
-          {[1, 2].map((n) => (
+          {[1, 2, 3].map((n) => (
             <figure key={n} className="carte" style={{ margin: 0 }}>
               <img src={`/elevage/ossawatt-male-${n}.jpg`} alt={`Mouton Ossawatt mâle ${n}`} style={{ width: '100%', borderRadius: 8 }} />
             </figure>
