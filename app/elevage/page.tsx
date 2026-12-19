@@ -31,6 +31,10 @@ export default function PageElevage() {
             <img src="/elevage/coq-peint.jpg" alt="Coq aux plumes colorées" style={{ width: '100%', borderRadius: 8 }} />
             <figcaption style={{ marginTop: 8, color: 'var(--discret)' }}>Coq aux plumes colorées</figcaption>
           </figure>
+          <figure className="carte" style={{ margin: 0 }}>
+            <img src="/elevage/coq-et-poule.jpg" alt="Coq et poule" style={{ width: '100%', borderRadius: 8 }} />
+            <figcaption style={{ marginTop: 8, color: 'var(--discret)' }}>Coq et poule</figcaption>
+          </figure>
         </div>
       </section>
 
