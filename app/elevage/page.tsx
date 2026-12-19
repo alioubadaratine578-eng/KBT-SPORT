@@ -94,9 +94,18 @@ const STYLE = `
 }
 .elev-nav a:hover { background: #ffc93c; color: #0b0f1a; }
 .elev-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; margin-top: 12px; }
-.elev-carte { margin: 0; display: flex; flex-direction: column; overflow: hidden; padding: 0; transition: transform 0.25s, box-shadow 0.25s; }
+@keyframes elevApparait {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.elev-carte {
+  margin: 0; display: flex; flex-direction: column; overflow: hidden; padding: 0;
+  animation: elevApparait 0.6s ease-out both;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
 .elev-carte:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(255, 201, 60, 0.2); }
-.elev-carte img { width: 100%; height: 230px; object-fit: cover; display: block; }
+.elev-carte img { width: 100%; height: 230px; object-fit: cover; display: block; transition: transform 0.6s ease; }
+.elev-carte:hover img { transform: scale(1.06); }
 .elev-legende { padding: 10px 12px 0; color: #e8ecf5; font-weight: 600; }
 .elev-bouton {
   margin: 10px 12px 12px; text-align: center; background: #ffc93c; color: #0b0f1a;
@@ -105,7 +114,10 @@ const STYLE = `
 .elev-bouton:hover { filter: brightness(1.05); }
 .elev-titre-groupe { border-bottom: 2px solid #ffc93c; padding-bottom: 6px; margin-top: 40px; }
 .elev-sous-titre { margin-top: 24px; color: #ffc93c; }
-@media (prefers-reduced-motion: reduce) { .elev-carte { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .elev-carte, .elev-carte img { animation: none; transition: none; }
+  .elev-carte:hover img { transform: none; }
+}
 `;
 
 export default function PageElevage() {
@@ -137,8 +149,8 @@ export default function PageElevage() {
             <div key={cat.id} id={cat.id} style={{ scrollMarginTop: 80 }}>
               <h3 className="elev-sous-titre">{cat.titre}</h3>
               <div className="elev-grille">
-                {cat.photos.map((p) => (
-                  <figure key={p.src} className="carte elev-carte">
+                {cat.photos.map((p, i) => (
+                  <figure key={p.src} className="carte elev-carte" style={{ animationDelay: `${(i % 6) * 0.08}s` }}>
                     <img src={p.src} alt={p.legende ?? cat.titre} />
                     <figcaption className="elev-legende">{p.legende}</figcaption>
                     <a
