@@ -12,6 +12,7 @@ const LIENS = [
   { href: '/salle', libelle: 'Salle' },
   { href: '/transport', libelle: 'Transport' },
   { href: '/elevage', libelle: 'Élevage' },
+  { href: '/espace', libelle: 'Espace personnel' },
 ];
 
 const STYLE_MENU = `
