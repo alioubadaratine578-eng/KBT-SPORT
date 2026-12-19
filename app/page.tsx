@@ -1,5 +1,7 @@
 // Page d'accueil du groupe : présente les secteurs et renvoie vers leurs pages.
 
+import IntroAccueil from './IntroAccueil';
+
 type Secteur = {
   nom: string;
   logo: string;
@@ -64,6 +66,7 @@ const ANIMATIONS = `
 
 export default function Accueil() {
   return (
+    <IntroAccueil>
     <main>
       <style>{ANIMATIONS}</style>
       <header style={{ textAlign: 'center', marginBottom: 24 }}>
@@ -101,5 +104,6 @@ export default function Accueil() {
         })}
       </section>
     </main>
+    </IntroAccueil>
   );
 }
