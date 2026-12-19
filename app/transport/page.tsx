@@ -14,6 +14,13 @@ type Vehicule = {
 
 const fcfa = (n: number) => n.toLocaleString('fr-FR') + ' FCFA';
 
+// Photo de chaque catégorie de camion (fichiers dans public/vehicules/)
+const PHOTOS: Record<string, string> = {
+  benne: '/vehicules/benne.jpg',
+  frigo: '/vehicules/frigo.jpg',
+  citerne: '/vehicules/citerne.png',
+};
+
 export default function PageTransport() {
   const supabase = supabaseBrowser();
 
@@ -86,8 +93,8 @@ export default function PageTransport() {
 
       {vehicules.map((v) => (
         <div key={v.id} className="carte" style={{ marginBottom: 12 }}>
-          {v.attributs?.photo ? (
-            <img src={v.attributs.photo} alt={v.nom} style={{ width: '100%', borderRadius: 8, marginBottom: 8 }} />
+          {PHOTOS[v.attributs?.categorie ?? ''] ? (
+            <img src={PHOTOS[v.attributs!.categorie!]} alt={v.nom} style={{ width: '100%', borderRadius: 8, marginBottom: 8 }} />
           ) : (
             <div style={{ height: 120, borderRadius: 8, background: 'var(--discret)', opacity: 0.2, marginBottom: 8 }} />
           )}
