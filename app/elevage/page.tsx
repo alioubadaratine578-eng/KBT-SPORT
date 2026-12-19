@@ -6,10 +6,10 @@ export default function PageElevage() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
         <img
           src="/logos/secteur-elevage-bleu.png"
-          alt="Bergeries KBT"
+          alt="KBT Élevage"
           style={{ height: 96, background: '#fff', borderRadius: 12, padding: 4 }}
         />
-        <h1>Bergeries KBT</h1>
+        <h1>KBT Élevage</h1>
       </div>
 
       <section className="carte">
