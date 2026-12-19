@@ -3,34 +3,40 @@
 const WHATSAPP = '221756418077';
 
 type Photo = { src: string; legende?: string };
-type Categorie = { titre: string; animal: string; photos: Photo[] };
-type Groupe = { titre: string; categories: Categorie[] };
+type Categorie = { id: string; titre: string; animal: string; photos: Photo[] };
+type Groupe = { id: string; titre: string; categories: Categorie[] };
 
 const GROUPES: Groupe[] = [
   {
+    id: 'ovins',
     titre: 'Ovins',
     categories: [
       {
+        id: 'moutons-femelles',
         titre: 'Moutons femelles',
         animal: 'mouton femelle',
-        photos: [1, 2, 3].map((n) => ({ src: `/elevage/femelle-${n}.jpg` })),
+        photos: [1, 2, 3].map((n) => ({ src: `/elevage/femelle-${n}.jpg`, legende: `Mouton femelle ${n}` })),
       },
       {
+        id: 'moutons-males',
         titre: 'Moutons mâles',
         animal: 'mouton mâle',
-        photos: [1, 2, 3].map((n) => ({ src: `/elevage/belier-${n}.jpg` })),
+        photos: [1, 2, 3].map((n) => ({ src: `/elevage/belier-${n}.jpg`, legende: `Mouton mâle ${n}` })),
       },
       {
+        id: 'ossawatt',
         titre: 'Moutons Ossawatt mâles',
         animal: 'mouton Ossawatt mâle',
-        photos: [1, 2, 3].map((n) => ({ src: `/elevage/ossawatt-male-${n}.jpg` })),
+        photos: [1, 2, 3].map((n) => ({ src: `/elevage/ossawatt-male-${n}.jpg`, legende: `Ossawatt mâle ${n}` })),
       },
     ],
   },
   {
+    id: 'volailles',
     titre: 'Volailles',
     categories: [
       {
+        id: 'coqs',
         titre: 'Coqs',
         animal: 'coq',
         photos: [
@@ -40,6 +46,7 @@ const GROUPES: Groupe[] = [
         ],
       },
       {
+        id: 'poulets',
         titre: 'Poulets',
         animal: 'poulet',
         photos: [
@@ -49,16 +56,19 @@ const GROUPES: Groupe[] = [
         ],
       },
       {
+        id: 'pigeons',
         titre: 'Pigeons',
         animal: 'pigeon',
-        photos: [1, 2, 3, 4, 5, 6].map((n) => ({ src: `/elevage/pigeon-${n}.jpg` })),
+        photos: [1, 2, 3, 4, 5, 6].map((n) => ({ src: `/elevage/pigeon-${n}.jpg`, legende: `Pigeon ${n}` })),
       },
     ],
   },
   {
+    id: 'lapins',
     titre: 'Lapins',
     categories: [
       {
+        id: 'lapins-domestiques',
         titre: 'Lapins domestiques',
         animal: 'lapin',
         photos: [
@@ -76,53 +86,66 @@ function lienCommande(animal: string) {
   return `https://wa.me/${WHATSAPP}?text=${texte}`;
 }
 
-const grille = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 12 } as const;
+const STYLE = `
+.elev-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 8px 0 24px; }
+.elev-nav a {
+  padding: 8px 16px; border-radius: 999px; border: 1px solid #ffc93c; color: #ffc93c;
+  text-decoration: none; font-weight: 600; transition: background 0.2s, color 0.2s;
+}
+.elev-nav a:hover { background: #ffc93c; color: #0b0f1a; }
+.elev-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; margin-top: 12px; }
+.elev-carte { margin: 0; display: flex; flex-direction: column; overflow: hidden; padding: 0; transition: transform 0.25s, box-shadow 0.25s; }
+.elev-carte:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(255, 201, 60, 0.2); }
+.elev-carte img { width: 100%; height: 230px; object-fit: cover; display: block; }
+.elev-legende { padding: 10px 12px 0; color: #e8ecf5; font-weight: 600; }
+.elev-bouton {
+  margin: 10px 12px 12px; text-align: center; background: #ffc93c; color: #0b0f1a;
+  padding: 10px 12px; border-radius: 10px; font-weight: 700; text-decoration: none;
+}
+.elev-bouton:hover { filter: brightness(1.05); }
+.elev-titre-groupe { border-bottom: 2px solid #ffc93c; padding-bottom: 6px; margin-top: 40px; }
+.elev-sous-titre { margin-top: 24px; color: #ffc93c; }
+@media (prefers-reduced-motion: reduce) { .elev-carte { transition: none; } }
+`;
 
 export default function PageElevage() {
   return (
     <main>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+      <style>{STYLE}</style>
+
+      <header style={{ textAlign: 'center', marginBottom: 16 }}>
         <img
           src="/logos/secteur-elevage-bleu.png"
           alt="KBT Élevage"
-          style={{ height: 96, background: '#fff', borderRadius: 12, padding: 4 }}
+          style={{ height: 120, background: '#fff', borderRadius: 16, padding: 6, marginBottom: 10 }}
         />
         <h1>KBT Élevage</h1>
-      </div>
+        <p style={{ color: 'var(--discret)' }}>Optez pour la qualité et l’expérience au service de vos élevages.</p>
+      </header>
 
-      <section className="carte">
-        <h2>Élevage</h2>
-        <p style={{ color: 'var(--discret)' }}>
-          Optez pour la qualité et l’expérience au service de vos élevages.
-        </p>
-      </section>
+      <nav className="elev-nav">
+        {GROUPES.map((g) => (
+          <a key={g.id} href={`#${g.id}`}>{g.titre}</a>
+        ))}
+      </nav>
 
       {GROUPES.map((groupe) => (
-        <section key={groupe.titre} style={{ marginTop: 32 }}>
-          <h2 style={{ borderBottom: '2px solid #ffc93c', paddingBottom: 6 }}>{groupe.titre}</h2>
+        <section key={groupe.id} id={groupe.id} style={{ scrollMarginTop: 80 }}>
+          <h2 className="elev-titre-groupe">{groupe.titre}</h2>
 
           {groupe.categories.map((cat) => (
-            <div key={cat.titre} style={{ marginTop: 20 }}>
-              <h3>{cat.titre}</h3>
-              <div style={grille}>
+            <div key={cat.id} id={cat.id} style={{ scrollMarginTop: 80 }}>
+              <h3 className="elev-sous-titre">{cat.titre}</h3>
+              <div className="elev-grille">
                 {cat.photos.map((p) => (
-                  <figure key={p.src} className="carte" style={{ margin: 0, display: 'flex', flexDirection: 'column' }}>
-                    <img
-                      src={p.src}
-                      alt={p.legende ?? cat.titre}
-                      style={{ width: '100%', borderRadius: 8, background: '#fff' }}
-                    />
-                    {p.legende && (
-                      <figcaption style={{ marginTop: 8, color: 'var(--discret)' }}>{p.legende}</figcaption>
-                    )}
+                  <figure key={p.src} className="carte elev-carte">
+                    <img src={p.src} alt={p.legende ?? cat.titre} />
+                    <figcaption className="elev-legende">{p.legende}</figcaption>
                     <a
                       href={lienCommande(cat.animal)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{
-                        marginTop: 10, textAlign: 'center', background: '#ffc93c', color: '#0b0f1a',
-                        padding: '10px 12px', borderRadius: 10, fontWeight: 700, textDecoration: 'none',
-                      }}
+                      className="elev-bouton"
                     >
                       Commander
                     </a>
@@ -134,7 +157,7 @@ export default function PageElevage() {
         </section>
       ))}
 
-      <p style={{ marginTop: 24 }}>
+      <p style={{ marginTop: 32 }}>
         <a href="/">← Retour à l’accueil</a>
       </p>
     </main>
