@@ -38,6 +38,11 @@ const SECTEURS: Secteur[] = [
     logo: '/logos/secteur-commerce-bleu.png',
     description: 'Bientôt disponible.',
   },
+  {
+    nom: 'Bergeries KBT',
+    logo: '/logos/secteur-elevage-bleu.png',
+    description: 'Élevage : au service de vos élevages. Bientôt disponible.',
+  },
 ];
 
 const ANIMATIONS = `
