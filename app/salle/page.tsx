@@ -22,7 +22,7 @@ export default function PageSalle() {
   const [formuleId, setFormuleId] = useState('');
   const [nom, setNom] = useState('');
   const [tel, setTel] = useState('');
-  const [mode, setMode] = useState<'wave' | 'orange_money'>('wave');
+  const [mode, setMode] = useState<'wave' | 'orange_money' | 'especes'>('wave');
   const [message, setMessage] = useState('');
   const [erreur, setErreur] = useState('');
   const [envoi, setEnvoi] = useState(false);
@@ -59,9 +59,11 @@ export default function PageSalle() {
     setEnvoi(false);
     if (error) return setErreur(error.message);
     setMessage(
-      `Demande enregistrée. Envoie les frais d'inscription de ${fcfa(formule.frais_inscription)} par ${
-        mode === 'wave' ? 'Wave' : 'Orange Money'
-      }. Ton inscription sera confirmée après vérification du paiement.`
+      mode === 'especes'
+        ? `Demande enregistrée. Règle les frais d'inscription de ${fcfa(formule.frais_inscription)} en espèces à la salle. Ton inscription sera confirmée par le gérant.`
+        : `Demande enregistrée. Envoie les frais d'inscription de ${fcfa(formule.frais_inscription)} par ${
+            mode === 'wave' ? 'Wave' : 'Orange Money'
+          }. Ton inscription sera confirmée après vérification du paiement.`
     );
     setNom('');
     setTel('');
@@ -109,9 +111,10 @@ export default function PageSalle() {
         <label>Numéro WhatsApp</label>
         <input type="tel" value={tel} onChange={(e) => setTel(e.target.value)} required />
         <label>Mode de paiement des frais d'inscription</label>
-        <select value={mode} onChange={(e) => setMode(e.target.value as 'wave' | 'orange_money')}>
+        <select value={mode} onChange={(e) => setMode(e.target.value as 'wave' | 'orange_money' | 'especes')}>
           <option value="wave">Wave</option>
           <option value="orange_money">Orange Money</option>
+          <option value="especes">Espèces (à la salle)</option>
         </select>
 
         <div className="carte" style={{ marginTop: 16 }}>
