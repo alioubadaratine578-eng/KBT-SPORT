@@ -23,8 +23,8 @@ const STYLE = `
   from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); }
 }
 @keyframes introPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 201, 60, 0.5); }
-  50% { box-shadow: 0 0 0 16px rgba(255, 201, 60, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.5); }
+  50% { box-shadow: 0 0 0 16px rgba(45, 212, 191, 0); }
 }
 .intro-overlay {
   position: fixed; inset: 0; z-index: 50;
@@ -38,7 +38,7 @@ const STYLE = `
   animation: introLogo 1.1s ease-out both;
 }
 .intro-titre {
-  color: #ffc93c; font-size: 1.6rem; font-weight: 800; margin: 20px 0 8px;
+  color: #2dd4bf; font-size: 1.6rem; font-weight: 800; margin: 20px 0 8px;
   animation: introTexte 0.8s 0.5s ease-out both;
 }
 .intro-message {
@@ -46,7 +46,7 @@ const STYLE = `
   animation: introTexte 0.6s ease-out both;
 }
 .intro-bouton {
-  background: #ffc93c; color: #0b0f1a; border: none; border-radius: 12px;
+  background: #2dd4bf; color: #0b0f1a; border: none; border-radius: 12px;
   padding: 14px 24px; font-weight: 700; font-size: 1rem; cursor: pointer;
   animation: introTexte 0.8s 0.9s ease-out both, introPulse 2s 1.7s infinite;
 }

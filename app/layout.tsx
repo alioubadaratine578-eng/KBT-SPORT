@@ -19,13 +19,13 @@ const STYLE_MENU = `
   position: sticky; top: 0; z-index: 40;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px;
   padding: 10px 16px; background: rgba(7, 11, 20, 0.92); backdrop-filter: blur(6px);
-  border-bottom: 1px solid rgba(255, 201, 60, 0.25);
+  border-bottom: 1px solid rgba(45, 212, 191, 0.25);
 }
 .menu-haut a {
   color: #e8ecf5; text-decoration: none; font-weight: 600; font-size: 0.95rem;
   padding: 6px 4px; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s;
 }
-.menu-haut a:hover { color: #ffc93c; border-bottom-color: #ffc93c; }
+.menu-haut a:hover { color: #2dd4bf; border-bottom-color: #2dd4bf; }
 .bouton-whatsapp {
   position: fixed; right: 18px; bottom: 18px; z-index: 45;
   background: #25d366; color: #fff; font-weight: 700; text-decoration: none;
@@ -54,12 +54,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           ))}
         </nav>
         {children}
-        <footer style={{ marginTop: 40, padding: '24px 16px', borderTop: '1px solid rgba(255, 201, 60, 0.25)', textAlign: 'center', color: '#9aa4b8', fontSize: '0.95rem' }}>
-          <p style={{ margin: '4px 0' }}><strong style={{ color: '#ffc93c' }}>KBT Group</strong></p>
+        <footer style={{ marginTop: 40, padding: '24px 16px', borderTop: '1px solid rgba(45, 212, 191, 0.25)', textAlign: 'center', color: '#9aa4b8', fontSize: '0.95rem' }}>
+          <p style={{ margin: '4px 0' }}><strong style={{ color: '#2dd4bf' }}>KBT Group</strong></p>
           <p style={{ margin: '4px 0' }}>Adresse : RUE 27, près du terrain Minifoot, Karang Poste</p>
           <p style={{ margin: '4px 0' }}>Salle de sport ouverte de 7h à 00h</p>
           <p style={{ margin: '4px 0' }}>
-            WhatsApp : <a href="https://wa.me/221756418077" target="_blank" rel="noopener noreferrer" style={{ color: '#ffc93c' }}>+221 75 641 80 77</a>
+            WhatsApp : <a href="https://wa.me/221756418077" target="_blank" rel="noopener noreferrer" style={{ color: '#2dd4bf' }}>+221 75 641 80 77</a>
           </p>
         </footer>
       </body>

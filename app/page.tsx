@@ -63,7 +63,7 @@ const ANIMATIONS = `
 }
 .accueil-carte:hover {
   transform: translateY(-6px);
-  box-shadow: 0 12px 30px rgba(255, 201, 60, 0.25);
+  box-shadow: 0 12px 30px rgba(45, 212, 191, 0.25);
 }
 @media (prefers-reduced-motion: reduce) {
   .accueil-logo, .accueil-carte { animation: none; transition: none; }

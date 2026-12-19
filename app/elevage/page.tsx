@@ -89,10 +89,10 @@ function lienCommande(animal: string) {
 const STYLE = `
 .elev-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 8px 0 24px; }
 .elev-nav a {
-  padding: 8px 16px; border-radius: 999px; border: 1px solid #ffc93c; color: #ffc93c;
+  padding: 8px 16px; border-radius: 999px; border: 1px solid #2dd4bf; color: #2dd4bf;
   text-decoration: none; font-weight: 600; transition: background 0.2s, color 0.2s;
 }
-.elev-nav a:hover { background: #ffc93c; color: #0b0f1a; }
+.elev-nav a:hover { background: #2dd4bf; color: #0b0f1a; }
 .elev-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; margin-top: 12px; }
 @keyframes elevApparait {
   from { opacity: 0; transform: translateY(20px) scale(0.98); }
@@ -103,17 +103,17 @@ const STYLE = `
   animation: elevApparait 0.6s ease-out both;
   transition: transform 0.25s, box-shadow 0.25s;
 }
-.elev-carte:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(255, 201, 60, 0.2); }
+.elev-carte:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(45, 212, 191, 0.2); }
 .elev-carte img { width: 100%; height: 230px; object-fit: cover; display: block; transition: transform 0.6s ease; }
 .elev-carte:hover img { transform: scale(1.06); }
 .elev-legende { padding: 10px 12px 0; color: #e8ecf5; font-weight: 600; }
 .elev-bouton {
-  margin: 10px 12px 12px; text-align: center; background: #ffc93c; color: #0b0f1a;
+  margin: 10px 12px 12px; text-align: center; background: #2dd4bf; color: #0b0f1a;
   padding: 10px 12px; border-radius: 10px; font-weight: 700; text-decoration: none;
 }
 .elev-bouton:hover { filter: brightness(1.05); }
-.elev-titre-groupe { border-bottom: 2px solid #ffc93c; padding-bottom: 6px; margin-top: 40px; }
-.elev-sous-titre { margin-top: 24px; color: #ffc93c; }
+.elev-titre-groupe { border-bottom: 2px solid #2dd4bf; padding-bottom: 6px; margin-top: 40px; }
+.elev-sous-titre { margin-top: 24px; color: #2dd4bf; }
 @media (prefers-reduced-motion: reduce) {
   .elev-carte, .elev-carte img { animation: none; transition: none; }
   .elev-carte:hover img { transform: none; }

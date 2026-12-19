@@ -182,7 +182,7 @@ export default function PageReservation() {
               key={t.id}
               style={{
                 display: 'flex', alignItems: 'center', gap: 10, padding: 12, borderRadius: 10, cursor: 'pointer',
-                border: tarifId === t.id ? '2px solid #ffc93c' : '1px solid var(--discret)',
+                border: tarifId === t.id ? '2px solid #2dd4bf' : '1px solid var(--discret)',
               }}
             >
               <input
