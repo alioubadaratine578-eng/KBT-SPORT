@@ -21,6 +21,22 @@ export default function PageElevage() {
       </section>
 
       <section style={{ marginTop: 24 }}>
+        <h2>Les poulets</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 12 }}>
+          {[
+            { src: '/elevage/poule-tachetee.jpg', titre: 'Poule tachetée noire et blanche' },
+            { src: '/elevage/poulet-blanc.jpg', titre: 'Poulet blanc' },
+            { src: '/elevage/poulets-blancs.jpg', titre: 'Poulets blancs' },
+          ].map((p) => (
+            <figure key={p.src} className="carte" style={{ margin: 0 }}>
+              <img src={p.src} alt={p.titre} style={{ width: '100%', borderRadius: 8, background: '#fff' }} />
+              <figcaption style={{ marginTop: 8, color: 'var(--discret)' }}>{p.titre}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section style={{ marginTop: 24 }}>
         <h2>Les lapins domestiques</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 12 }}>
           {[
