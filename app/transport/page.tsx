@@ -78,7 +78,8 @@ export default function PageTransport() {
     return (
       <main>
         <h1>Demande envoyée</h1>
-        <p>Merci {nom}. Le gérant vous contactera sur WhatsApp au {tel} pour confirmer la location.</p>
+        <p>Merci {nom}. Votre demande pour le {choisi?.nom} du {debut} au {fin} a bien été reçue.</p>
+        <p>Le gérant vous contactera sur WhatsApp au {tel} pour confirmer la location.</p>
       </main>
     );
   }
