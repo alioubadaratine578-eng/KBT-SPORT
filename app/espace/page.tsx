@@ -1,5 +1,5 @@
 import { supabaseServer } from '@/lib/supabase/server';
-import { changerStatut, changerStatutInscription } from './actions';
+import { changerStatut, changerStatutDemande, changerStatutInscription } from './actions';
 import FormulaireAction from './FormulaireAction';
 
 const fmt = (iso: string) =>
@@ -15,6 +15,11 @@ export default async function PageEspace() {
   const { data: inscriptions, error: errInscriptions } = await supabase
     .from('inscriptions_salle')
     .select('id, nom_client, telephone, mode_paiement, montant_inscription, statut, created_at, formules_salle(libelle)')
+    .order('created_at', { ascending: false });
+
+  const { data: demandes, error: errDemandes } = await supabase
+    .from('demandes_location')
+    .select('id, nom_client, telephone, date_debut, date_fin, message, statut, created_at, ressources(nom)')
     .order('created_at', { ascending: false });
 
   if (error || errInscriptions) {
@@ -113,6 +118,51 @@ export default async function PageEspace() {
           </tbody>
         </table>
         {(inscriptions ?? []).length === 0 && <p style={{ color: 'var(--discret)' }}>Aucune inscription.</p>}
+      </div>
+
+      <h2 style={{ marginTop: '2rem' }}>Demandes de location de camions</h2>
+      <p style={{ color: 'var(--discret)' }}>Demandes reçues depuis la page transport, les plus récentes en premier.</p>
+
+      <div className="carte">
+        {errDemandes && <p className="message-err">Erreur : {errDemandes.message}</p>}
+        <table>
+          <thead>
+            <tr>
+              <th>Reçue le</th>
+              <th>Camion</th>
+              <th>Client</th>
+              <th>Période</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(demandes ?? []).map((d: any) => (
+              <tr key={d.id}>
+                <td>{fmt(d.created_at)}</td>
+                <td>{Array.isArray(d.ressources) ? d.ressources[0]?.nom : d.ressources?.nom}</td>
+                <td>
+                  {d.nom_client}<br />
+                  <small style={{ color: 'var(--discret)' }}>{d.telephone}</small>
+                  {d.message && <><br /><small>{d.message}</small></>}
+                </td>
+                <td>
+                  {d.date_debut} → {d.date_fin}
+                </td>
+                <td><span className={`badge ${d.statut}`}>{d.statut}</span></td>
+                <td>
+                  {d.statut === 'en_attente' && (
+                    <>
+                      <FormulaireAction action={changerStatutDemande.bind(null, d.id, 'valide')} libelle="Valider" />{' '}
+                      <FormulaireAction action={changerStatutDemande.bind(null, d.id, 'rejete')} libelle="Rejeter" secondaire />
+                    </>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {(demandes ?? []).length === 0 && <p style={{ color: 'var(--discret)' }}>Aucune demande.</p>}
       </div>
     </main>
   );
