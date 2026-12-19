@@ -147,6 +147,11 @@ export default function PageReservation() {
 
   return (
     <main>
+      <img
+        src="/terrain/terrain.jpg"
+        alt="Terrain de foot KBT SPORT à Karang Poste"
+        style={{ width: '100%', borderRadius: 12, marginBottom: 16 }}
+      />
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <img src="/logos/secteur-sports-bleu.png" alt="KBT Sports" style={{ height: 72, background: '#fff', borderRadius: 12, padding: 4 }} />
         <h1>KBT SPORT</h1>
