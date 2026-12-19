@@ -245,6 +245,33 @@ export default function PageReservation() {
         {erreur && <p className="message-err">{erreur}</p>}
         {message && <p className="message-ok">{message}</p>}
       </form>
+
+      <section className="carte" style={{ marginTop: 24 }}>
+        <h2>Règlement intérieur KBT SPORT</h2>
+        <p style={{ color: 'var(--discret)' }}>Karang Poste. Merci de prendre connaissance et de respecter les règles suivantes.</p>
+
+        <h3>1. Réservations et paiements</h3>
+        <ul>
+          <li>Tous les créneaux doivent être réservés à l’avance, en ligne.</li>
+          <li>Paiements via Wave ou Orange Money.</li>
+          <li>Un acompte de 50 % est obligatoire pour bloquer le créneau.</li>
+          <li>En cas d’absence, l’acompte n’est pas remboursable.</li>
+        </ul>
+
+        <h3>2. Horaires</h3>
+        <ul>
+          <li>Créneaux : 07h00 à 12h15 et 16h00 à 03h15.</li>
+          <li>Merci de vous présenter 10 minutes avant le match.</li>
+        </ul>
+
+        <h3>3. Comportement</h3>
+        <ul>
+          <li>Crampons vissés interdits.</li>
+          <li>Fair-play obligatoire.</li>
+        </ul>
+
+        <p style={{ marginTop: 12 }}>L’équipe KBT SPORT vous souhaite un excellent match !</p>
+      </section>
     </main>
   );
 }
