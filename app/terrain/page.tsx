@@ -41,6 +41,9 @@ const fcfa = (n: number) => n.toLocaleString('fr-FR') + ' FCFA';
 // Lien de paiement Wave Business du terrain Minifoot (à renseigner quand il est connu)
 const WAVE_LIEN = 'https://pay.wave.com/m/M_sn_BGrpfVLX6coi/c/sn/';
 
+// Numéro Orange Money pour recevoir l'acompte
+const ORANGE_NUMERO = '77 555 11 11';
+
 
 export default function PageReservation() {
   const supabase = supabaseBrowser();
@@ -139,7 +142,9 @@ export default function PageReservation() {
       return;
     }
     setMessage(
-      `Réservation enregistrée pour ${slot}. Envoie l'acompte de ${acompte} par ${mode === 'wave' ? 'Wave' : 'Orange Money'}. Elle est confirmée après vérification du paiement (30 minutes).`
+      `Réservation enregistrée pour ${slot}. Envoie l'acompte de ${acompte} ${
+        mode === 'wave' ? 'par Wave' : `par Orange Money au ${ORANGE_NUMERO}`
+      }. Elle est confirmée après vérification du paiement (30 minutes).`
     );
   }
 
