@@ -23,7 +23,10 @@ export default async function PageEspace() {
 
   return (
     <main>
-      <h1>Espace personnel</h1>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <img src="/logos/groupe-bleu.png" alt="KARANG BUSINESS" style={{ height: 90, background: '#fff', borderRadius: 12, padding: 4 }} />
+        <h1>Espace personnel</h1>
+      </div>
       <p style={{ color: 'var(--discret)' }}>Réservations du site, de la plus proche à la plus lointaine.</p>
 
       <div className="carte">

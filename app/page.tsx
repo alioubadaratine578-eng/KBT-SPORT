@@ -138,7 +138,10 @@ export default function PageReservation() {
 
   return (
     <main>
-      <h1>KBT SPORT</h1>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <img src="/logos/secteur-sports-bleu.png" alt="KBT Sports" style={{ height: 72, background: '#fff', borderRadius: 12, padding: 4 }} />
+        <h1>KBT SPORT</h1>
+      </div>
       <p style={{ color: 'var(--discret)' }}>Réservez votre terrain en ligne.</p>
 
       <form onSubmit={envoyer} className="carte">
