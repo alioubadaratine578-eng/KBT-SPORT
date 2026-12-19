@@ -38,13 +38,39 @@ const SECTEURS: Secteur[] = [
   },
 ];
 
+const ANIMATIONS = `
+@keyframes accueilApparait {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes accueilFlotte {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.accueil-logo { animation: accueilFlotte 4s ease-in-out infinite; }
+.accueil-carte {
+  animation: accueilApparait 0.6s ease-out both;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.accueil-carte:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(255, 201, 60, 0.25);
+}
+@media (prefers-reduced-motion: reduce) {
+  .accueil-logo, .accueil-carte { animation: none; transition: none; }
+}
+`;
+
 export default function Accueil() {
   return (
     <main>
+      <style>{ANIMATIONS}</style>
       <header style={{ textAlign: 'center', marginBottom: 24 }}>
         <img
           src="/logos/groupe-bleu.png"
           alt="KARANG BUSINESS - Tine et frères"
+          className="accueil-logo"
           style={{ height: 120, background: '#fff', borderRadius: 16, padding: 6, marginBottom: 12 }}
         />
         <h1>KARANG BUSINESS</h1>
@@ -52,9 +78,9 @@ export default function Accueil() {
       </header>
 
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
-        {SECTEURS.map((s) => {
+        {SECTEURS.map((s, i) => {
           const contenu = (
-            <div className="carte" style={{ height: '100%' }}>
+            <div className="carte accueil-carte" style={{ animationDelay: `${i * 0.12}s` }}>
               <img
                 src={s.logo}
                 alt={`KBT ${s.nom}`}
