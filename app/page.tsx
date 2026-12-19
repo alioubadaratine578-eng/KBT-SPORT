@@ -38,6 +38,15 @@ function slotsPossibles(duree: number): string[] {
 
 const fcfa = (n: number) => n.toLocaleString('fr-FR') + ' FCFA';
 
+// Secteurs du groupe, affichés en bande sur la page d'accueil
+const SECTEURS = [
+  { nom: 'Sports', logo: '/logos/secteur-sports-bleu.png' },
+  { nom: 'Fitness Club', logo: '/logos/secteur-fitness-bleu.png' },
+  { nom: 'Transport', logo: '/logos/secteur-transport-bleu.png' },
+  { nom: 'Logistics', logo: '/logos/secteur-logistics-bleu.png' },
+  { nom: 'Commerce', logo: '/logos/secteur-commerce-bleu.png' },
+];
+
 export default function PageReservation() {
   const supabase = supabaseBrowser();
   const aujourdhui = new Date().toISOString().slice(0, 10);
@@ -142,6 +151,18 @@ export default function PageReservation() {
         <img src="/logos/secteur-sports-bleu.png" alt="KBT Sports" style={{ height: 72, background: '#fff', borderRadius: 12, padding: 4 }} />
         <h1>KBT SPORT</h1>
       </div>
+      <section style={{ display: 'flex', flexWrap: 'wrap', gap: 12, margin: '16px 0 24px' }}>
+        {SECTEURS.map((s) => (
+          <div key={s.nom} style={{ textAlign: 'center', width: 100 }}>
+            <img
+              src={s.logo}
+              alt={`KBT ${s.nom}`}
+              style={{ height: 90, width: 90, objectFit: 'contain', background: '#fff', borderRadius: 12, padding: 4 }}
+            />
+            <div style={{ fontSize: 12, marginTop: 4, color: 'var(--discret)' }}>{s.nom}</div>
+          </div>
+        ))}
+      </section>
       <p style={{ color: 'var(--discret)' }}>Réservez votre terrain en ligne.</p>
 
       <form onSubmit={envoyer} className="carte">
