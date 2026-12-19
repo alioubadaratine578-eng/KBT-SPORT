@@ -41,7 +41,8 @@ const SECTEURS: Secteur[] = [
   {
     nom: 'Bergeries KBT',
     logo: '/logos/secteur-elevage-bleu.png',
-    description: 'Élevage : au service de vos élevages. Bientôt disponible.',
+    description: 'Élevage : au service de vos élevages.',
+    href: '/elevage',
   },
 ];
 
