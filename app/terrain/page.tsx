@@ -39,7 +39,7 @@ function slotsPossibles(duree: number): string[] {
 const fcfa = (n: number) => n.toLocaleString('fr-FR') + ' FCFA';
 
 // Lien de paiement Wave Business du terrain Minifoot (à renseigner quand il est connu)
-const WAVE_LIEN = '';
+const WAVE_LIEN = 'https://pay.wave.com/m/M_sn_BGrpfVLX6coi/c/sn/';
 
 
 export default function PageReservation() {
