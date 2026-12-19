@@ -54,6 +54,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           ))}
         </nav>
         {children}
+        <footer style={{ marginTop: 40, padding: '24px 16px', borderTop: '1px solid rgba(255, 201, 60, 0.25)', textAlign: 'center', color: '#9aa4b8', fontSize: '0.95rem' }}>
+          <p style={{ margin: '4px 0' }}><strong style={{ color: '#ffc93c' }}>KBT Group</strong></p>
+          <p style={{ margin: '4px 0' }}>Adresse : RUE 27, près du terrain Minifoot, Karang Poste</p>
+          <p style={{ margin: '4px 0' }}>Salle de sport ouverte de 7h à 00h</p>
+          <p style={{ margin: '4px 0' }}>
+            WhatsApp : <a href="https://wa.me/221756418077" target="_blank" rel="noopener noreferrer" style={{ color: '#ffc93c' }}>+221 75 641 80 77</a>
+          </p>
+        </footer>
       </body>
     </html>
   );
