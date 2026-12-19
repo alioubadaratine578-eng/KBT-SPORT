@@ -24,8 +24,12 @@ export default function PageElevage() {
         <h2>Les coqs</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 12 }}>
           <figure className="carte" style={{ margin: 0 }}>
-            <img src="/elevage/coq-blanc-noir.jpg" alt="Coq blanc et noir" style={{ width: '100%', borderRadius: 8, background: '#fff' }} />
-            <figcaption style={{ marginTop: 8, color: 'var(--discret)' }}>Coq blanc et noir</figcaption>
+            <img src="/elevage/coq-noir.jpg" alt="Coq noir" style={{ width: '100%', borderRadius: 8, background: '#fff' }} />
+            <figcaption style={{ marginTop: 8, color: 'var(--discret)' }}>Coq noir</figcaption>
+          </figure>
+          <figure className="carte" style={{ margin: 0 }}>
+            <img src="/elevage/coq-peint.jpg" alt="Coq aux plumes colorées" style={{ width: '100%', borderRadius: 8 }} />
+            <figcaption style={{ marginTop: 8, color: 'var(--discret)' }}>Coq aux plumes colorées</figcaption>
           </figure>
         </div>
       </section>
