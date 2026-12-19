@@ -69,7 +69,10 @@ export default function PageSalle() {
 
   return (
     <main>
-      <h1>KBT SPORT</h1>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <img src="/logos/secteur-fitness-bleu.png" alt="Karang Fitness Club" style={{ height: 72, background: '#fff', borderRadius: 12, padding: 4 }} />
+        <h1>KBT SPORT</h1>
+      </div>
       <p style={{ color: 'var(--discret)' }}>Inscription à la salle de sport.</p>
 
       <form onSubmit={envoyer} className="carte">
