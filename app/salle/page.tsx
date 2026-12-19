@@ -69,6 +69,11 @@ export default function PageSalle() {
 
   return (
     <main>
+      <img
+        src="/salle/salle.jpg"
+        alt="Salle de musculation KBT SPORT"
+        style={{ width: '100%', borderRadius: 12, marginBottom: 16 }}
+      />
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <img src="/logos/secteur-fitness-bleu.png" alt="Karang Fitness Club" style={{ height: 72, background: '#fff', borderRadius: 12, padding: 4 }} />
         <h1>KBT SPORT</h1>
