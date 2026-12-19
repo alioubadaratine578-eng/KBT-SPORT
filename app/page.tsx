@@ -73,6 +73,7 @@ export default function PageReservation() {
       .from('ressources')
       .select('id, nom, tarifs(id, libelle, prix_heure)')
       .eq('site_id', SITE)
+      .eq('type', 'terrain')
       .eq('actif', true)
       .order('nom')
       .then(({ data }) => {
