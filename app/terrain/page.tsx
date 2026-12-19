@@ -38,6 +38,9 @@ function slotsPossibles(duree: number): string[] {
 
 const fcfa = (n: number) => n.toLocaleString('fr-FR') + ' FCFA';
 
+// Lien de paiement Wave Business du terrain Minifoot (à renseigner quand il est connu)
+const WAVE_LIEN = '';
+
 
 export default function PageReservation() {
   const supabase = supabaseBrowser();
@@ -127,13 +130,17 @@ export default function PageReservation() {
     });
     setEnvoi(false);
     if (error) return setErreur(error.message);
-    setMessage(
-      `Réservation enregistrée pour ${slot}. Envoie l'acompte de ${fcfa(
-        Math.floor((tarif?.prix_heure ?? 0) * duree / 2)
-      )} par ${mode === 'wave' ? 'Wave' : 'Orange Money'}. Elle est confirmée après vérification du paiement (30 minutes).`
-    );
+    const acompte = fcfa(Math.floor((tarif?.prix_heure ?? 0) * duree / 2));
     setSlot('');
     chargerOccupes(date);
+    if (mode === 'wave' && WAVE_LIEN) {
+      // Redirection automatique vers le paiement Wave Business
+      window.location.href = WAVE_LIEN;
+      return;
+    }
+    setMessage(
+      `Réservation enregistrée pour ${slot}. Envoie l'acompte de ${acompte} par ${mode === 'wave' ? 'Wave' : 'Orange Money'}. Elle est confirmée après vérification du paiement (30 minutes).`
+    );
   }
 
   const total = (tarif?.prix_heure ?? 0) * duree;
@@ -164,11 +171,25 @@ export default function PageReservation() {
         </select>
 
         <label>Formule</label>
-        <select value={tarifId} onChange={(e) => setTarifId(e.target.value)}>
+        <div role="radiogroup" style={{ display: 'grid', gap: 8 }}>
           {ressource?.tarifs.map((t) => (
-            <option key={t.id} value={t.id}>{t.libelle} : {fcfa(t.prix_heure)} / h</option>
+            <label
+              key={t.id}
+              style={{
+                display: 'flex', alignItems: 'center', gap: 10, padding: 12, borderRadius: 10, cursor: 'pointer',
+                border: tarifId === t.id ? '2px solid #ffc93c' : '1px solid var(--discret)',
+              }}
+            >
+              <input
+                type="radio"
+                name="formule"
+                checked={tarifId === t.id}
+                onChange={() => setTarifId(t.id)}
+              />
+              <span>{t.libelle} : {fcfa(t.prix_heure)} / h</span>
+            </label>
           ))}
-        </select>
+        </div>
 
         <label>Durée</label>
         <select value={duree} onChange={(e) => { setDuree(parseInt(e.target.value, 10)); setSlot(''); }}>

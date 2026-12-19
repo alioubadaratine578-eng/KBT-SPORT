@@ -11,7 +11,7 @@ type Secteur = {
 
 const SECTEURS: Secteur[] = [
   {
-    nom: 'Terrain de foot',
+    nom: 'Terrain Minifoot',
     logo: '/logos/secteur-sports-bleu.png',
     description: 'Réservez le terrain à l’heure, avec ou sans projecteurs.',
     href: '/terrain',
