@@ -2,29 +2,39 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#08090D">
     <title>KBT SPORT - Réservation en ligne</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="splash.css">
     <style>
-      img { max-width: 100%; }
-      .terrain-preview, .musculation-preview { 
-          display: block; 
-          width: 100%; 
-          height: auto; 
-          max-height: 400px; 
-          object-fit: cover; 
-          border-radius: 14px; 
+      /* Correction universelle pour l'affichage des images sur mobile */
+      img {
+          max-width: 100%;
+          height: auto;
+      }
+
+      .terrain-preview, .musculation-preview {
+          display: block;
+          width: 100%;
+          height: auto;
+          max-height: 400px;
+          object-fit: cover;
+          border-radius: 14px;
           margin: 15px 0;
       }
-      .splash-logo, .brand-logo, .footer-logo { 
-          max-width: 100%; 
-          height: auto; 
-          object-fit: contain !important; 
+
+      .splash-logo, .brand-logo, .footer-logo {
+          max-width: 100%;
+          height: auto;
+          object-fit: contain !important;
           border-radius: 16px !important;
       }
+
+      /* Logo principal Karang Business en haut (écran de choix) */
       .choice-brand-logo {
           width: 115px;
+          max-width: 45vw;
           height: auto;
           max-height: 130px;
           object-fit: contain !important;
@@ -36,17 +46,35 @@
           display: block;
           margin: 0 auto 12px auto;
       }
+
+      /* Les deux logos des cartes en bas gardent leur style carré blanc */
       .choice-logo, .fitness-logo {
           object-fit: contain !important;
           background-color: #ffffff !important;
           border-radius: 16px !important;
           padding: 5px;
       }
+
+      /* Empêcher tout débordement horizontal sur mobile */
+      html, body {
+          overflow-x: hidden;
+          width: 100%;
+      }
+
+      @media (max-width: 560px) {
+          .choice-brand-logo {
+              width: 92px;
+              padding: 4px;
+          }
+          .terrain-preview, .musculation-preview {
+              max-height: 220px;
+          }
+      }
     </style>
 </head>
 <body>
 
-<!-- SPLASH SCREEN -->
+<!-- ═══════ SPLASH SCREEN ═══════ -->
 <div id="splash-screen">
     <div class="splash-content">
         <div class="splash-logo-wrapper">
@@ -63,18 +91,18 @@
     <div class="splash-bottom-bar"></div>
 </div>
 
-<!-- ÉCRAN DE CHOIX -->
+<!-- ═══════ ÉCRAN DE CHOIX ═══════ -->
 <div id="choice-screen" style="display: none;">
     <div class="choice-content">
         <div class="choice-header">
-            <!-- Logo Karang Business uniquement en haut -->
+            <!-- LOGO DU HAUT UNIQUEMENT : Karang Business -->
             <img src="logo-karang.jpeg" alt="Karang Business Tine & Frères" class="choice-brand-logo">
             <h1>KBT SPORT</h1>
             <p class="choice-subtitle">Karang Poste</p>
             <p class="choice-prompt">Choisissez votre espace 👇</p>
         </div>
         <div class="choice-cards">
-            <!-- Carte Football : logo vert -->
+            <!-- Carte Football : logo vert inchangé -->
             <div class="choice-card" onclick="chooseSection('football')">
                 <div class="choice-card-glow"></div>
                 <img src="logo.jpeg" alt="Football" class="choice-logo">
@@ -82,7 +110,7 @@
                 <p>Réservez votre terrain</p>
                 <span class="choice-cta">Entrer →</span>
             </div>
-            <!-- Carte Club Fitness : logo bleu -->
+            <!-- Carte Club Fitness : logo bleu inchangé -->
             <div class="choice-card" onclick="chooseSection('fitness')">
                 <div class="choice-card-glow"></div>
                 <img src="logofitness.jpeg" alt="Fitness" class="choice-logo">
@@ -101,12 +129,13 @@
 
     <button class="btn-retour-choix" onclick="retourChoix()">🏠 Changer d'espace</button>
 
+    <!-- ═══════ ONGLETS PRINCIPAUX ═══════ -->
     <div class="main-tabs">
         <button class="main-tab active" data-tab="football" onclick="switchTab('football')">⚽ Football</button>
         <button class="main-tab" data-tab="fitness" onclick="switchTab('fitness')">💃 Club Fitness</button>
     </div>
 
-    <!-- SECTION FOOTBALL -->
+    <!-- ═══════ SECTION FOOTBALL ═══════ -->
     <div id="tab-football" class="tab-content active">
 
         <div class="stats-row">
@@ -246,7 +275,7 @@
         </form>
     </div>
 
-    <!-- SECTION CLUB FITNESS -->
+    <!-- ═══════ SECTION CLUB FITNESS ═══════ -->
     <div id="tab-fitness" class="tab-content">
 
         <div class="fitness-hero">
@@ -309,7 +338,7 @@
                 </ul>
                 <h3>6. Annulation et Suspension</h3>
                 <ul>
-                    <li><strong>Absence prolongée :</strong> Prévenez au moins 48h à l'avance.</li>
+                    <li><strong>Absence prolongée :</strong> Prévoyez au moins 48h à l'avance.</li>
                     <li><strong>Non-paiement :</strong> Après 15 jours de retard, l'accès est suspendu.</li>
                     <li><strong>Exclusion :</strong> Tout manquement grave peut entraîner l'exclusion définitive sans remboursement.</li>
                 </ul>
@@ -407,12 +436,13 @@
 
     <hr class="separator">
 
+    <!-- ═══════ BOUTONS ADMIN SÉPARÉS ═══════ -->
     <div class="admin-buttons-row">
         <button id="btn-ouvrir-admin-terrain" class="btn-secondary ripple">⚽ Admin Terrain</button>
         <button id="btn-ouvrir-admin-fitness" class="btn-secondary ripple">💃 Admin Fitness</button>
     </div>
 
-    <!-- PANNEAU ADMIN TERRAIN -->
+    <!-- ═══════ PANNEAU ADMIN TERRAIN ═══════ -->
     <div class="admin-panel" id="admin-panel-terrain" style="display: none;">
         <div class="admin-panel-header">
             <h2>⚽ Gestion du Terrain</h2>
@@ -421,14 +451,14 @@
 
         <div id="admin-stats-container" style="margin-bottom: 25px;">
             <h3 style="color: var(--primary-color); margin-bottom: 15px;">📊 Statistiques</h3>
-            <div id="admin-stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;"></div>
+            <div id="admin-stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px;"></div>
         </div>
 
         <div style="margin-bottom: 25px; text-align: center; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-            <button class="btn-attract ripple" onclick="genererRapportPDF()" style="background: linear-gradient(135deg, #dc3545, #b02a37); color: white; padding: 14px 28px; border: none; border-radius: 10px; font-weight: bold; font-size: 1rem; cursor: pointer;">
+            <button class="btn-attract ripple" onclick="genererRapportPDF()" style="background: linear-gradient(135deg, #dc3545, #b02a37); color: white; padding: 14px 24px; border: none; border-radius: 10px; font-weight: bold; font-size: 0.95rem; cursor: pointer;">
                 📄 Rapport PDF du mois
             </button>
-            <button class="btn-attract ripple" onclick="exporterReservationsExcel()" style="background: linear-gradient(135deg, #217346, #185C37); color: white; padding: 14px 28px; border: none; border-radius: 10px; font-weight: bold; font-size: 1rem; cursor: pointer;">
+            <button class="btn-attract ripple" onclick="exporterReservationsExcel()" style="background: linear-gradient(135deg, #217346, #185C37); color: white; padding: 14px 24px; border: none; border-radius: 10px; font-weight: bold; font-size: 0.95rem; cursor: pointer;">
                 📊 Export Excel
             </button>
         </div>
@@ -453,7 +483,7 @@
         </div>
     </div>
 
-    <!-- PANNEAU ADMIN FITNESS -->
+    <!-- ═══════ PANNEAU ADMIN FITNESS ═══════ -->
     <div class="admin-panel admin-panel-fitness" id="admin-panel-fitness" style="display: none;">
         <div class="admin-panel-header">
             <h2>💃 Gestion du Club Fitness</h2>
