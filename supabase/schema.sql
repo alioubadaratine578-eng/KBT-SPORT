@@ -263,7 +263,7 @@ begin
     ) values (
       p_site, p_ressource, trim(p_nom), trim(p_telephone), p_equipe_a, p_equipe_b,
       p_debut, v_fin, v_prix * p_duree_heures, (v_prix * p_duree_heures) / 2, p_mode,
-      'en_attente', now() + interval '30 minutes'
+      'en_attente', now() + interval '1 hour'
     )
     returning id into v_id;
   exception when exclusion_violation then
@@ -287,6 +287,44 @@ grant execute on function creneaux_occupes(uuid, timestamptz, timestamptz) to an
 --   'expirer-reservations', '* * * * *',
 --   $$ update reservations set statut = 'rejete'
 --      where statut = 'en_attente' and expire_at < now() $$
+-- );
+
+-- ------------------------------------------------------------
+-- SUPPRESSION AUTOMATIQUE (tous les secteurs) :
+--  - terrain : en attente créée il y a plus de 3 jours ; validée/rejetée/annulée
+--    dont le créneau est terminé depuis plus de 3 jours ;
+--  - camions : en attente créée il y a plus de 3 jours ; validée/rejetée dont
+--    la période de location est terminée depuis plus de 3 jours ;
+--  - salle : seules les demandes en attente créées il y a plus de 3 jours
+--    (les inscriptions validées n'ont pas de date de fin et sont conservées).
+-- ------------------------------------------------------------
+create or replace function nettoyer_demandes_anciennes()
+returns void
+language plpgsql
+security definer set search_path = public
+as $$
+begin
+  delete from reservations
+    where statut = 'en_attente' and created_at < now() - interval '3 days';
+  delete from reservations
+    where statut in ('valide', 'rejete', 'annule') and fin < now() - interval '3 days';
+
+  delete from demandes_location
+    where statut = 'en_attente' and created_at < now() - interval '3 days';
+  delete from demandes_location
+    where statut in ('valide', 'rejete') and date_fin < current_date - 3;
+
+  delete from inscriptions_salle
+    where statut = 'en_attente' and created_at < now() - interval '3 days';
+end;
+$$;
+
+revoke all on function nettoyer_demandes_anciennes() from public;
+
+-- À activer après pg_cron (tous les jours à 3h, heure UTC) :
+-- select cron.schedule(
+--   'nettoyer-demandes-anciennes', '0 3 * * *',
+--   $$ select nettoyer_demandes_anciennes() $$
 -- );
 
 -- ------------------------------------------------------------
