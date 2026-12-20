@@ -1,6 +1,7 @@
 import { supabaseServer } from '@/lib/supabase/server';
 import { changerStatut, changerStatutDemande, changerStatutInscription } from './actions';
 import FormulaireAction from './FormulaireAction';
+import { lienWhatsAppReservation } from './whatsapp';
 
 const fmt = (iso: string) =>
   new Date(iso).toLocaleString('fr-FR', { timeZone: 'Africa/Dakar', dateStyle: 'short', timeStyle: 'short' });
@@ -68,6 +69,23 @@ export default async function PageEspace() {
                       <FormulaireAction action={changerStatut.bind(null, r.id, 'rejete')} libelle="Rejeter" secondaire />
                     </>
                   )}
+                  {(() => {
+                    const lien = lienWhatsAppReservation({
+                      telephone: r.telephone,
+                      nomClient: r.nom_client,
+                      terrain: Array.isArray(r.ressources) ? r.ressources[0]?.nom : r.ressources?.nom,
+                      debut: r.debut,
+                      statut: r.statut,
+                    });
+                    return lien ? (
+                      <>
+                        <br />
+                        <a href={lien} target="_blank" rel="noopener noreferrer" className="secondaire">
+                          Envoyer sur WhatsApp
+                        </a>
+                      </>
+                    ) : null;
+                  })()}
                 </td>
               </tr>
             ))}
