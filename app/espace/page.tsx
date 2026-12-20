@@ -1,7 +1,20 @@
 import { supabaseServer } from '@/lib/supabase/server';
 import { changerStatut, changerStatutDemande, changerStatutInscription } from './actions';
 import FormulaireAction from './FormulaireAction';
-import { lienWhatsAppReservation } from './whatsapp';
+import { lienWhatsApp, messageReservation, messageInscription, messageDemandeLocation } from './whatsapp';
+
+// Bouton d'envoi WhatsApp affiché sous les actions, quand un message existe pour ce statut.
+function BoutonWhatsApp({ href }: { href: string | null }) {
+  if (!href) return null;
+  return (
+    <>
+      <br />
+      <a href={href} target="_blank" rel="noopener noreferrer" className="secondaire">
+        Envoyer sur WhatsApp
+      </a>
+    </>
+  );
+}
 
 const fmt = (iso: string) =>
   new Date(iso).toLocaleString('fr-FR', { timeZone: 'Africa/Dakar', dateStyle: 'short', timeStyle: 'short' });
@@ -69,23 +82,21 @@ export default async function PageEspace() {
                       <FormulaireAction action={changerStatut.bind(null, r.id, 'rejete')} libelle="Rejeter" secondaire />
                     </>
                   )}
-                  {(() => {
-                    const lien = lienWhatsAppReservation({
-                      telephone: r.telephone,
-                      nomClient: r.nom_client,
-                      terrain: Array.isArray(r.ressources) ? r.ressources[0]?.nom : r.ressources?.nom,
-                      debut: r.debut,
-                      statut: r.statut,
-                    });
-                    return lien ? (
-                      <>
-                        <br />
-                        <a href={lien} target="_blank" rel="noopener noreferrer" className="secondaire">
-                          Envoyer sur WhatsApp
-                        </a>
-                      </>
-                    ) : null;
-                  })()}
+                  <BoutonWhatsApp
+                    href={lienWhatsApp(
+                      r.telephone,
+                      messageReservation(r.statut, {
+                        nomClient: r.nom_client,
+                        telephone: r.telephone,
+                        debut: r.debut,
+                        fin: r.fin,
+                        equipeA: r.equipe_a,
+                        equipeB: r.equipe_b,
+                        acompte: r.acompte,
+                        modePaiement: r.mode_paiement,
+                      })
+                    )}
+                  />
                 </td>
               </tr>
             ))}
@@ -130,6 +141,16 @@ export default async function PageEspace() {
                       <FormulaireAction action={changerStatutInscription.bind(null, i.id, 'rejete')} libelle="Rejeter" secondaire />
                     </>
                   )}
+                  <BoutonWhatsApp
+                    href={lienWhatsApp(
+                      i.telephone,
+                      messageInscription(
+                        i.statut,
+                        i.nom_client,
+                        (Array.isArray(i.formules_salle) ? i.formules_salle[0]?.libelle : i.formules_salle?.libelle) ?? 'salle'
+                      )
+                    )}
+                  />
                 </td>
               </tr>
             ))}
@@ -175,6 +196,18 @@ export default async function PageEspace() {
                       <FormulaireAction action={changerStatutDemande.bind(null, d.id, 'rejete')} libelle="Rejeter" secondaire />
                     </>
                   )}
+                  <BoutonWhatsApp
+                    href={lienWhatsApp(
+                      d.telephone,
+                      messageDemandeLocation(
+                        d.statut,
+                        d.nom_client,
+                        (Array.isArray(d.ressources) ? d.ressources[0]?.nom : d.ressources?.nom) ?? 'camion',
+                        d.date_debut,
+                        d.date_fin
+                      )
+                    )}
+                  />
                 </td>
               </tr>
             ))}
