@@ -21,9 +21,9 @@
       .splash-logo, .choice-brand-logo, .brand-logo, .footer-logo { 
           max-width: 100%; 
           height: auto; 
-          object-fit: contain; 
+          object-fit: contain !important; 
+          border-radius: 16px !important;
       }
-      /* Le logo fitness garde sa forme carrée avec fond blanc pour bien ressortir */
       .choice-logo, .fitness-logo {
           object-fit: contain !important;
           background-color: #ffffff !important;
@@ -69,7 +69,6 @@
             </div>
             <div class="choice-card" onclick="chooseSection('fitness')">
                 <div class="choice-card-glow"></div>
-                <!-- NOM EXACT DU LOGO ICI -->
                 <img src="logo fitness club.jpeg" alt="Fitness" class="choice-logo">
                 <h2>💃 Club Fitness</h2>
                 <p>Cours de danse & fitness</p>
@@ -236,7 +235,6 @@
     <div id="tab-fitness" class="tab-content">
 
         <div class="fitness-hero">
-            <!-- NOM EXACT DU LOGO ICI -->
             <img src="logo fitness club.jpeg" alt="Club Fitness KBT SPORT" class="fitness-logo">
             <h2>Club Fitness</h2>
             <p>Cours de danse collectifs — Tous les jours<br><strong>Ouvert 7j/7</strong></p>
@@ -247,7 +245,6 @@
                 <span class="musculation-icon">🏋️</span>
                 <h3>Salle de Musculation</h3>
             </div>
-            <!-- NOM EXACT DE LA SALLE ICI -->
             <img src="salle.jpg" alt="Salle de musculation KBT SPORT" class="musculation-preview">
             <p class="musculation-desc">Matériel complet disponible sur place</p>
         </div>

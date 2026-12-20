@@ -11,7 +11,11 @@ const firebaseConfig = {
     databaseURL: "https://kbt-sport-default-rtdb.firebaseio.com/"
 };
 
-firebase.initializeApp(firebaseConfig);
+if (typeof firebase === 'undefined') {
+    console.error("Firebase n'est pas chargé. Vérifiez les balises <script> dans index.html.");
+} else {
+    firebase.initializeApp(firebaseConfig);
+}
 const database = firebase.database();
 
 // ============================================
@@ -21,7 +25,7 @@ const WAVE_LINK = "https://pay.wave.com/m/M_sn_BGrpfVLX6coi/c/sn/";
 const OM_LINK = "tel:%23144%2339%23619506%23";
 const VALIDATION_DELAY_MS = 30 * 60 * 1000;
 
-// CODES ADMIN
+// CODES ADMIN (⚠️ À CHANGER APRÈS MISE EN LIGNE)
 const ADMIN_PASSWORD_TERRAIN = "KBT2026";
 const ADMIN_PASSWORD_FITNESS = "KBTFIT2026";
 
