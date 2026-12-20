@@ -1,6 +1,6 @@
 /* ==========================================
-   KBT SPORT - STYLES COMPLETS v7
-   SPLASH MAGIC • NÉON DORÉ • 100% RESPONSIVE MOBILE
+   KBT SPORT - STYLES COMPLETS v8
+   SPLASH MAGIC • NÉON DORÉ • 2 CARTES CÔTE À CÔTE MOBILE
    ========================================== */
 
 :root {
@@ -551,7 +551,7 @@ h1 {
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: var(--bg-input);
     color: #fff;
-    font-size: 16px; /* 16px évite le zoom auto sur iPhone */
+    font-size: 16px;
 }
 
 .payment-notice {
@@ -672,7 +672,7 @@ button[type="submit"] {
     opacity: 0.5;
 }
 
-/* ═══════ ADMIN & TABLEAUX (Scroll mobile) ═══════ */
+/* ═══════ ADMIN & TABLEAUX ═══════ */
 .admin-panel {
     margin-top: 20px;
     background: linear-gradient(160deg, rgba(26, 29, 37, 0.95), rgba(18, 20, 26, 0.98));
@@ -862,10 +862,10 @@ th {
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ══════════════════════════════════════════
-   RESPONSIVE MULTI-TÉLÉPHONES (TOUS ÉCRANS)
+   RESPONSIVE MULTI-TÉLÉPHONES
    ══════════════════════════════════════════ */
 
-/* Tablettes et grands téléphones */
+/* Tablettes */
 @media (max-width: 768px) {
     body { padding: 14px; }
     .container { padding: 30px 20px; }
@@ -874,54 +874,81 @@ th {
     .footer-top { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* Téléphones standards (iPhone / Android) */
+/* Téléphones : on GARDE LES 2 CARTES CÔTE À CÔTE */
 @media (max-width: 560px) {
     body { padding: 10px; }
     .container {
-        padding: 24px 15px;
+        padding: 24px 14px;
         border-radius: 18px;
         width: 100%;
     }
 
-    /* Écran de choix : 1 colonne pour que tout soit lisible */
     .choice-cards {
-        grid-template-columns: 1fr;
-        gap: 14px;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
     }
-    .choice-card { padding: 22px 14px 18px; }
-    .choice-card img { width: 82px; height: 82px; }
-    .choice-card h2 { font-size: 1.15rem; }
-    .choice-prompt { font-size: 0.95rem; margin: 14px 0 16px; }
-    .choice-subtitle { letter-spacing: 2.5px; font-size: 0.75rem; }
+    .choice-card {
+        padding: 16px 8px 14px;
+    }
+    .choice-card img {
+        width: 68px;
+        height: 68px;
+        border-radius: 12px;
+        padding: 3px;
+        margin-bottom: 10px;
+    }
+    .choice-card h2 {
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+    }
+    .choice-card p {
+        font-size: 0.72rem;
+        margin-bottom: 10px;
+        line-height: 1.25;
+    }
+    .choice-cta {
+        padding: 8px 14px;
+        font-size: 0.78rem;
+    }
+    .choice-prompt {
+        font-size: 0.92rem;
+        margin: 12px 0 14px;
+    }
+    .choice-subtitle {
+        letter-spacing: 2px;
+        font-size: 0.72rem;
+    }
+    .choice-brand-logo {
+        width: 84px;
+        max-width: 38vw;
+        padding: 4px;
+    }
 
-    /* Onglets */
     .main-tabs { gap: 6px; padding: 5px; }
     .main-tab { font-size: 0.84rem; padding: 10px 6px; }
 
-    /* Stats */
     .stats-row { padding: 14px 10px; gap: 8px; }
     .stat-item { min-width: 70px; }
 
-    /* Créneaux : 2 colonnes bien lisibles */
     .slots-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
+        gap: 7px;
     }
-    .slot-btn { font-size: 0.78rem; padding: 10px 4px; }
+    .slot-btn {
+        font-size: 0.74rem;
+        padding: 9px 3px;
+    }
 
-    /* Formules : 1 colonne */
     .formules-grid { grid-template-columns: 1fr; }
 
-    /* Images : hauteur limitée pour mobile */
     .terrain-preview, .musculation-preview {
         max-height: 220px;
         margin: 12px 0;
     }
 
-    /* Footer : 1 colonne centrée */
     .footer-top {
         grid-template-columns: 1fr;
-        gap: 18px;
+        gap: 16px;
     }
     .footer-dev-card {
         flex-direction: column;
@@ -929,10 +956,10 @@ th {
         padding: 16px;
     }
     .hours-grid { grid-template-columns: 1fr; }
+
     .admin-buttons-row { flex-direction: column; }
     .admin-buttons-row button { width: 100%; }
 
-    /* Toast plein largeur en bas */
     .toast {
         left: 12px;
         right: 12px;
@@ -943,16 +970,15 @@ th {
 
 /* Très petits téléphones (320px - 375px) */
 @media (max-width: 390px) {
-    h1 { font-size: 1.55rem; letter-spacing: 1px; }
-    .brand-logo { width: 82px; height: 82px; }
+    h1 { font-size: 1.45rem; letter-spacing: 1px; }
+    .brand-logo { width: 80px; height: 80px; }
+    .choice-card img { width: 60px; height: 60px; }
+    .choice-card h2 { font-size: 0.88rem; }
+    .choice-card p { font-size: 0.68rem; }
+    .choice-cta { padding: 7px 12px; font-size: 0.74rem; }
     .slots-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-    .slot-btn { font-size: 0.72rem; padding: 9px 2px; }
+    .slot-btn { font-size: 0.7rem; padding: 8px 2px; }
     .main-tab { font-size: 0.78rem; padding: 9px 4px; }
-    .btn-attract { font-size: 0.9rem; padding: 13px 16px; }
-    button[type="submit"] { font-size: 0.92rem; padding: 13px; }
-    .choice-card img { width: 72px; height: 72px; }
-    .choice-card h2 { font-size: 1.05rem; }
-    .rules-section { padding: 14px; }
 }
 
 /* Accessibilité : réduire animations */
