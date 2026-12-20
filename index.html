@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="splash.css">
     <style>
-      /* Correction pour l'affichage des images */
       img { max-width: 100%; }
       .terrain-preview, .musculation-preview { 
           display: block; 
@@ -18,11 +17,24 @@
           border-radius: 14px; 
           margin: 15px 0;
       }
-      .splash-logo, .choice-brand-logo, .brand-logo, .footer-logo { 
+      .splash-logo, .brand-logo, .footer-logo { 
           max-width: 100%; 
           height: auto; 
           object-fit: contain !important; 
           border-radius: 16px !important;
+      }
+      .choice-brand-logo {
+          width: 115px;
+          height: auto;
+          max-height: 130px;
+          object-fit: contain !important;
+          background-color: #ffffff !important;
+          border-radius: 16px !important;
+          padding: 6px;
+          border: 3px solid var(--primary-color);
+          box-shadow: 0 0 25px rgba(255, 201, 60, 0.35);
+          display: block;
+          margin: 0 auto 12px auto;
       }
       .choice-logo, .fitness-logo {
           object-fit: contain !important;
@@ -34,10 +46,11 @@
 </head>
 <body>
 
-<!-- ═══════ SPLASH SCREEN ═══════ -->
+<!-- SPLASH SCREEN -->
 <div id="splash-screen">
     <div class="splash-content">
         <div class="splash-logo-wrapper">
+            <div class="splash-ring-3"></div>
             <div class="splash-ring"></div>
             <div class="splash-ring-2"></div>
             <img src="logo.jpeg" alt="KBT SPORT" class="splash-logo">
@@ -50,16 +63,18 @@
     <div class="splash-bottom-bar"></div>
 </div>
 
-<!-- ═══════ ÉCRAN DE CHOIX ═══════ -->
+<!-- ÉCRAN DE CHOIX -->
 <div id="choice-screen" style="display: none;">
     <div class="choice-content">
         <div class="choice-header">
-            <img src="logo.jpeg" alt="KBT SPORT" class="choice-brand-logo">
+            <!-- Logo Karang Business uniquement en haut -->
+            <img src="logo-karang.jpeg" alt="Karang Business Tine & Frères" class="choice-brand-logo">
             <h1>KBT SPORT</h1>
             <p class="choice-subtitle">Karang Poste</p>
             <p class="choice-prompt">Choisissez votre espace 👇</p>
         </div>
         <div class="choice-cards">
+            <!-- Carte Football : logo vert -->
             <div class="choice-card" onclick="chooseSection('football')">
                 <div class="choice-card-glow"></div>
                 <img src="logo.jpeg" alt="Football" class="choice-logo">
@@ -67,9 +82,10 @@
                 <p>Réservez votre terrain</p>
                 <span class="choice-cta">Entrer →</span>
             </div>
+            <!-- Carte Club Fitness : logo bleu -->
             <div class="choice-card" onclick="chooseSection('fitness')">
                 <div class="choice-card-glow"></div>
-                <img src="logo fitness club.jpeg" alt="Fitness" class="choice-logo">
+                <img src="logofitness.jpeg" alt="Fitness" class="choice-logo">
                 <h2>💃 Club Fitness</h2>
                 <p>Cours de danse & fitness</p>
                 <span class="choice-cta">Entrer →</span>
@@ -85,13 +101,12 @@
 
     <button class="btn-retour-choix" onclick="retourChoix()">🏠 Changer d'espace</button>
 
-    <!-- ═══════ ONGLETS PRINCIPAUX ═══════ -->
     <div class="main-tabs">
         <button class="main-tab active" data-tab="football" onclick="switchTab('football')">⚽ Football</button>
         <button class="main-tab" data-tab="fitness" onclick="switchTab('fitness')">💃 Club Fitness</button>
     </div>
 
-    <!-- ═══════ SECTION FOOTBALL ═══════ -->
+    <!-- SECTION FOOTBALL -->
     <div id="tab-football" class="tab-content active">
 
         <div class="stats-row">
@@ -231,11 +246,11 @@
         </form>
     </div>
 
-    <!-- ═══════ SECTION CLUB FITNESS ═══════ -->
+    <!-- SECTION CLUB FITNESS -->
     <div id="tab-fitness" class="tab-content">
 
         <div class="fitness-hero">
-            <img src="logo fitness club.jpeg" alt="Club Fitness KBT SPORT" class="fitness-logo">
+            <img src="logofitness.jpeg" alt="Club Fitness KBT SPORT" class="fitness-logo">
             <h2>Club Fitness</h2>
             <p>Cours de danse collectifs — Tous les jours<br><strong>Ouvert 7j/7</strong></p>
         </div>
@@ -245,7 +260,7 @@
                 <span class="musculation-icon">🏋️</span>
                 <h3>Salle de Musculation</h3>
             </div>
-            <img src="salle.jpg" alt="Salle de musculation KBT SPORT" class="musculation-preview">
+            <img src="salle2.jpeg" alt="Salle de musculation KBT SPORT" class="musculation-preview">
             <p class="musculation-desc">Matériel complet disponible sur place</p>
         </div>
 
@@ -392,13 +407,12 @@
 
     <hr class="separator">
 
-    <!-- ═══════ BOUTONS ADMIN SÉPARÉS ═══════ -->
     <div class="admin-buttons-row">
         <button id="btn-ouvrir-admin-terrain" class="btn-secondary ripple">⚽ Admin Terrain</button>
         <button id="btn-ouvrir-admin-fitness" class="btn-secondary ripple">💃 Admin Fitness</button>
     </div>
 
-    <!-- ═══════ PANNEAU ADMIN TERRAIN ═══════ -->
+    <!-- PANNEAU ADMIN TERRAIN -->
     <div class="admin-panel" id="admin-panel-terrain" style="display: none;">
         <div class="admin-panel-header">
             <h2>⚽ Gestion du Terrain</h2>
@@ -439,7 +453,7 @@
         </div>
     </div>
 
-    <!-- ═══════ PANNEAU ADMIN FITNESS ═══════ -->
+    <!-- PANNEAU ADMIN FITNESS -->
     <div class="admin-panel admin-panel-fitness" id="admin-panel-fitness" style="display: none;">
         <div class="admin-panel-header">
             <h2>💃 Gestion du Club Fitness</h2>
