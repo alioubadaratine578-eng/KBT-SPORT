@@ -12,12 +12,18 @@ const STYLE = `
 @keyframes introTourne {
   from { transform: rotateY(0deg); } to { transform: rotateY(360deg); }
 }
+@keyframes introFond {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
 .intro-overlay {
   position: fixed; inset: 0; z-index: 50;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: #070b14;
+  background: linear-gradient(120deg, #070b14, #0b2a3d, #072c2a, #0a1a33, #070b14);
+  background-size: 300% 300%;
   padding: 24px; text-align: center;
-  animation: introFondu 0.4s ease both;
+  animation: introFondu 0.4s ease both, introFond 14s ease infinite;
 }
 .intro-logo {
   height: 140px; background: #fff; border-radius: 14px; padding: 8px;
@@ -36,6 +42,7 @@ const STYLE = `
 .intro-contenu { animation: introFondu 0.4s ease both; }
 @media (prefers-reduced-motion: reduce) {
   .intro-overlay, .intro-logo, .intro-contenu { animation: none; }
+  .intro-overlay { background: #070b14; }
 }
 `;
 
