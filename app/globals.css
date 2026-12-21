@@ -109,6 +109,20 @@ h2 { margin: 16px 0 8px; }
   th, td { padding: 6px 4px; }
   .accueil-secteurs { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
   .accueil-carte img { height: 90px !important; }
+  img { max-width: 100%; }
+  main { padding-bottom: 84px; }
+  .carte-entete, .carte-ligne { flex-wrap: wrap; }
+  .carte-imprimable { margin: 12px auto; }
+  .carte-matricule strong { font-size: 18px; }
+}
+
+/* Très petits téléphones (moins de 380 px) : une seule colonne */
+@media (max-width: 380px) {
+  h1 { font-size: 1.3rem; }
+  .accueil-secteurs { grid-template-columns: 1fr !important; }
+  .grille { grid-template-columns: 1fr; }
+  .creneau { font-size: 0.75rem; }
+  .carte { padding: 12px; }
 }
 
 /* Fond de marque : bâche KBT, très discrète derrière tout le site */
