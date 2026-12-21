@@ -47,7 +47,7 @@ export async function changerStatutElevage(id: string, statut: 'valide' | 'rejet
   revalidatePath('/espace');
 }
 
-// Crée le QR code du mois pour un abonné validé. Le mois suit le dernier QR (ou part d'aujourd'hui).
+// Crée le QR code du mois pour un abonné validé. Valable dès aujourd'hui, un mois.
 export async function renouvelerAbonnement(inscriptionId: string) {
   const supabase = await supabaseServer();
   const { data: ins, error: errIns } = await supabase
@@ -59,18 +59,8 @@ export async function renouvelerAbonnement(inscriptionId: string) {
   if (ins.statut !== 'valide') throw new Error("L'inscription doit être validée avant le QR");
 
   const aujourdhui = new Date().toLocaleDateString('fr-CA', { timeZone: 'Africa/Dakar' });
-  const { data: dernier } = await supabase
-    .from('abonnements_qr')
-    .select('fin')
-    .eq('inscription_id', inscriptionId)
-    .order('fin', { ascending: false })
-    .limit(1)
-    .maybeSingle();
-
-  // Si le dernier QR est encore valable, le nouveau mois commence le lendemain de sa fin
-  const debut = dernier && dernier.fin >= aujourdhui
-    ? new Date(new Date(dernier.fin + 'T00:00:00Z').getTime() + 86400000).toISOString().slice(0, 10)
-    : aujourdhui;
+  // La période commence le jour où le paiement est confirmé (création du QR)
+  const debut = aujourdhui;
   const f = new Date(debut + 'T00:00:00Z');
   f.setUTCMonth(f.getUTCMonth() + 1);
   f.setUTCDate(f.getUTCDate() - 1);
