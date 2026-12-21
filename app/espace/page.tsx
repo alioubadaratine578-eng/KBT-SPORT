@@ -240,7 +240,7 @@ async function SectionSalle({ filtres }: { filtres: Filtres }) {
                           qrParInscription.get(i.id)!.fin,
                           `${origine}/abonnement/${qrParInscription.get(i.id)!.token}`
                         )
-                      )}
+                      ) ?? undefined}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="bouton-decouvrir"
