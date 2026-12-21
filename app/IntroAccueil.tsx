@@ -58,9 +58,6 @@ export default function IntroAccueil({ children }: { children: ReactNode }) {
           <img src="/logos/groupe-bleu.png" alt="KARANG BUSINESS" className="intro-logo" />
           <h1 className="intro-titre">BIENVENUE chez KARANG BUSINESS</h1>
           <p className="intro-sous-titre">Tine et frères · Karang Poste, Sénégal</p>
-          <button type="button" className="intro-passer" onClick={() => setOuvert(true)}>
-            Passer
-          </button>
         </div>
       )}
 
