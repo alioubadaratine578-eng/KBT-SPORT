@@ -110,3 +110,14 @@ h2 { margin: 16px 0 8px; }
   .accueil-secteurs { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
   .accueil-carte img { height: 90px !important; }
 }
+
+/* Fond de marque : bâche KBT, très discrète derrière tout le site */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('/fond-karang.jpg') center / cover no-repeat;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: -1;
+}
