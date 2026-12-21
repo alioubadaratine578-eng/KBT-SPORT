@@ -123,3 +123,13 @@ export function messageDemandeLocation(
   }
   return null;
 }
+
+// Message envoyé au client avec le lien de son QR d'abonnement (à présenter au vigile).
+export function messageQrAbonnement(nomClient: string, formule: string, fin: string, lien: string) {
+  return [
+    `Bonjour ${nomClient},`,
+    `Votre abonnement ${formule} au KBT Fitness Club est valable jusqu'au ${fin}.`,
+    `Voici votre QR code à présenter à l'entrée : ${lien}`,
+    `Merci de votre confiance.`,
+  ].join('\n');
+}

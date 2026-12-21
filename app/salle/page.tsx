@@ -24,6 +24,7 @@ export default function PageSalle() {
   const [tel, setTel] = useState('');
   const [mode, setMode] = useState<'wave' | 'orange_money' | 'especes'>('wave');
   const [message, setMessage] = useState('');
+  const [photo, setPhoto] = useState<File | null>(null);
   const [erreur, setErreur] = useState('');
   const [envoi, setEnvoi] = useState(false);
 
@@ -49,15 +50,37 @@ export default function PageSalle() {
     setMessage('');
     if (!formule) return setErreur('Choisis une formule.');
     setEnvoi(true);
-    const { error } = await supabase.rpc('creer_inscription_salle', {
+    if (formule.type === 'abonnement' && !photo) return setErreur("Ajoute ta photo pour l'abonnement.");
+    if (photo && photo.size > 5 * 1024 * 1024) return setErreur('Photo trop lourde (5 Mo maximum).');
+    const { data: inscriptionId, error } = await supabase.rpc('creer_inscription_salle', {
       p_site: SITE,
       p_formule: formule.id,
       p_nom: nom,
       p_telephone: tel,
       p_mode: mode,
     });
+    if (error) {
+      setEnvoi(false);
+      return setErreur(error.message);
+    }
+    if (photo && inscriptionId) {
+      const ext = photo.type === 'image/png' ? 'png' : photo.type === 'image/webp' ? 'webp' : 'jpg';
+      const chemin = `${inscriptionId}.${ext}`;
+      const { error: errPhoto } = await supabase.storage
+        .from('photos-membres')
+        .upload(chemin, photo, { contentType: photo.type, upsert: false });
+      if (errPhoto) {
+        setEnvoi(false);
+        return setErreur("Inscription enregistrée, mais la photo n'a pas pu être envoyée : " + errPhoto.message);
+      }
+      const { error: errLien } = await supabase.rpc('definir_photo_inscription', { p_id: inscriptionId, p_path: chemin });
+      if (errLien) {
+        setEnvoi(false);
+        return setErreur(errLien.message);
+      }
+    }
     setEnvoi(false);
-    if (error) return setErreur(error.message);
+    setPhoto(null);
     setMessage(
       mode === 'especes'
         ? `Demande enregistrée. Règle les frais d'inscription de ${fcfa(formule.frais_inscription)} en espèces à la salle. Ton inscription sera confirmée par le gérant.`
@@ -110,6 +133,13 @@ export default function PageSalle() {
         <input value={nom} onChange={(e) => setNom(e.target.value)} required />
         <label>Numéro WhatsApp</label>
         <input type="tel" value={tel} onChange={(e) => setTel(e.target.value)} required />
+        <label>Ta photo d'identité{formule?.type === 'abonnement' ? ' (obligatoire pour l’abonnement)' : ' (facultative)'}</label>
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          required={formule?.type === 'abonnement'}
+          onChange={(e) => setPhoto(e.target.files?.[0] ?? null)}
+        />
         <label>Mode de paiement des frais d'inscription</label>
         <select value={mode} onChange={(e) => setMode(e.target.value as 'wave' | 'orange_money' | 'especes')}>
           <option value="wave">Wave</option>

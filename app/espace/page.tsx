@@ -5,9 +5,11 @@ import {
   changerStatutDemande,
   changerStatutInscription,
   changerStatutElevage,
+  renouvelerAbonnement,
 } from './actions';
 import FormulaireAction from './FormulaireAction';
-import { lienWhatsApp, messageReservation, messageInscription, messageDemandeLocation } from './whatsapp';
+import { headers } from 'next/headers';
+import { lienWhatsApp, messageReservation, messageInscription, messageDemandeLocation, messageQrAbonnement } from './whatsapp';
 
 // Bouton d'envoi WhatsApp affiché sous les actions, quand un message existe pour ce statut.
 function BoutonWhatsApp({ href }: { href: string | null }) {
@@ -133,6 +135,12 @@ async function SectionTerrain({ filtres }: { filtres: Filtres }) {
                     <FormulaireAction action={changerStatut.bind(null, r.id, 'rejete')} libelle="Rejeter" secondaire />
                   </>
                 )}
+                {r.statut === 'valide' && (
+                  <>
+                    <br />
+                    <a href={`/espace/recu/${r.id}`} target="_blank" rel="noopener noreferrer">Imprimer le reçu</a>
+                  </>
+                )}
                 <BoutonWhatsApp
                   href={lienWhatsApp(
                     r.telephone,
@@ -162,10 +170,23 @@ async function SectionSalle({ filtres }: { filtres: Filtres }) {
   const supabase = await supabaseServer();
   const { data, error } = await supabase
     .from('inscriptions_salle')
-    .select('id, nom_client, telephone, mode_paiement, montant_inscription, statut, created_at, formules_salle(libelle)')
+    .select('id, nom_client, telephone, mode_paiement, montant_inscription, statut, created_at, formules_salle(libelle, type)')
     .order('created_at', { ascending: false });
   if (error) return <p className="message-err">Erreur : {error.message}</p>;
   const lignes = filtrer(data ?? [], filtres, (i: any) => jourDakar(i.created_at));
+
+  // QR valables (le plus récent par inscription), pour envoyer le lien au client
+  const { data: qrs } = await supabase
+    .from('abonnements_qr')
+    .select('inscription_id, token, fin')
+    .gte('fin', jourDakar(new Date().toISOString()))
+    .order('fin', { ascending: false });
+  const qrParInscription = new Map<string, { token: string; fin: string }>();
+  for (const q of qrs ?? []) {
+    if (!qrParInscription.has(q.inscription_id)) qrParInscription.set(q.inscription_id, { token: q.token, fin: q.fin });
+  }
+  const h = await headers();
+  const origine = `https://${h.get('host')}`;
 
   return (
     <div className="carte">
@@ -199,6 +220,39 @@ async function SectionSalle({ filtres }: { filtres: Filtres }) {
                   <>
                     <FormulaireAction action={changerStatutInscription.bind(null, i.id, 'valide')} libelle="Valider" />{' '}
                     <FormulaireAction action={changerStatutInscription.bind(null, i.id, 'rejete')} libelle="Rejeter" secondaire />
+                  </>
+                )}
+                {i.statut === 'valide' && (Array.isArray(i.formules_salle) ? i.formules_salle[0]?.type : i.formules_salle?.type) === 'abonnement' && (
+                  <>
+                    <br />
+                    <FormulaireAction action={renouvelerAbonnement.bind(null, i.id)} libelle="Paiement du mois reçu : générer le QR" secondaire />
+                  </>
+                )}
+                {qrParInscription.has(i.id) && (
+                  <>
+                    <br />
+                    <a
+                      href={lienWhatsApp(
+                        i.telephone,
+                        messageQrAbonnement(
+                          i.nom_client,
+                          nomFormule(i.formules_salle) ?? 'abonnement',
+                          qrParInscription.get(i.id)!.fin,
+                          `${origine}/abonnement/${qrParInscription.get(i.id)!.token}`
+                        )
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bouton-decouvrir"
+                    >
+                      Envoyer le QR sur WhatsApp
+                    </a>
+                  </>
+                )}
+                {i.statut === 'valide' && (
+                  <>
+                    <br />
+                    <a href={`/espace/carte/${i.id}`} target="_blank" rel="noopener noreferrer">Carte membre</a>
                   </>
                 )}
                 <BoutonWhatsApp
