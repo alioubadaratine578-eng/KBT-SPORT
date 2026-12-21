@@ -86,7 +86,7 @@ export default function Accueil() {
         <p style={{ color: 'var(--discret)' }}>Tine et frères · Karang Poste, Sénégal</p>
       </header>
 
-      <section className="carte" style={{ marginBottom: 24 }}>
+      <section className="carte carte-presentation" style={{ marginBottom: 24 }}>
         <h2 style={{ marginTop: 0 }}>Présentation</h2>
         <p>
           KARANG BUSINESS, du groupe Tine et frères, réunit plusieurs activités à Karang Poste, au Sénégal : terrain de
@@ -106,7 +106,7 @@ export default function Accueil() {
       </section>
 
       <h2>Nos secteurs</h2>
-      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
+      <section className="accueil-secteurs" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
         {SECTEURS.map((s, i) => {
           const contenu = (
             <div className="carte accueil-carte" style={{ animationDelay: `${i * 0.12}s` }}>

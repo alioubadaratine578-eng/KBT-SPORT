@@ -58,3 +58,31 @@ th { color: var(--or-clair); }
 .badge.valide { background: #0f3324; color: var(--vert); }
 .badge.rejete, .badge.annule { background: #3a1212; color: var(--rouge); }
 form.inline { display: inline; }
+
+/* Liens et textes */
+a { color: var(--or); }
+p { margin: 8px 0; }
+h2 { margin: 16px 0 8px; }
+.carte h2:first-child { margin-top: 0; }
+
+/* Accueil : bloc de présentation mis en valeur */
+.carte-presentation { border-left: 3px solid var(--or); background: linear-gradient(180deg, var(--or-doux), var(--carte) 60%); }
+
+/* Tableaux : défilement horizontal si l'écran est étroit (seulement pour les cartes qui contiennent un tableau) */
+.carte:has(> table) { overflow-x: auto; }
+
+/* Téléphones */
+@media (max-width: 600px) {
+  body { padding: 12px; }
+  main { max-width: 100%; }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.1rem; }
+  .carte { padding: 14px; border-radius: 10px; }
+  button { min-height: 44px; }
+  .creneau { min-height: 44px; font-size: 0.8rem; }
+  .grille { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+  table { font-size: 0.85rem; }
+  th, td { padding: 6px 4px; }
+  .accueil-secteurs { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .accueil-carte img { height: 90px !important; }
+}
