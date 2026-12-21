@@ -9,7 +9,7 @@ function BoutonWhatsApp({ href }: { href: string | null }) {
   return (
     <>
       <br />
-      <a href={href} target="_blank" rel="noopener noreferrer" className="secondaire">
+      <a href={href} target="_blank" rel="noopener noreferrer" className="bouton-decouvrir">
         Envoyer sur WhatsApp
       </a>
     </>

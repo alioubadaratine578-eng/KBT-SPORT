@@ -117,7 +117,7 @@ export default function Accueil() {
               />
               <h2 style={{ margin: '4px 0' }}>{s.nom}</h2>
               <p style={{ color: 'var(--discret)', margin: '4px 0 8px' }}>{s.description}</p>
-              {s.href ? <strong>Découvrir →</strong> : <span style={{ color: 'var(--discret)' }}>Bientôt</span>}
+              {s.href ? <span className="bouton-decouvrir">Découvrir →</span> : <span style={{ color: 'var(--discret)' }}>Bientôt</span>}
             </div>
           );
           return s.href ? (

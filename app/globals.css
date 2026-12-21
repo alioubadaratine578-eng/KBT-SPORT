@@ -65,6 +65,30 @@ p { margin: 8px 0; }
 h2 { margin: 16px 0 8px; }
 .carte h2:first-child { margin-top: 0; }
 
+/* Bouton vert « Découvrir » : lueur au survol et reflet qui passe */
+.bouton-decouvrir {
+  position: relative; display: inline-block; overflow: hidden;
+  padding: 10px 22px; border-radius: 999px; font-weight: 700; color: #fff; text-decoration: none;
+  background: linear-gradient(180deg, #4ade80, #16a34a);
+  box-shadow: 0 0 0 1px rgba(134, 239, 172, 0.5), 0 6px 18px rgba(34, 197, 94, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.bouton-decouvrir::after {
+  content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+}
+.bouton-decouvrir:hover {
+  transform: translateY(-2px); color: #fff;
+  box-shadow: 0 0 0 1px #86efac, 0 0 22px rgba(74, 222, 128, 0.8);
+}
+.bouton-decouvrir:hover::after { animation: reflet 0.8s ease; }
+@keyframes reflet { from { left: -75%; } to { left: 125%; } }
+@media (prefers-reduced-motion: reduce) {
+  .bouton-decouvrir, .bouton-decouvrir:hover { transition: none; transform: none; }
+  .bouton-decouvrir:hover::after { animation: none; }
+}
+
 /* Accueil : bloc de présentation mis en valeur */
 .carte-presentation { border-left: 3px solid var(--or); background: linear-gradient(180deg, var(--or-doux), var(--carte) 60%); }
 
