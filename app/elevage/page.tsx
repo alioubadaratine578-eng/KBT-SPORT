@@ -1,6 +1,6 @@
 // Page du secteur élevage (KBT Élevage) : animaux regroupés par type, avec bouton Commander.
 
-const WHATSAPP = '221756418077';
+import BoutonCommander from './BoutonCommander';
 
 type Photo = { src: string; legende?: string };
 type Categorie = { id: string; titre: string; animal: string; photos: Photo[] };
@@ -81,10 +81,6 @@ const GROUPES: Groupe[] = [
   },
 ];
 
-function lienCommande(animal: string) {
-  const texte = encodeURIComponent(`Bonjour, je souhaite commander un ${animal} chez KBT Élevage.`);
-  return `https://wa.me/${WHATSAPP}?text=${texte}`;
-}
 
 const STYLE = `
 .elev-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 8px 0 24px; }
@@ -153,14 +149,7 @@ export default function PageElevage() {
                   <figure key={p.src} className="carte elev-carte" style={{ animationDelay: `${(i % 6) * 0.08}s` }}>
                     <img src={p.src} alt={p.legende ?? cat.titre} />
                     <figcaption className="elev-legende">{p.legende}</figcaption>
-                    <a
-                      href={lienCommande(cat.animal)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="elev-bouton"
-                    >
-                      Commander
-                    </a>
+                    <BoutonCommander animal={cat.animal} />
                   </figure>
                 ))}
               </div>

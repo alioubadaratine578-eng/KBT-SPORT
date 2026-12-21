@@ -35,3 +35,14 @@ export async function changerStatutInscription(id: string, statut: 'valide' | 'r
   if (error) throw new Error(error.message);
   revalidatePath('/espace');
 }
+
+// Valider ou rejeter une commande d'animaux (élevage).
+export async function changerStatutElevage(id: string, statut: 'valide' | 'rejete') {
+  const supabase = await supabaseServer();
+  const { error } = await supabase
+    .from('commandes_elevage')
+    .update({ statut })
+    .eq('id', id);
+  if (error) throw new Error(error.message);
+  revalidatePath('/espace');
+}
