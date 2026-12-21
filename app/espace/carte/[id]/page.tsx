@@ -71,8 +71,8 @@ export default async function PageCarte({ params }: { params: Promise<{ id: stri
                 Pas de photo
               </div>
             )}
-            <div className="carte-matricule" style={{ color: '#fff', flex: 1 }}>
-              <small>MATRICULE</small>
+            <div className="carte-matricule" style={{ color: '#3b1fa8', flex: 1, background: '#f5f3ff', borderColor: '#c4b5fd' }}>
+              <small style={{ color: '#6b7280' }}>MATRICULE</small>
               <strong>{matricule}</strong>
             </div>
           </div>
