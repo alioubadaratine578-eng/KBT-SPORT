@@ -69,7 +69,7 @@ as $$
     'photo_path', i.photo_path,
     'debut', a.debut,
     'fin', a.fin,
-    'valide', (a.fin >= (now() at time zone 'Africa/Dakar')::date and i.statut = 'valide')
+    'valide', (a.debut <= (now() at time zone 'Africa/Dakar')::date and a.fin >= (now() at time zone 'Africa/Dakar')::date and i.statut = 'valide')
   )
   from abonnements_qr a
   join inscriptions_salle i on i.id = a.inscription_id
