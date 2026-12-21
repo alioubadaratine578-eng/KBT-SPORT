@@ -7,7 +7,6 @@ export const metadata = {
 };
 
 const LIENS = [
-  { href: '/', libelle: 'Accueil' },
   { href: '/terrain', libelle: 'Terrain' },
   { href: '/salle', libelle: 'Salle' },
   { href: '/transport', libelle: 'Transport' },
@@ -18,10 +17,16 @@ const LIENS = [
 const STYLE_MENU = `
 .menu-haut {
   position: sticky; top: 0; z-index: 40;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px;
   padding: 10px 16px; background: rgba(7, 11, 20, 0.92); backdrop-filter: blur(6px);
   border-bottom: 1px solid rgba(45, 212, 191, 0.25);
 }
+.menu-haut .liens-secondaires { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.menu-haut .bouton-accueil {
+  background: #2dd4bf; color: #070b14; font-weight: 700; border-radius: 999px;
+  padding: 6px 16px; border-bottom: 0;
+}
+.menu-haut .bouton-accueil:hover { color: #070b14; background: #99f6e4; border-bottom-color: transparent; }
 .menu-haut a {
   color: #e8ecf5; text-decoration: none; font-weight: 600; font-size: 0.95rem;
   padding: 6px 4px; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s;
@@ -50,9 +55,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           WhatsApp
         </a>
         <nav className="menu-haut">
-          {LIENS.map((l) => (
-            <a key={l.href} href={l.href}>{l.libelle}</a>
-          ))}
+          <a href="/" className="bouton-accueil">Accueil</a>
+          <div className="liens-secondaires">
+            {LIENS.map((l) => (
+              <a key={l.href} href={l.href}>{l.libelle}</a>
+            ))}
+          </div>
         </nav>
         {children}
         <footer style={{ marginTop: 40, padding: '24px 16px', borderTop: '1px solid rgba(45, 212, 191, 0.25)', textAlign: 'center', color: '#9aa4b8', fontSize: '0.95rem' }}>

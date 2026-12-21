@@ -86,6 +86,26 @@ export default function Accueil() {
         <p style={{ color: 'var(--discret)' }}>Tine et frères · Karang Poste, Sénégal</p>
       </header>
 
+      <section className="carte" style={{ marginBottom: 24 }}>
+        <h2 style={{ marginTop: 0 }}>Présentation</h2>
+        <p>
+          KARANG BUSINESS, du groupe Tine et frères, réunit plusieurs activités à Karang Poste, au Sénégal : terrain de
+          minifoot, salle de sport, location de camions et élevage, avec logistique et commerce bientôt disponibles. Notre
+          objectif est de vous offrir des services simples, fiables et accessibles, que vous pouvez réserver en ligne ou
+          demander directement à notre équipe.
+        </p>
+        <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0', display: 'grid', gap: 6 }}>
+          <li><strong>Adresse :</strong> Karang Poste, Sénégal</li>
+          <li><strong>Horaires :</strong> 7j/7 et 24h/24</li>
+          <li>
+            <strong>Contact :</strong>{' '}
+            <a href="https://wa.me/221756418077" target="_blank" rel="noopener noreferrer">+221 75 641 80 77</a>{' '}
+            (WhatsApp et téléphone)
+          </li>
+        </ul>
+      </section>
+
+      <h2>Nos secteurs</h2>
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
         {SECTEURS.map((s, i) => {
           const contenu = (
