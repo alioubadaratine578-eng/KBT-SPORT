@@ -409,26 +409,30 @@ export default async function PageEspace({
 
   return (
     <main>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <div className="carte" style={{ padding: 10, margin: 0 }}>
+          <Link
+            href="/espace/tableau"
+            style={{
+              display: 'inline-block',
+              padding: '8px 16px',
+              borderRadius: 999,
+              border: '1px solid #a78bfa',
+              background: '#2e1065',
+              color: '#c4b5fd',
+              textDecoration: 'none',
+              fontWeight: 600,
+              whiteSpace: 'nowrap',
+            }}
+          >
+            Tableau de bord
+          </Link>
+        </div>
         <img src="/logos/groupe-bleu.png" alt="KARANG BUSINESS" style={{ height: 90, background: '#fff', borderRadius: 12, padding: 4 }} />
         <h1>Espace personnel</h1>
       </div>
 
       <nav className="elev-nav" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, margin: '16px 0' }}>
-        <Link
-          href="/espace/tableau"
-          style={{
-            padding: '8px 16px',
-            borderRadius: 999,
-            border: '1px solid #a78bfa',
-            background: '#2e1065',
-            color: '#c4b5fd',
-            textDecoration: 'none',
-            fontWeight: 600,
-          }}
-        >
-          Tableau de bord
-        </Link>
         {SECTEURS.map((s) => (
           <Link
             key={s.id}
