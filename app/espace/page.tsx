@@ -471,7 +471,7 @@ export default async function PageEspace({
           <a href="/transport">Transport</a>
           <a href="/elevage">KBT Élevage</a>
           <span className="espace-menu-titre">Espace personnel</span>
-          <a href="/espace">Espace admin (toutes les demandes)</a>
+          <a href="/espace">Espace personnel</a>
           <a href="/espace?secteur=terrain">Clients du terrain</a>
           <a href="/espace?secteur=salle">Clients de la salle</a>
           <a href="/espace?secteur=transport">Demandes de transport</a>
