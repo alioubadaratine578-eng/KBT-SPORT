@@ -1,5 +1,8 @@
 import './globals.css';
 import type { ReactNode } from 'react';
+import Script from 'next/script';
+
+const ID_GOOGLE_ANALYTICS = 'G-21LQK47F1B';
 
 export const metadata = {
   title: 'KARANG BUSINESS · Terrain, salle, transport et élevage à Karang Poste',
@@ -57,6 +60,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr">
       <body>
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${ID_GOOGLE_ANALYTICS}`} strategy="afterInteractive" />
+        <Script id="ga-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${ID_GOOGLE_ANALYTICS}');`}
+        </Script>
         <style>{STYLE_MENU}</style>
         <a
           href="https://wa.me/221756418077"
