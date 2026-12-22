@@ -410,11 +410,24 @@ export default async function PageEspace({
   return (
     <main>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-        <div className="carte" style={{ padding: 10, margin: 0 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'stretch' }}>
+          <Link
+            href="/"
+            style={{
+              padding: '8px 16px',
+              borderRadius: 999,
+              background: '#2dd4bf',
+              color: '#070b14',
+              textDecoration: 'none',
+              fontWeight: 700,
+              textAlign: 'center',
+            }}
+          >
+            Accueil
+          </Link>
           <Link
             href="/espace/tableau"
             style={{
-              display: 'inline-block',
               padding: '8px 16px',
               borderRadius: 999,
               border: '1px solid #a78bfa',
@@ -422,7 +435,7 @@ export default async function PageEspace({
               color: '#c4b5fd',
               textDecoration: 'none',
               fontWeight: 600,
-              whiteSpace: 'nowrap',
+              textAlign: 'center',
             }}
           >
             Tableau de bord
