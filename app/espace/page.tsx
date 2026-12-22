@@ -437,9 +437,6 @@ export default async function PageEspace({
 
       <aside className="espace-barre">
         <img src="/logos/groupe-bleu.png" alt="KARANG BUSINESS" style={{ height: 70, background: '#fff', borderRadius: 12, padding: 4, alignSelf: 'flex-start', marginBottom: 6 }} />
-        <Link href="/" className="espace-lien">Accueil</Link>
-        <Link href="/espace/tableau" className="espace-lien">Tableau de bord</Link>
-
         <div className="espace-titre">Secteurs</div>
         {SECTEURS.map((s) => (
           <Link
