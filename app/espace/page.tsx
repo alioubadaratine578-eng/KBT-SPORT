@@ -470,6 +470,7 @@ export default async function PageEspace({
           <a href="/espace/tableau">Tableau de bord</a>
           <span className="espace-menu-titre">Outils</span>
           <a href="/verifier">Vérifier un QR</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Karang+Poste+Senegal" target="_blank" rel="noopener noreferrer">Voir sur la carte</a>
           <a href="/mentions-legales">Mentions légales</a>
         </nav>
       </details>
