@@ -112,9 +112,10 @@ const STYLE = `
 }
 .elev-carte:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(45, 212, 191, 0.2); }
 .elev-carte img { width: 100%; height: 230px; object-fit: cover; display: block; transition: transform 0.6s ease; }
+.elev-carte > .elev-bouton, .elev-carte > form { margin-top: auto; }
 .elev-carte:hover img { transform: scale(1.06); }
 .elev-legende { padding: 14px 16px 0; color: #e8ecf5; font-weight: 700; font-size: 1.05rem; }
-.elev-description { margin: 8px 0 0; padding: 0 16px; color: var(--discret); font-size: 0.92rem; line-height: 1.55; }
+.elev-description { margin: 6px 0 14px; max-width: 640px; color: var(--discret); font-size: 0.95rem; line-height: 1.6; }
 .elev-bouton {
   margin: 14px 16px 16px; text-align: center; background: #2dd4bf; color: #0b0f1a;
   padding: 10px 12px; border-radius: 10px; font-weight: 700; text-decoration: none;
@@ -156,12 +157,12 @@ export default function PageElevage() {
           {groupe.categories.map((cat) => (
             <div key={cat.id} id={cat.id} style={{ scrollMarginTop: 80 }}>
               <h3 className="elev-sous-titre">{cat.titre}</h3>
+              {DESCRIPTIONS[cat.id] && <p className="elev-description">{DESCRIPTIONS[cat.id]}</p>}
               <div className="elev-grille">
                 {cat.photos.map((p, i) => (
                   <figure key={p.src} className="carte elev-carte" style={{ animationDelay: `${(i % 6) * 0.08}s` }}>
                     <img src={p.src} alt={p.legende ?? cat.titre} />
                     <figcaption className="elev-legende">{p.legende}</figcaption>
-                    <p className="elev-description">{DESCRIPTIONS[cat.id]}</p>
                     <BoutonCommander animal={cat.animal} />
                   </figure>
                 ))}
