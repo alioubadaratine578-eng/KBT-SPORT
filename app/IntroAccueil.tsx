@@ -35,6 +35,7 @@ const STYLE = `
 }
 .intro-ventilateur {
   width: min(70vw, 300px); height: auto; margin-top: 18px;
+  background: #fff; border-radius: 24px; padding: 10px; box-sizing: border-box;
   animation: introVentile 14s linear infinite;
   will-change: transform; backface-visibility: hidden; image-rendering: auto;
 }
