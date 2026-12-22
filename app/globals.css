@@ -135,3 +135,14 @@ body::before {
   pointer-events: none;
   z-index: -1;
 }
+
+/* Fond propre à un secteur (image du terrain sur la page Terrain) */
+.fond-secteur {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: -2;
+}
