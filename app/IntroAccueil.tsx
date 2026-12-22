@@ -48,31 +48,6 @@ const STYLE = `
 .intro-passer {
   background: none; border: none; color: #9aa4b8; cursor: pointer; text-decoration: underline; font-size: 0.9rem;
 }
-.intro-ligne {
-  display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap;
-  max-width: 900px; margin-top: 8px;
-}
-.intro-texte { text-align: center; }
-.intro-barre {
-  display: flex; flex-direction: column; gap: 6px; padding: 14px; min-width: 190px;
-  border-radius: 22px; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-}
-.intro-barre-titre {
-  font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #9aa4b8; padding: 0 12px 4px;
-}
-.intro-barre-lien {
-  display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px;
-  color: #ffffff; text-decoration: none; font-weight: 600; border: 1px solid transparent;
-}
-.intro-barre-lien:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.4); }
-.intro-point { width: 8px; height: 8px; border-radius: 50%; background: #2dd4bf; flex-shrink: 0; }
-@media (max-width: 600px) {
-  .intro-barre { min-width: 0; width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; }
-  .intro-barre-titre { width: 100%; text-align: center; }
-  .intro-barre-lien { padding: 8px 12px; }
-}
 .intro-contenu { animation: introFondu 0.4s ease both; }
 @media (prefers-reduced-motion: reduce) {
   .intro-overlay, .intro-logo, .intro-contenu, .intro-ventilateur { animation: none; }
@@ -98,19 +73,8 @@ export default function IntroAccueil({ children }: { children: ReactNode }) {
         <div className="intro-overlay" role="dialog" aria-label="Bienvenue KARANG BUSINESS">
           <img src="/logos/groupe-bleu.png" alt="KARANG BUSINESS" className="intro-logo" />
           <img src="/intro-secteurs.png" alt="Nos secteurs KBT" className="intro-ventilateur" />
-          <div className="intro-ligne">
-            <nav className="intro-barre" aria-label="Nos secteurs">
-              <span className="intro-barre-titre">Nos secteurs</span>
-              <a href="/terrain" className="intro-barre-lien"><span className="intro-point" />Terrain</a>
-              <a href="/salle" className="intro-barre-lien"><span className="intro-point" />Salle</a>
-              <a href="/transport" className="intro-barre-lien"><span className="intro-point" />Transport</a>
-              <a href="/elevage" className="intro-barre-lien"><span className="intro-point" />Élevage</a>
-            </nav>
-            <div className="intro-texte">
-              <h1 className="intro-titre">BIENVENUE chez KARANG BUSINESS</h1>
-              <p className="intro-sous-titre">Tine et frères · Karang Poste, Sénégal</p>
-            </div>
-          </div>
+          <h1 className="intro-titre">BIENVENUE chez KARANG BUSINESS</h1>
+          <p className="intro-sous-titre">Tine et frères · Karang Poste, Sénégal</p>
         </div>
       )}
 
