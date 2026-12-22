@@ -411,6 +411,13 @@ export default async function PageEspace({
     <main className="espace-layout">
       <style>{`
         .menu-haut .bouton-accueil { display: none; }
+        .espace-entete { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .espace-logo-tourne {
+          height: 70px; background: #fff; border-radius: 12px; padding: 4px;
+          animation: espaceVentile 8s linear infinite; will-change: transform;
+        }
+        @keyframes espaceVentile { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .espace-logo-tourne { animation: none; } }
         .espace-menu { position: relative; align-self: flex-start; }
         .espace-menu summary {
           list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
@@ -452,6 +459,8 @@ export default async function PageEspace({
         }
       `}</style>
 
+      <div className="espace-entete">
+        <img src="/logos/groupe-bleu.png" alt="KARANG BUSINESS" className="espace-logo-tourne" />
       <details className="espace-menu">
         <summary>☰ Menu</summary>
         <nav className="espace-menu-liste" aria-label="Menu du site">
@@ -474,6 +483,7 @@ export default async function PageEspace({
           <a href="/mentions-legales">Mentions légales</a>
         </nav>
       </details>
+      </div>
 
       <div style={{ minWidth: 0 }}>
         <h1>Espace personnel</h1>
