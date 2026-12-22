@@ -420,8 +420,9 @@ export default async function PageEspace({
           style={{
             padding: '8px 16px',
             borderRadius: 999,
-            border: '1px solid var(--or)',
-            color: 'var(--or)',
+            border: '1px solid #a78bfa',
+            background: '#2e1065',
+            color: '#c4b5fd',
             textDecoration: 'none',
             fontWeight: 600,
           }}
