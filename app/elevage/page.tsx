@@ -59,7 +59,7 @@ const GROUPES: Groupe[] = [
         id: 'pigeons',
         titre: 'Pigeons',
         animal: 'pigeon',
-        photos: [1, 2, 3, 4, 5, 6].map((n) => ({ src: `/elevage/pigeon-${n}.jpg`, legende: `Pigeon ${n}` })),
+        photos: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ src: `/elevage/pigeon-${n}.jpg`, legende: `Pigeon ${n}` })),
       },
     ],
   },
@@ -100,7 +100,7 @@ const STYLE = `
   text-decoration: none; font-weight: 600; transition: background 0.2s, color 0.2s;
 }
 .elev-nav a:hover { background: #2dd4bf; color: #0b0f1a; }
-.elev-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px; margin-top: 14px; align-items: stretch; }
+.elev-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; margin-top: 14px; align-items: stretch; }
 @keyframes elevApparait {
   from { opacity: 0; transform: translateY(20px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
