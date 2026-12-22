@@ -73,7 +73,8 @@ const STYLE = `
   .intro-barre-titre { width: 100%; text-align: center; }
   .intro-barre-lien { padding: 8px 12px; }
 }
-.intro-menu { position: relative; align-self: flex-start; }
+.intro-actions { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+.intro-menu { position: relative; }
 .intro-menu summary {
   list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
   padding: 10px 18px; border-radius: 14px; font-weight: 700; color: #070b14; background: #2dd4bf;
@@ -119,6 +120,7 @@ export default function IntroAccueil({ children }: { children: ReactNode }) {
             <div className="intro-texte">
               <h1 className="intro-titre">BIENVENUE chez KARANG BUSINESS</h1>
               <p className="intro-sous-titre">Tine et frères · Karang Poste, Sénégal</p>
+              <div className="intro-actions">
               <button type="button" className="intro-passer" onClick={() => setOuvert(true)}>Passer</button>
               <details className="intro-menu">
                 <summary>☰ Menu</summary>
@@ -134,6 +136,7 @@ export default function IntroAccueil({ children }: { children: ReactNode }) {
                   <a href="https://www.google.com/maps/search/?api=1&query=Karang+Poste+Senegal" target="_blank" rel="noopener noreferrer">Voir sur la carte</a>
                 </nav>
               </details>
+              </div>
             </div>
           </div>
         </div>
