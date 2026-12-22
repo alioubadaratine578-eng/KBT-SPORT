@@ -133,6 +133,7 @@ export default function PageElevage() {
   return (
     <main>
       <style>{STYLE}</style>
+      <div className="fond-secteur" style={{ backgroundImage: "url(/fond-elevage.png)" }} aria-hidden />
 
       <header style={{ textAlign: 'center', marginBottom: 16 }}>
         <img
