@@ -78,7 +78,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             Adresse : RUE 27, près du terrain Minifoot, Karang Poste ·{' '}
             <a href="https://www.google.com/maps/search/?api=1&query=Karang+Poste+Senegal" target="_blank" rel="noopener noreferrer" style={{ color: '#2dd4bf' }}>Voir sur la carte</a>
           </p>
-          <p style={{ margin: '4px 0' }}>Salle de sport ouverte 7j/7, de 7h à 00h</p>
+          <p style={{ margin: '4px 0' }}>Salle de sport ouverte 24h/24, 7j/7</p>
           <p style={{ margin: '4px 0' }}><a href="/mentions-legales" style={{ color: '#2dd4bf' }}>Mentions légales et confidentialité</a> · <a href="/en" style={{ color: '#2dd4bf' }}>English</a></p>
           <p style={{ margin: '4px 0' }}>
             WhatsApp : <a href="https://wa.me/221756418077" target="_blank" rel="noopener noreferrer" style={{ color: '#2dd4bf' }}>+221 75 641 80 77</a>

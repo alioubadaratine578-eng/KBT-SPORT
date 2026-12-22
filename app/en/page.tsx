@@ -38,7 +38,7 @@ export default function Home() {
         </p>
         <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0', display: 'grid', gap: 6 }}>
           <li><strong>Address:</strong> RUE 27, near the minifootball pitch, Karang Poste, Senegal</li>
-          <li><strong>Opening hours:</strong> 7 days a week. Fitness club open from 7 am to midnight.</li>
+          <li><strong>Opening hours:</strong> 7 days a week. Fitness club open 24 hours a day.</li>
           <li>
             <strong>Contact:</strong>{' '}
             <a href="https://wa.me/221756418077" target="_blank" rel="noopener noreferrer">+221 75 641 80 77</a> (WhatsApp and phone)
