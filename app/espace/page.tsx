@@ -415,6 +415,19 @@ export default async function PageEspace({
       </div>
 
       <nav className="elev-nav" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, margin: '16px 0' }}>
+        <Link
+          href="/espace/tableau"
+          style={{
+            padding: '8px 16px',
+            borderRadius: 999,
+            border: '1px solid var(--or)',
+            color: 'var(--or)',
+            textDecoration: 'none',
+            fontWeight: 600,
+          }}
+        >
+          Tableau de bord
+        </Link>
         {SECTEURS.map((s) => (
           <Link
             key={s.id}
