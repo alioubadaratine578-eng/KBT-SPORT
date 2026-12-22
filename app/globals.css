@@ -140,10 +140,10 @@ body::before {
 .fond-secteur {
   position: fixed;
   inset: 0;
-  background-size: min(45vmin, 360px) auto;
+  background-size: min(55vmin, 440px) auto;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.3;
+  opacity: 0.45;
   pointer-events: none;
   z-index: -2;
 }
