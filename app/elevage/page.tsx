@@ -100,7 +100,7 @@ const STYLE = `
   text-decoration: none; font-weight: 600; transition: background 0.2s, color 0.2s;
 }
 .elev-nav a:hover { background: #2dd4bf; color: #0b0f1a; }
-.elev-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 18px; align-items: stretch; }
+.elev-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px; margin-top: 14px; align-items: stretch; }
 @keyframes elevApparait {
   from { opacity: 0; transform: translateY(20px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -111,10 +111,10 @@ const STYLE = `
   transition: transform 0.25s, box-shadow 0.25s;
 }
 .elev-carte:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(45, 212, 191, 0.2); }
-.elev-carte img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform 0.6s ease; }
+.elev-carte img { width: 100%; height: 160px; object-fit: cover; display: block; transition: transform 0.6s ease; }
 .elev-carte > .elev-bouton, .elev-carte > form { margin-top: auto; }
 .elev-carte:hover img { transform: scale(1.06); }
-.elev-legende { padding: 14px 16px 0; color: #e8ecf5; font-weight: 700; font-size: 1.05rem; }
+.elev-legende { padding: 10px 12px 0; color: #e8ecf5; font-weight: 700; font-size: 0.95rem; }
 .elev-description { margin: 6px 0 14px; max-width: 640px; color: var(--discret); font-size: 0.95rem; line-height: 1.6; }
 .elev-bouton {
   margin: 14px 16px 16px; text-align: center; background: #2dd4bf; color: #0b0f1a;

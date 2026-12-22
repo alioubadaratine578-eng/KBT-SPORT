@@ -102,9 +102,9 @@ export default function PageTransport() {
       {vehicules.map((v) => (
         <div key={v.id} className="carte" style={{ marginBottom: 28, padding: 18 }}>
           {PHOTOS[v.attributs?.categorie ?? ''] ? (
-            <img src={PHOTOS[v.attributs!.categorie!]} alt={v.nom} style={{ width: '100%', borderRadius: 8, marginBottom: 8 }} />
+            <img src={PHOTOS[v.attributs!.categorie!]} alt={v.nom} style={{ width: '100%', height: 170, objectFit: 'cover', borderRadius: 8, marginBottom: 8 }} />
           ) : (
-            <div style={{ height: 120, borderRadius: 8, background: 'var(--discret)', opacity: 0.2, marginBottom: 8 }} />
+            <div style={{ height: 90, borderRadius: 8, background: 'var(--discret)', opacity: 0.2, marginBottom: 8 }} />
           )}
           <h2 style={{ margin: '6px 0 8px' }}>{v.nom}</h2>
           {DESCRIPTIONS[v.attributs?.categorie ?? ''] && (
