@@ -116,24 +116,24 @@ export default function IntroAccueil({ children }: { children: ReactNode }) {
           <img src="/logos/groupe-bleu.png" alt="KARANG BUSINESS" className="intro-logo" />
           <img src="/intro-secteurs.png" alt="Nos secteurs KBT" className="intro-ventilateur" />
           <div className="intro-ligne">
-            <details className="intro-menu">
-              <summary>☰ Menu</summary>
-              <nav className="intro-menu-liste" aria-label="Menu du site">
-                <span className="intro-menu-titre">Nos secteurs</span>
-                <a href="/terrain">Terrain Minifoot</a>
-                <a href="/salle">Fitness Club</a>
-                <a href="/transport">Transport</a>
-                <a href="/elevage">KBT Élevage</a>
-                <span className="intro-menu-titre">Espace personnel</span>
-                <a href="/espace">Espace personnel</a>
-                <span className="intro-menu-titre">Autres</span>
-                <a href="https://www.google.com/maps/search/?api=1&query=Karang+Poste+Senegal" target="_blank" rel="noopener noreferrer">Voir sur la carte</a>
-              </nav>
-            </details>
             <div className="intro-texte">
               <h1 className="intro-titre">BIENVENUE chez KARANG BUSINESS</h1>
               <p className="intro-sous-titre">Tine et frères · Karang Poste, Sénégal</p>
               <button type="button" className="intro-passer" onClick={() => setOuvert(true)}>Passer</button>
+              <details className="intro-menu">
+                <summary>☰ Menu</summary>
+                <nav className="intro-menu-liste" aria-label="Menu du site">
+                  <span className="intro-menu-titre">Nos secteurs</span>
+                  <a href="/terrain">Terrain Minifoot</a>
+                  <a href="/salle">Fitness Club</a>
+                  <a href="/transport">Transport</a>
+                  <a href="/elevage">KBT Élevage</a>
+                  <span className="intro-menu-titre">Espace personnel</span>
+                  <a href="/espace">Espace personnel</a>
+                  <span className="intro-menu-titre">Autres</span>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Karang+Poste+Senegal" target="_blank" rel="noopener noreferrer">Voir sur la carte</a>
+                </nav>
+              </details>
             </div>
           </div>
         </div>
