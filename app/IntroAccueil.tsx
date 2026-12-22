@@ -73,6 +73,23 @@ const STYLE = `
   .intro-barre-titre { width: 100%; text-align: center; }
   .intro-barre-lien { padding: 8px 12px; }
 }
+.intro-menu { position: relative; align-self: flex-start; }
+.intro-menu summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border-radius: 14px; font-weight: 700; color: #070b14; background: #2dd4bf;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.intro-menu summary::-webkit-details-marker { display: none; }
+.intro-menu-liste {
+  position: absolute; top: calc(100% + 10px); left: 0; z-index: 60; width: 250px;
+  display: flex; flex-direction: column; gap: 4px; padding: 12px; text-align: left;
+  border-radius: 20px; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+.intro-menu-liste a { color: #ffffff; text-decoration: none; padding: 10px 14px; border-radius: 14px; font-weight: 600; }
+.intro-menu-liste a:hover { background: rgba(255, 255, 255, 0.14); }
+.intro-menu-titre { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #9aa4b8; padding: 8px 14px 2px; }
 .intro-contenu { animation: introFondu 0.4s ease both; }
 @media (prefers-reduced-motion: reduce) {
   .intro-overlay, .intro-logo, .intro-contenu, .intro-ventilateur { animation: none; }
@@ -99,13 +116,20 @@ export default function IntroAccueil({ children }: { children: ReactNode }) {
           <img src="/logos/groupe-bleu.png" alt="KARANG BUSINESS" className="intro-logo" />
           <img src="/intro-secteurs.png" alt="Nos secteurs KBT" className="intro-ventilateur" />
           <div className="intro-ligne">
-            <nav className="intro-barre" aria-label="Nos secteurs">
-              <span className="intro-barre-titre">Nos secteurs</span>
-              <a href="/terrain" className="intro-barre-lien"><span className="intro-point" />Terrain</a>
-              <a href="/salle" className="intro-barre-lien"><span className="intro-point" />Salle</a>
-              <a href="/transport" className="intro-barre-lien"><span className="intro-point" />Transport</a>
-              <a href="/elevage" className="intro-barre-lien"><span className="intro-point" />Élevage</a>
-            </nav>
+            <details className="intro-menu">
+              <summary>☰ Menu</summary>
+              <nav className="intro-menu-liste" aria-label="Menu du site">
+                <span className="intro-menu-titre">Nos secteurs</span>
+                <a href="/terrain">Terrain Minifoot</a>
+                <a href="/salle">Fitness Club</a>
+                <a href="/transport">Transport</a>
+                <a href="/elevage">KBT Élevage</a>
+                <span className="intro-menu-titre">Espace personnel</span>
+                <a href="/espace">Espace personnel</a>
+                <span className="intro-menu-titre">Autres</span>
+                <a href="https://www.google.com/maps/search/?api=1&query=Karang+Poste+Senegal" target="_blank" rel="noopener noreferrer">Voir sur la carte</a>
+              </nav>
+            </details>
             <div className="intro-texte">
               <h1 className="intro-titre">BIENVENUE chez KARANG BUSINESS</h1>
               <p className="intro-sous-titre">Tine et frères · Karang Poste, Sénégal</p>
