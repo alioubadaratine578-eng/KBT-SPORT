@@ -138,8 +138,11 @@ export default function IntroAccueil({ children }: { children: ReactNode }) {
             <a href="/elevage">KBT Élevage</a>
             <span className="intro-menu-titre">Espace personnel</span>
             <a href="/espace">Espace personnel</a>
+            <a href="/espace/tableau">Tableau de bord</a>
+            <a href="/espace/tableau#qr-clients">QR des clients</a>
             <span className="intro-menu-titre">Autres</span>
             <a href="https://www.google.com/maps/search/?api=1&query=Karang+Poste+Senegal" target="_blank" rel="noopener noreferrer">Voir sur la carte</a>
+            <a href="/mentions-legales">Mentions légales</a>
           </nav>
         </details>
         {children}

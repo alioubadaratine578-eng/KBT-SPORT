@@ -136,7 +136,7 @@ export default async function TableauDeBord() {
         </div>
       </div>
 
-      <h2 className="hub-section-titre">QR des clients (abonnements valables)</h2>
+      <h2 id="qr-clients" className="hub-section-titre">QR des clients (abonnements valables)</h2>
       {listeQr.length === 0 ? (
         <p style={{ color: 'var(--discret)' }}>Aucun QR valable pour le moment.</p>
       ) : (
