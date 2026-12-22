@@ -408,79 +408,63 @@ export default async function PageEspace({
   };
 
   return (
-    <main>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'stretch' }}>
-          <Link
-            href="/"
-            style={{
-              padding: '10px 18px',
-              borderRadius: 14,
-              border: '1px solid rgba(255, 255, 255, 0.35)',
-              background: 'rgba(255, 255, 255, 0.14)',
-              backdropFilter: 'blur(12px)',
-              WebkitBackdropFilter: 'blur(12px)',
-              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4)',
-              color: '#ffffff',
-              textDecoration: 'none',
-              fontWeight: 600,
-              textAlign: 'left',
-            }}
-          >
-            Accueil
-          </Link>
-          <Link
-            href="/espace/tableau"
-            style={{
-              padding: '10px 18px',
-              borderRadius: 14,
-              border: '1px solid rgba(255, 255, 255, 0.35)',
-              background: 'rgba(255, 255, 255, 0.14)',
-              backdropFilter: 'blur(12px)',
-              WebkitBackdropFilter: 'blur(12px)',
-              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4)',
-              color: '#ffffff',
-              textDecoration: 'none',
-              fontWeight: 600,
-              textAlign: 'left',
-            }}
-          >
-            Tableau de bord
-          </Link>
-        </div>
-        <img src="/logos/groupe-bleu.png" alt="KARANG BUSINESS" style={{ height: 90, background: '#fff', borderRadius: 12, padding: 4 }} />
-        <h1>Espace personnel</h1>
-      </div>
+    <main className="espace-layout">
+      <style>{`
+        .espace-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 22px; align-items: start; }
+        .espace-barre {
+          position: sticky; top: 74px; display: flex; flex-direction: column; gap: 6px; padding: 16px;
+          border-radius: 24px; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.25);
+          box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .espace-lien {
+          display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px;
+          color: #ffffff; text-decoration: none; font-weight: 600; border: 1px solid transparent;
+        }
+        .espace-lien:hover { background: rgba(255, 255, 255, 0.1); }
+        .espace-lien.actif {
+          background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.45);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+        .espace-lien .point { width: 8px; height: 8px; border-radius: 50%; background: var(--or); flex-shrink: 0; }
+        .espace-titre { margin: 4px 0 8px; font-size: 0.75rem; letter-spacing: 0.08em; color: var(--discret); text-transform: uppercase; padding: 0 14px; }
+        @media (max-width: 760px) {
+          .espace-layout { grid-template-columns: minmax(0, 1fr); }
+          .espace-barre { position: static; flex-direction: row; flex-wrap: wrap; }
+          .espace-barre .espace-titre { width: 100%; }
+        }
+      `}</style>
 
-      <nav className="elev-nav" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, margin: '16px 0' }}>
+      <aside className="espace-barre">
+        <img src="/logos/groupe-bleu.png" alt="KARANG BUSINESS" style={{ height: 70, background: '#fff', borderRadius: 12, padding: 4, alignSelf: 'flex-start', marginBottom: 6 }} />
+        <Link href="/" className="espace-lien">Accueil</Link>
+        <Link href="/espace/tableau" className="espace-lien">Tableau de bord</Link>
+
+        <div className="espace-titre">Secteurs</div>
         {SECTEURS.map((s) => (
           <Link
             key={s.id}
             href={`/espace?secteur=${s.id}`}
-            className={s.id === secteur ? 'bouton-decouvrir' : undefined}
-            style={{
-              padding: '8px 16px',
-              borderRadius: 999,
-              border: '1px solid var(--or)',
-              color: s.id === secteur ? undefined : 'var(--or)',
-              textDecoration: 'none',
-              fontWeight: 600,
-            }}
+            className={`espace-lien${s.id === secteur ? ' actif' : ''}`}
           >
+            <span className="point" />
             {s.libelle}
           </Link>
         ))}
-      </nav>
+      </aside>
 
-      <h2>{TITRES[secteur].titre}</h2>
-      <p style={{ color: 'var(--discret)' }}>{TITRES[secteur].description}</p>
+      <div style={{ minWidth: 0 }}>
+        <h1>Espace personnel</h1>
+        <h2>{TITRES[secteur].titre}</h2>
+        <p style={{ color: 'var(--discret)' }}>{TITRES[secteur].description}</p>
 
-      <BarreFiltres secteur={secteur} filtres={filtres} />
+        <BarreFiltres secteur={secteur} filtres={filtres} />
 
-      {secteur === 'terrain' && <SectionTerrain filtres={filtres} />}
-      {secteur === 'salle' && <SectionSalle filtres={filtres} />}
-      {secteur === 'transport' && <SectionTransport filtres={filtres} />}
-      {secteur === 'elevage' && <SectionElevage filtres={filtres} />}
+        {secteur === 'terrain' && <SectionTerrain filtres={filtres} />}
+        {secteur === 'salle' && <SectionSalle filtres={filtres} />}
+        {secteur === 'transport' && <SectionTransport filtres={filtres} />}
+        {secteur === 'elevage' && <SectionElevage filtres={filtres} />}
+      </div>
     </main>
   );
 }
