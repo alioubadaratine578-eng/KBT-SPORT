@@ -41,6 +41,10 @@ const STYLE_MENU = `
   padding: 6px 4px; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s;
 }
 .menu-haut a:hover { color: #2dd4bf; border-bottom-color: #2dd4bf; }
+.menu-haut .langue-bouton {
+  border: 1px solid rgba(45, 212, 191, 0.6); border-radius: 999px; padding: 4px 12px; font-size: 0.85rem;
+}
+.menu-haut .langue-bouton:hover { background: rgba(45, 212, 191, 0.15); border-bottom-color: transparent; }
 .bouton-whatsapp {
   position: fixed; right: 18px; bottom: 18px; z-index: 45;
   background: #25d366; color: #fff; font-weight: 700; text-decoration: none;
@@ -69,6 +73,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {LIENS.map((l) => (
               <a key={l.href} href={l.href}>{l.libelle}</a>
             ))}
+          </div>
+          <div className="choix-langue" aria-label="Choix de la langue" style={{ display: 'flex', gap: 6 }}>
+            <a href="/" hrefLang="fr" className="langue-bouton">FR</a>
+            <a href="/en" hrefLang="en" className="langue-bouton">EN</a>
           </div>
         </nav>
         {children}
