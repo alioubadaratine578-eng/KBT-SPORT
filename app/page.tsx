@@ -105,6 +105,27 @@ export default function Accueil() {
         </ul>
       </section>
 
+      <section style={{ marginBottom: 24 }}>
+        <h2>Pourquoi nous</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
+          <div className="carte">
+            <h3 style={{ marginTop: 0 }}>Réservation simple</h3>
+            <p style={{ color: 'var(--discret)', margin: 0 }}>Choisissez votre créneau en ligne, puis confirmez par WhatsApp.</p>
+          </div>
+          <div className="carte">
+            <h3 style={{ marginTop: 0 }}>Suivi clair</h3>
+            <p style={{ color: 'var(--discret)', margin: 0 }}>Chaque demande est validée par notre équipe, et vous êtes prévenu sur WhatsApp.</p>
+          </div>
+          <div className="carte">
+            <h3 style={{ marginTop: 0 }}>Abonnement sécurisé</h3>
+            <p style={{ color: 'var(--discret)', margin: 0 }}>Les membres de la salle reçoivent une carte avec un QR code renouvelé chaque mois.</p>
+          </div>
+        </div>
+        <p style={{ textAlign: 'center', marginTop: 20 }}>
+          <a href="/terrain" className="bouton-decouvrir">Réserver le terrain →</a>
+        </p>
+      </section>
+
       <h2>Nos secteurs</h2>
       <section className="accueil-secteurs" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16 }}>
         {SECTEURS.map((s, i) => {

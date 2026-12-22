@@ -2,8 +2,17 @@ import './globals.css';
 import type { ReactNode } from 'react';
 
 export const metadata = {
-  title: 'KBTgroup',
-  description: 'Gestion et réservations KBTgroup',
+  title: 'KARANG BUSINESS · Terrain, salle, transport et élevage à Karang Poste',
+  description:
+    'KARANG BUSINESS (Tine et frères) à Karang Poste, Sénégal : terrain de minifoot, salle de sport, location de camions et élevage. Réservez en ligne.',
+  icons: { icon: '/favicon.png', apple: '/favicon.png' },
+  openGraph: {
+    title: 'KARANG BUSINESS · Karang Poste',
+    description: 'Terrain de minifoot, salle de sport, location de camions et élevage.',
+    images: ['/logos/groupe-bleu.png'],
+    locale: 'fr_SN',
+    type: 'website',
+  },
 };
 
 const LIENS = [
@@ -65,8 +74,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <footer style={{ marginTop: 40, padding: '24px 16px', borderTop: '1px solid rgba(45, 212, 191, 0.25)', textAlign: 'center', color: '#9aa4b8', fontSize: '0.95rem' }}>
           <p style={{ margin: '4px 0' }}><strong style={{ color: '#2dd4bf' }}>KBT Group</strong></p>
-          <p style={{ margin: '4px 0' }}>Adresse : RUE 27, près du terrain Minifoot, Karang Poste</p>
+          <p style={{ margin: '4px 0' }}>
+            Adresse : RUE 27, près du terrain Minifoot, Karang Poste ·{' '}
+            <a href="https://www.google.com/maps/search/?api=1&query=Karang+Poste+Senegal" target="_blank" rel="noopener noreferrer" style={{ color: '#2dd4bf' }}>Voir sur la carte</a>
+          </p>
           <p style={{ margin: '4px 0' }}>Salle de sport ouverte de 7h à 00h</p>
+          <p style={{ margin: '4px 0' }}><a href="/mentions-legales" style={{ color: '#2dd4bf' }}>Mentions légales et confidentialité</a></p>
           <p style={{ margin: '4px 0' }}>
             WhatsApp : <a href="https://wa.me/221756418077" target="_blank" rel="noopener noreferrer" style={{ color: '#2dd4bf' }}>+221 75 641 80 77</a>
           </p>
