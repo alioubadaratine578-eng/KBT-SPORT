@@ -130,8 +130,8 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background: url('/fond-karang.jpg') center / cover no-repeat;
-  opacity: 0.12;
+  background: url('/fond-logo.png') center / min(80vmin, 560px) no-repeat;
+  opacity: 0.1;
   pointer-events: none;
   z-index: -1;
 }
