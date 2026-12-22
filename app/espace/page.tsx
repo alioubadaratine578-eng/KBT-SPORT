@@ -410,6 +410,7 @@ export default async function PageEspace({
   return (
     <main className="espace-layout">
       <style>{`
+        .menu-haut .bouton-accueil { display: none; }
         .espace-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 22px; align-items: start; }
         .espace-barre {
           position: sticky; top: 74px; display: flex; flex-direction: column; gap: 6px; padding: 16px;
