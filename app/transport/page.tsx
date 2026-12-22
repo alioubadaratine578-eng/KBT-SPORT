@@ -14,6 +14,13 @@ type Vehicule = {
 
 const fcfa = (n: number) => n.toLocaleString('fr-FR') + ' FCFA';
 
+// Description courte de chaque catégorie de camion
+const DESCRIPTIONS: Record<string, string> = {
+  benne: 'Camion benne pour transporter sable, gravats, terre ou matériaux en vrac.',
+  frigo: 'Camion frigorifique pour transporter des produits qui doivent rester au froid.',
+  citerne: 'Camion citerne pour transporter des liquides en volume.',
+};
+
 // Photo de chaque catégorie de camion (fichiers dans public/vehicules/)
 const PHOTOS: Record<string, string> = {
   benne: '/vehicules/benne.jpg',
@@ -93,14 +100,19 @@ export default function PageTransport() {
       <p style={{ color: 'var(--discret)' }}>Choisissez un camion, puis envoyez votre demande. Le paiement se fait avec le gérant.</p>
 
       {vehicules.map((v) => (
-        <div key={v.id} className="carte" style={{ marginBottom: 12 }}>
+        <div key={v.id} className="carte" style={{ marginBottom: 28, padding: 18 }}>
           {PHOTOS[v.attributs?.categorie ?? ''] ? (
             <img src={PHOTOS[v.attributs!.categorie!]} alt={v.nom} style={{ width: '100%', borderRadius: 8, marginBottom: 8 }} />
           ) : (
             <div style={{ height: 120, borderRadius: 8, background: 'var(--discret)', opacity: 0.2, marginBottom: 8 }} />
           )}
-          <h2 style={{ margin: '4px 0' }}>{v.nom}</h2>
-          <p style={{ margin: '4px 0', color: 'var(--discret)' }}>
+          <h2 style={{ margin: '6px 0 8px' }}>{v.nom}</h2>
+          {DESCRIPTIONS[v.attributs?.categorie ?? ''] && (
+            <p style={{ margin: '0 0 10px', color: 'var(--discret)', lineHeight: 1.55 }}>
+              {DESCRIPTIONS[v.attributs!.categorie!]}
+            </p>
+          )}
+          <p style={{ margin: '4px 0 14px', color: 'var(--discret)' }}>
             {v.prix_forfait != null ? 'Forfait : ' + fcfa(v.prix_forfait) : 'Forfait : prix à venir'}
           </p>
           <button type="button" onClick={() => { setChoisi(v); setErreur(''); }}>
