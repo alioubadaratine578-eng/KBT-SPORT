@@ -12,6 +12,9 @@ const STYLE = `
 @keyframes introTourne {
   from { transform: rotateY(0deg); } to { transform: rotateY(360deg); }
 }
+@keyframes introVentile {
+  from { transform: rotate(0deg); } to { transform: rotate(360deg); }
+}
 @keyframes introFond {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -30,6 +33,10 @@ const STYLE = `
   animation: introTourne 6s linear infinite;
   transform-style: preserve-3d;
 }
+.intro-ventilateur {
+  width: min(70vw, 300px); height: auto; margin-top: 18px;
+  animation: introVentile 14s linear infinite;
+}
 .intro-titre {
   color: #e8ecf5; font-size: 1.4rem; font-weight: 700; margin: 20px 0 6px;
 }
@@ -41,7 +48,7 @@ const STYLE = `
 }
 .intro-contenu { animation: introFondu 0.4s ease both; }
 @media (prefers-reduced-motion: reduce) {
-  .intro-overlay, .intro-logo, .intro-contenu { animation: none; }
+  .intro-overlay, .intro-logo, .intro-contenu, .intro-ventilateur { animation: none; }
   .intro-overlay { background: #070b14; }
 }
 `;
@@ -63,6 +70,7 @@ export default function IntroAccueil({ children }: { children: ReactNode }) {
       {!ouvert && (
         <div className="intro-overlay" role="dialog" aria-label="Bienvenue KARANG BUSINESS">
           <img src="/logos/groupe-bleu.png" alt="KARANG BUSINESS" className="intro-logo" />
+          <img src="/intro-secteurs.png" alt="Nos secteurs KBT" className="intro-ventilateur" />
           <h1 className="intro-titre">BIENVENUE chez KARANG BUSINESS</h1>
           <p className="intro-sous-titre">Tine et frères · Karang Poste, Sénégal</p>
         </div>
