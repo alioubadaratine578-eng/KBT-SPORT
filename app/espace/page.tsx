@@ -411,7 +411,7 @@ export default async function PageEspace({
     <main className="espace-layout">
       <style>{`
         .menu-haut .bouton-accueil { display: none; }
-        .espace-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 22px; align-items: start; }
+        .espace-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; }
         .espace-barre {
           position: sticky; top: 74px; display: flex; flex-direction: column; gap: 6px; padding: 16px;
           border-radius: 24px; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(14px);
@@ -436,23 +436,27 @@ export default async function PageEspace({
         }
       `}</style>
 
-      <aside className="espace-barre">
-        <img src="/logos/groupe-bleu.png" alt="KARANG BUSINESS" style={{ height: 70, background: '#fff', borderRadius: 12, padding: 4, alignSelf: 'flex-start', marginBottom: 6 }} />
-        <div className="espace-titre">Secteurs</div>
-        {SECTEURS.map((s) => (
-          <Link
-            key={s.id}
-            href={`/espace?secteur=${s.id}`}
-            className={`espace-lien${s.id === secteur ? ' actif' : ''}`}
-          >
-            <span className="point" />
-            {s.libelle}
-          </Link>
-        ))}
-      </aside>
-
       <div style={{ minWidth: 0 }}>
         <h1>Espace personnel</h1>
+        <nav className="elev-nav" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, margin: '16px 0' }}>
+          {SECTEURS.map((s) => (
+            <Link
+              key={s.id}
+              href={`/espace?secteur=${s.id}`}
+              className={s.id === secteur ? 'bouton-decouvrir' : undefined}
+              style={{
+                padding: '8px 16px',
+                borderRadius: 999,
+                border: '1px solid var(--or)',
+                color: s.id === secteur ? undefined : 'var(--or)',
+                textDecoration: 'none',
+                fontWeight: 600,
+              }}
+            >
+              {s.libelle}
+            </Link>
+          ))}
+        </nav>
         <h2>{TITRES[secteur].titre}</h2>
         <p style={{ color: 'var(--discret)' }}>{TITRES[secteur].description}</p>
 
