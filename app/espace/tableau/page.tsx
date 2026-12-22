@@ -84,6 +84,23 @@ export default async function TableauDeBord() {
   }
   const listeQr = Array.from(qrUniques.values());
 
+  // Encaissements (acomptes terrain et inscriptions salle validés) sur les 14 derniers jours
+  const jours = Array.from({ length: 14 }, (_, k) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (13 - k));
+    return d.toLocaleDateString('fr-CA', { timeZone: 'Africa/Dakar' });
+  });
+  const montantParJour = jours.map(
+    (j) =>
+      resas
+        .filter((r) => r.statut === 'valide' && r.debut && jourDakar(r.debut) === j)
+        .reduce((s, r) => s + Number(r.acompte ?? 0), 0) +
+      inscr
+        .filter((i) => i.statut === 'valide' && i.created_at && jourDakar(i.created_at) === j)
+        .reduce((s, i) => s + Number(i.montant_inscription ?? 0), 0)
+  );
+  const maxJour = Math.max(1, ...montantParJour);
+
   const tuiles = [
     { href: '/espace', icone: '🗂️', titre: 'Espace personnel', sous: 'Toutes les demandes', pastille: `${enAttenteTotal} en attente` },
     { href: '/terrain', icone: '⚽', titre: 'Terrain Minifoot', sous: `${cResa.total} réservations`, pastille: `${encaisseResa.toLocaleString('fr-FR')} F encaissés` },
@@ -134,6 +151,27 @@ export default async function TableauDeBord() {
           <small style={{ color: 'var(--discret)' }}>Encaissé salle</small>
           <p style={{ margin: '4px 0 0', fontSize: '1.1rem', fontWeight: 700 }}>{f(encaisseSalle)}</p>
         </div>
+      </div>
+
+      <h2 className="hub-section-titre">Encaissements des 14 derniers jours</h2>
+      <div className="carte" style={{ display: 'flex', alignItems: 'flex-end', gap: 8, height: 220, padding: 16 }}>
+        {jours.map((j, k) => (
+          <div
+            key={j}
+            title={`${j} : ${f(montantParJour[k])}`}
+            style={{ flex: 1, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center' }}
+          >
+            <div
+              style={{
+                width: '100%',
+                height: `${Math.max(3, (montantParJour[k] / maxJour) * 100)}%`,
+                background: 'linear-gradient(180deg, #2dd4bf, #7c3aed)',
+                borderRadius: 8,
+              }}
+            />
+            <small style={{ color: 'var(--discret)', marginTop: 6, fontSize: '0.65rem' }}>{j.slice(8)}</small>
+          </div>
+        ))}
       </div>
 
       <h2 id="qr-clients" className="hub-section-titre">QR des clients (abonnements valables)</h2>
