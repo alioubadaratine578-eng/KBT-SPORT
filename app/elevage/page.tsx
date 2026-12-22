@@ -82,6 +82,17 @@ const GROUPES: Groupe[] = [
 ];
 
 
+// Description courte de chaque catégorie d'animaux
+const DESCRIPTIONS: Record<string, string> = {
+  'moutons-femelles': 'Brebis élevées pour la reproduction et la production de viande. Idéales pour démarrer ou renforcer un troupeau.',
+  'moutons-males': 'Béliers sélectionnés pour la reproduction et la vente, en bonne condition physique.',
+  'ossawatt': 'Béliers de race Ossawatt, appréciés pour leur rusticité et leur adaptation au climat chaud.',
+  'coqs': 'Coqs sélectionnés pour la reproduction et la vente, en bonne santé.',
+  'poulets': 'Poulets destinés à l’élevage et à la consommation, suivis pour une croissance régulière.',
+  'pigeons': 'Pigeons d’élevage, proposés à l’unité ou par petit lot.',
+  'lapins-domestiques': 'Lapins domestiques élevés en clapier, disponibles en plusieurs coloris.',
+};
+
 const STYLE = `
 .elev-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 8px 0 24px; }
 .elev-nav a {
@@ -89,7 +100,7 @@ const STYLE = `
   text-decoration: none; font-weight: 600; transition: background 0.2s, color 0.2s;
 }
 .elev-nav a:hover { background: #2dd4bf; color: #0b0f1a; }
-.elev-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; margin-top: 12px; }
+.elev-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px; margin-top: 18px; }
 @keyframes elevApparait {
   from { opacity: 0; transform: translateY(20px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -102,14 +113,15 @@ const STYLE = `
 .elev-carte:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(45, 212, 191, 0.2); }
 .elev-carte img { width: 100%; height: 230px; object-fit: cover; display: block; transition: transform 0.6s ease; }
 .elev-carte:hover img { transform: scale(1.06); }
-.elev-legende { padding: 10px 12px 0; color: #e8ecf5; font-weight: 600; }
+.elev-legende { padding: 14px 16px 0; color: #e8ecf5; font-weight: 700; font-size: 1.05rem; }
+.elev-description { margin: 8px 0 0; padding: 0 16px; color: var(--discret); font-size: 0.92rem; line-height: 1.55; }
 .elev-bouton {
-  margin: 10px 12px 12px; text-align: center; background: #2dd4bf; color: #0b0f1a;
+  margin: 14px 16px 16px; text-align: center; background: #2dd4bf; color: #0b0f1a;
   padding: 10px 12px; border-radius: 10px; font-weight: 700; text-decoration: none;
 }
 .elev-bouton:hover { filter: brightness(1.05); }
-.elev-titre-groupe { border-bottom: 2px solid #2dd4bf; padding-bottom: 6px; margin-top: 40px; }
-.elev-sous-titre { margin-top: 24px; color: #2dd4bf; }
+.elev-titre-groupe { border-bottom: 2px solid #2dd4bf; padding-bottom: 8px; margin-top: 56px; }
+.elev-sous-titre { margin-top: 36px; color: #2dd4bf; }
 @media (prefers-reduced-motion: reduce) {
   .elev-carte, .elev-carte img { animation: none; transition: none; }
   .elev-carte:hover img { transform: none; }
@@ -149,6 +161,7 @@ export default function PageElevage() {
                   <figure key={p.src} className="carte elev-carte" style={{ animationDelay: `${(i % 6) * 0.08}s` }}>
                     <img src={p.src} alt={p.legende ?? cat.titre} />
                     <figcaption className="elev-legende">{p.legende}</figcaption>
+                    <p className="elev-description">{DESCRIPTIONS[cat.id]}</p>
                     <BoutonCommander animal={cat.animal} />
                   </figure>
                 ))}
