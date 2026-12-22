@@ -152,7 +152,7 @@ export default function PageReservation() {
 
   return (
     <main>
-      <div className="fond-secteur" style={{ backgroundImage: "url(/fond-terrain.png)" }} aria-hidden />
+      <div className="fond-secteur" style={{ backgroundImage: "url(/fond-terrain.jpg)" }} aria-hidden />
       <img
         src="/terrain/terrain.jpg"
         alt="Terrain de foot KBT SPORT à Karang Poste"

@@ -94,7 +94,7 @@ export default function PageSalle() {
 
   return (
     <main>
-      <div className="fond-secteur" style={{ backgroundImage: "url(/fond-salle.png)" }} aria-hidden />
+      <div className="fond-secteur" style={{ backgroundImage: "url(/fond-salle.jpg)" }} aria-hidden />
       <img
         src="/salle/salle.jpg"
         alt="Salle de musculation KBT SPORT"

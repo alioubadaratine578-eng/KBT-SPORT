@@ -93,7 +93,7 @@ export default function PageTransport() {
 
   return (
     <main>
-      <div className="fond-secteur" style={{ backgroundImage: "url(/fond-transport.png)" }} aria-hidden />
+      <div className="fond-secteur" style={{ backgroundImage: "url(/fond-transport.jpg)" }} aria-hidden />
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <img src="/logos/secteur-transport-bleu.png" alt="KBT Transport" style={{ height: 72, background: '#fff', borderRadius: 12, padding: 4 }} />
         <h1>Location de camions</h1>
