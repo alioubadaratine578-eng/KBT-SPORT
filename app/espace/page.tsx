@@ -411,6 +411,22 @@ export default async function PageEspace({
     <main className="espace-layout">
       <style>{`
         .menu-haut .bouton-accueil { display: none; }
+        .espace-menu { position: relative; align-self: flex-start; }
+        .espace-menu summary {
+          list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+          padding: 10px 18px; border-radius: 14px; font-weight: 700; color: #070b14; background: #2dd4bf;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+        .espace-menu summary::-webkit-details-marker { display: none; }
+        .espace-menu-liste {
+          display: flex; flex-direction: column; gap: 4px; margin-top: 10px; padding: 12px; width: 260px;
+          border-radius: 20px; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.25);
+          box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); position: absolute; z-index: 30;
+        }
+        .espace-menu-liste a { color: #ffffff; text-decoration: none; padding: 10px 14px; border-radius: 14px; font-weight: 600; }
+        .espace-menu-liste a:hover { background: rgba(255, 255, 255, 0.14); }
+        .espace-menu-titre { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--discret); padding: 8px 14px 2px; }
         .espace-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; }
         .espace-barre {
           position: sticky; top: 74px; display: flex; flex-direction: column; gap: 6px; padding: 16px;
@@ -435,6 +451,28 @@ export default async function PageEspace({
           .espace-barre .espace-titre { width: 100%; }
         }
       `}</style>
+
+      <details className="espace-menu">
+        <summary>☰ Menu</summary>
+        <nav className="espace-menu-liste" aria-label="Menu du site">
+          <a href="/">Accueil</a>
+          <span className="espace-menu-titre">Nos secteurs</span>
+          <a href="/terrain">Terrain Minifoot</a>
+          <a href="/salle">Fitness Club</a>
+          <a href="/transport">Transport</a>
+          <a href="/elevage">KBT Élevage</a>
+          <span className="espace-menu-titre">Espace personnel</span>
+          <a href="/espace">Espace admin (toutes les demandes)</a>
+          <a href="/espace?secteur=terrain">Clients du terrain</a>
+          <a href="/espace?secteur=salle">Clients de la salle</a>
+          <a href="/espace?secteur=transport">Demandes de transport</a>
+          <a href="/espace?secteur=elevage">Commandes d&apos;élevage</a>
+          <a href="/espace/tableau">Tableau de bord</a>
+          <span className="espace-menu-titre">Outils</span>
+          <a href="/verifier">Vérifier un QR</a>
+          <a href="/mentions-legales">Mentions légales</a>
+        </nav>
+      </details>
 
       <div style={{ minWidth: 0 }}>
         <h1>Espace personnel</h1>
