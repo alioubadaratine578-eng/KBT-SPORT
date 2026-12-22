@@ -36,6 +36,7 @@ const STYLE = `
 .intro-ventilateur {
   width: min(70vw, 300px); height: auto; margin-top: 18px;
   animation: introVentile 14s linear infinite;
+  will-change: transform; backface-visibility: hidden; image-rendering: auto;
 }
 .intro-titre {
   color: #e8ecf5; font-size: 1.4rem; font-weight: 700; margin: 20px 0 6px;
