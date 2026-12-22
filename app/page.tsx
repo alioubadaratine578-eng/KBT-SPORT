@@ -96,7 +96,7 @@ export default function Accueil() {
         </p>
         <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0', display: 'grid', gap: 6 }}>
           <li><strong>Adresse :</strong> Karang Poste, Sénégal</li>
-          <li><strong>Horaires :</strong> 7j/7 et 24h/24</li>
+          <li><strong>Horaires :</strong> 7j/7</li>
           <li>
             <strong>Contact :</strong>{' '}
             <a href="https://wa.me/221756418077" target="_blank" rel="noopener noreferrer">+221 75 641 80 77</a>{' '}
