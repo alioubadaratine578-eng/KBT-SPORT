@@ -414,13 +414,17 @@ export default async function PageEspace({
           <Link
             href="/"
             style={{
-              padding: '8px 16px',
-              borderRadius: 999,
-              background: '#2dd4bf',
-              color: '#070b14',
+              padding: '10px 18px',
+              borderRadius: 14,
+              border: '1px solid rgba(255, 255, 255, 0.35)',
+              background: 'rgba(255, 255, 255, 0.14)',
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
+              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4)',
+              color: '#ffffff',
               textDecoration: 'none',
-              fontWeight: 700,
-              textAlign: 'center',
+              fontWeight: 600,
+              textAlign: 'left',
             }}
           >
             Accueil
@@ -428,14 +432,17 @@ export default async function PageEspace({
           <Link
             href="/espace/tableau"
             style={{
-              padding: '8px 16px',
-              borderRadius: 999,
-              border: '1px solid #a78bfa',
-              background: '#2e1065',
-              color: '#c4b5fd',
+              padding: '10px 18px',
+              borderRadius: 14,
+              border: '1px solid rgba(255, 255, 255, 0.35)',
+              background: 'rgba(255, 255, 255, 0.14)',
+              backdropFilter: 'blur(12px)',
+              WebkitBackdropFilter: 'blur(12px)',
+              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4)',
+              color: '#ffffff',
               textDecoration: 'none',
               fontWeight: 600,
-              textAlign: 'center',
+              textAlign: 'left',
             }}
           >
             Tableau de bord
