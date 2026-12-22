@@ -97,6 +97,10 @@ export default async function TableauDeBord() {
         <Carte titre="Salle" compte={cSalle} sousTitre={`${f(encaisseSalle)} d'inscriptions`} href="/espace?secteur=salle" />
         <Carte titre="Transport" compte={cTransport} href="/espace?secteur=transport" />
         <Carte titre="Élevage" compte={cElevage} href="/espace?secteur=elevage" />
+        <Link href="/espace" className="carte" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
+          <h3 style={{ margin: '0 0 6px' }}>Espace personnel</h3>
+          <p style={{ margin: 0, color: 'var(--discret)' }}>Retour aux demandes de tous les secteurs</p>
+        </Link>
       </div>
 
       <p style={{ color: 'var(--discret)', marginTop: 16 }}>
