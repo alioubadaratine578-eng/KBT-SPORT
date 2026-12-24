@@ -8,11 +8,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="splash.css">
     <style>
-      /* Correction universelle pour l'affichage des images sur mobile */
-      img {
-          max-width: 100%;
-          height: auto;
-      }
+      img { max-width: 100%; height: auto; }
 
       .terrain-preview, .musculation-preview {
           display: block;
@@ -31,7 +27,6 @@
           border-radius: 16px !important;
       }
 
-      /* Logo principal Karang Business en haut (écran de choix) */
       .choice-brand-logo {
           width: 115px;
           max-width: 45vw;
@@ -47,7 +42,6 @@
           margin: 0 auto 12px auto;
       }
 
-      /* Les deux logos des cartes en bas gardent leur style carré blanc */
       .choice-logo, .fitness-logo {
           object-fit: contain !important;
           background-color: #ffffff !important;
@@ -55,20 +49,11 @@
           padding: 5px;
       }
 
-      /* Empêcher tout débordement horizontal sur mobile */
-      html, body {
-          overflow-x: hidden;
-          width: 100%;
-      }
+      html, body { overflow-x: hidden; width: 100%; }
 
       @media (max-width: 560px) {
-          .choice-brand-logo {
-              width: 92px;
-              padding: 4px;
-          }
-          .terrain-preview, .musculation-preview {
-              max-height: 220px;
-          }
+          .choice-brand-logo { width: 84px; padding: 4px; }
+          .terrain-preview, .musculation-preview { max-height: 220px; }
       }
     </style>
 </head>
@@ -95,14 +80,12 @@
 <div id="choice-screen" style="display: none;">
     <div class="choice-content">
         <div class="choice-header">
-            <!-- LOGO DU HAUT UNIQUEMENT : Karang Business -->
             <img src="logo-karang.jpeg" alt="Karang Business Tine & Frères" class="choice-brand-logo">
             <h1>KBT SPORT</h1>
             <p class="choice-subtitle">Karang Poste</p>
             <p class="choice-prompt">Choisissez votre espace 👇</p>
         </div>
         <div class="choice-cards">
-            <!-- Carte Football : logo vert inchangé -->
             <div class="choice-card" onclick="chooseSection('football')">
                 <div class="choice-card-glow"></div>
                 <img src="logo.jpeg" alt="Football" class="choice-logo">
@@ -110,7 +93,6 @@
                 <p>Réservez votre terrain</p>
                 <span class="choice-cta">Entrer →</span>
             </div>
-            <!-- Carte Club Fitness : logo bleu inchangé -->
             <div class="choice-card" onclick="chooseSection('fitness')">
                 <div class="choice-card-glow"></div>
                 <img src="logofitness.jpeg" alt="Fitness" class="choice-logo">
@@ -129,7 +111,6 @@
 
     <button class="btn-retour-choix" onclick="retourChoix()">🏠 Changer d'espace</button>
 
-    <!-- ═══════ ONGLETS PRINCIPAUX ═══════ -->
     <div class="main-tabs">
         <button class="main-tab active" data-tab="football" onclick="switchTab('football')">⚽ Football</button>
         <button class="main-tab" data-tab="fitness" onclick="switchTab('fitness')">💃 Club Fitness</button>
@@ -137,7 +118,6 @@
 
     <!-- ═══════ SECTION FOOTBALL ═══════ -->
     <div id="tab-football" class="tab-content active">
-
         <div class="stats-row">
             <div class="stat-item"><span class="stat-number" data-target="500">0</span>+<p>Matchs réservés</p></div>
             <div class="stat-item"><span class="stat-number" data-target="120">0</span>+<p>Clients fidèles</p></div>
@@ -277,7 +257,6 @@
 
     <!-- ═══════ SECTION CLUB FITNESS ═══════ -->
     <div id="tab-fitness" class="tab-content">
-
         <div class="fitness-hero">
             <img src="logofitness.jpeg" alt="Club Fitness KBT SPORT" class="fitness-logo">
             <h2>Club Fitness</h2>
@@ -436,7 +415,6 @@
 
     <hr class="separator">
 
-    <!-- ═══════ BOUTONS ADMIN SÉPARÉS ═══════ -->
     <div class="admin-buttons-row">
         <button id="btn-ouvrir-admin-terrain" class="btn-secondary ripple">⚽ Admin Terrain</button>
         <button id="btn-ouvrir-admin-fitness" class="btn-secondary ripple">💃 Admin Fitness</button>

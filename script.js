@@ -2,7 +2,7 @@
 // KBT SPORT - Firebase Configuration
 // ============================================
 const firebaseConfig = {
-    apiKey: "AI4SyDBXl3OI8BKJe6gANQmC5Q_Wy8eDBcmmlQ",
+    apiKey: "AIzaSyDBXl3OI8BKJe6gANQmC5Q_Wy8eDBcmmlQ",
     authDomain: "kbt-sport.firebaseapp.com",
     projectId: "kbt-sport",
     storageBucket: "kbt-sport.firebasestorage.app",
@@ -11,11 +11,7 @@ const firebaseConfig = {
     databaseURL: "https://kbt-sport-default-rtdb.firebaseio.com/"
 };
 
-if (typeof firebase === 'undefined') {
-    console.error("Firebase n'est pas chargé. Vérifiez les balises <script> dans index.html.");
-} else {
-    firebase.initializeApp(firebaseConfig);
-}
+firebase.initializeApp(firebaseConfig);
 const database = firebase.database();
 
 // ============================================
@@ -23,15 +19,13 @@ const database = firebase.database();
 // ============================================
 const WAVE_LINK = "https://pay.wave.com/m/M_sn_BGrpfVLX6coi/c/sn/";
 const OM_LINK = "tel:%23144%2339%23619506%23";
-const VALIDATION_DELAY_MS = 30 * 60 * 1000;
-
-// CODES ADMIN (⚠️ À CHANGER APRÈS MISE EN LIGNE)
 const ADMIN_PASSWORD_TERRAIN = "KBT2026";
 const ADMIN_PASSWORD_FITNESS = "KBTFIT2026";
+const VALIDATION_DELAY_MS = 30 * 60 * 1000;
 
-// ============================================
-// CRÉNEAUX BLOQUÉS
-// ============================================
+const TELEGRAM_BOT_TOKEN = "8653735403:AAHujm8OSWpiYizyBgcKdI50uRAGZADNoD8";
+const TELEGRAM_CHAT_ID = "-5394160556";
+
 const BLOCKED_SLOTS = [
     { date: '2026-09-05', start: '22:00', end: '23:00', reason: 'Location douanier' },
     { date: '2026-09-12', start: '22:00', end: '23:00', reason: 'Location douanier' },
@@ -47,49 +41,25 @@ const BLOCKED_SLOTS = [
     { date: '2026-11-28', start: '22:00', end: '23:00', reason: 'Location douanier' }
 ];
 
-// ============================================
-// FORMULES FITNESS
-// ============================================
 const FORMULES_FITNESS = {
-    abonnement_mensuel: {
-        id: 'abonnement_mensuel',
-        nom: 'Abonnement mensuel',
-        inscription: 7500,
-        mensualite: 5000,
-        type: 'abonnement'
-    },
-    seance: {
-        id: 'seance',
-        nom: 'Séance à l\'unité',
-        inscription: 2500,
-        entree: 300,
-        type: 'seance'
-    }
+    abonnement_mensuel: { id: 'abonnement_mensuel', nom: 'Abonnement mensuel', inscription: 7500, mensualite: 5000, type: 'abonnement' },
+    seance: { id: 'seance', nom: 'Séance à l\'unité', inscription: 2500, entree: 300, type: 'seance' }
 };
 
-// ============================================
-// ÉTAT GLOBAL
-// ============================================
 let reservationsPayees = {};
 let reservationsAdmin = [];
 let avisList = [];
 let selectedSlot = null;
-
 let isAdminTerrain = false;
 let isAdminFitness = false;
-
 let pendingReservation = null;
 let pendingFitnessInscription = null;
 let pendingType = null;
 let lienPaiementActuel = '';
 let noteAvisActuelle = 5;
-
 let formuleFitnessChoisie = null;
 let abonnementsFitness = [];
 
-// ============================================
-// UTILITAIRES
-// ============================================
 function formaterHeure(h) {
     let num = h >= 24 ? h - 24 : h;
     return num < 10 ? `0${num}h` : `${num}h`;
@@ -118,12 +88,8 @@ function showToast(message, type = 'success') {
     if (!container) return;
     const icons = { success: '✅', error: '❌', info: 'ℹ️' };
     const toast = document.createElement('div');
-    toast.className = `toast ${icons[type] ? type : 'info'}`;
-    const icon = document.createElement('span');
-    icon.textContent = icons[type] || icons.info;
-    const text = document.createElement('span');
-    text.textContent = String(message);
-    toast.append(icon, text);
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `<span>${icons[type]}</span><span>${message}</span>`;
     container.appendChild(toast);
     setTimeout(() => { toast.classList.add('hide'); setTimeout(() => toast.remove(), 300); }, 4000);
 }
@@ -139,11 +105,24 @@ function hideLoader() {
     if (l) l.classList.add('hidden');
 }
 
-function dateLocaleISO(date = new Date()) {
-    const annee = date.getFullYear();
-    const mois = String(date.getMonth() + 1).padStart(2, '0');
-    const jour = String(date.getDate()).padStart(2, '0');
-    return `${annee}-${mois}-${jour}`;
+async function envoyerNotificationTelegram(reservation) {
+    try {
+        const message =
+            `🔔 *NOUVELLE RÉSERVATION KBT SPORT*\n\n` +
+            `👤 *Client :* ${reservation.name}\n` +
+            `📞 *Téléphone :* ${reservation.phone}\n` +
+            `📅 *Date :* ${reservation.date}\n` +
+            `🕐 *Créneau :* ${reservation.slot}\n` +
+            `⚽ *Match :* ${reservation.equipeA} vs ${reservation.equipeB}\n` +
+            `💰 *Acompte :* ${new Intl.NumberFormat('fr-FR').format(reservation.acompte)} FCFA\n` +
+            `💳 *Paiement :* ${reservation.paiement === 'wave' ? 'Wave 🌊' : 'Orange Money 🟠'}\n\n` +
+            `✅ *À VALIDER dans l'admin !*`;
+        await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: message, parse_mode: 'Markdown' })
+        });
+    } catch (err) { console.error("❌ Erreur Telegram:", err); }
 }
 
 function getCreneauxPending(dateStr) {
@@ -157,9 +136,6 @@ function getCreneauxPending(dateStr) {
     return pending;
 }
 
-// ============================================
-// ÉCRAN DE CHOIX
-// ============================================
 window.chooseSection = function (section) {
     const choice = document.getElementById('choice-screen');
     if (!choice) return;
@@ -178,9 +154,6 @@ window.retourChoix = function () {
     choice.classList.remove('hide');
 };
 
-// ============================================
-// ONGLETS PRINCIPAUX
-// ============================================
 window.switchTab = function (tabName) {
     document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
@@ -190,9 +163,6 @@ window.switchTab = function (tabName) {
     if (content) content.classList.add('active');
 };
 
-// ============================================
-// CALCUL DU PRIX
-// ============================================
 window.calculerPrix = () => {
     const tarifSelect = document.getElementById('tarif-select');
     const dureeSelect = document.getElementById('duree');
@@ -208,11 +178,7 @@ window.calculerPrix = () => {
     }
 };
 
-// ============================================
-// AVIS CLIENTS
-// ============================================
 window.setNote = function(n) {
-    n = Math.max(1, Math.min(5, Number(n) || 5));
     noteAvisActuelle = n;
     document.querySelectorAll('#stars-container span').forEach((span, i) => {
         if (i < n) span.classList.add('active');
@@ -242,9 +208,7 @@ window.envoyerAvis = async function() {
     }
     try {
         await database.ref('kbt_avis_globaux').push({
-            nom: nom,
-            note: noteAvisActuelle,
-            commentaire: commentaire,
+            nom: nom, note: noteAvisActuelle, commentaire: commentaire,
             date: firebase.database.ServerValue.TIMESTAMP
         });
         showToast("✅ Merci pour ton avis !", "success");
@@ -291,9 +255,6 @@ function renderAvis() {
     }).join('');
 }
 
-// ============================================
-// CLUB FITNESS — RÈGLEMENT
-// ============================================
 window.toggleRulesFitness = function () {
     const content = document.getElementById('rules-fitness-content');
     const arrow = document.getElementById('rules-fitness-arrow');
@@ -302,9 +263,6 @@ window.toggleRulesFitness = function () {
     arrow.textContent = content.classList.contains('open') ? '▲' : '▼';
 };
 
-// ============================================
-// CLUB FITNESS — SÉLECTION FORMULE
-// ============================================
 window.selectFormule = function (formuleId, element) {
     document.querySelectorAll('.formule-card').forEach(c => c.classList.remove('selected'));
     element.classList.add('selected');
@@ -330,9 +288,6 @@ window.selectFormule = function (formuleId, element) {
     }
 };
 
-// ============================================
-// CLUB FITNESS — CHARGEMENT
-// ============================================
 function chargerAbonnementsFitness() {
     database.ref('kbt_fitness_abonnements').on('value', (snapshot) => {
         abonnementsFitness = [];
@@ -346,34 +301,23 @@ function chargerAbonnementsFitness() {
     });
 }
 
-// ============================================
-// CLUB FITNESS — FORMULAIRE
-// ============================================
 function initialiserFormulaireFitness() {
     const form = document.getElementById('fitness-form');
     if (!form) return;
 
     form.onsubmit = async (e) => {
         e.preventDefault();
-        if (!formuleFitnessChoisie) {
-            showToast("Veuillez choisir une formule.", "error");
-            return;
-        }
+        if (!formuleFitnessChoisie) { showToast("Veuillez choisir une formule.", "error"); return; }
 
         const nom = document.getElementById('fitness-nom').value.trim();
         const tel = document.getElementById('fitness-tel').value.trim();
         const dateDebut = document.getElementById('fitness-date').value;
 
-        if (!nom || !tel || !dateDebut) {
-            showToast("Remplissez tous les champs.", "error");
-            return;
-        }
+        if (!nom || !tel || !dateDebut) { showToast("Remplissez tous les champs.", "error"); return; }
 
         const tempId = 'fit_' + Date.now();
         pendingFitnessInscription = {
-            id: tempId,
-            nom,
-            telephone: tel,
+            id: tempId, nom, telephone: tel,
             formuleId: formuleFitnessChoisie.id,
             formuleNom: formuleFitnessChoisie.nom,
             type: formuleFitnessChoisie.type,
@@ -381,8 +325,7 @@ function initialiserFormulaireFitness() {
             montantInscription: formuleFitnessChoisie.inscription,
             mensualite: formuleFitnessChoisie.mensualite || 0,
             entree: formuleFitnessChoisie.entree || 0,
-            paiement: 'wave',
-            statut: 'en_attente',
+            paiement: 'wave', statut: 'en_attente',
             createdAt: firebase.database.ServerValue.TIMESTAMP
         };
 
@@ -401,9 +344,6 @@ function ouvrirModalePaiementFitness(inscription) {
     modal.style.display = 'flex';
 }
 
-// ============================================
-// MODALE PAIEMENT
-// ============================================
 function ouvrirModalePaiement(reservation, methode) {
     const modal = document.getElementById('payment-modal');
     const montant = document.getElementById('modal-montant');
@@ -441,16 +381,29 @@ window.fermerModalePaiement = async function () {
 };
 
 window.confirmerPaiement = async function () {
-    // --- FITNESS ---
     if (pendingType === 'fitness' && pendingFitnessInscription) {
         showLoader("Enregistrement...");
         const ins = pendingFitnessInscription;
 
         await database.ref(`kbt_fitness_abonnements/${ins.id}`).set({
-            ...ins,
-            statut: 'a_verifier',
+            ...ins, statut: 'a_verifier',
             confirmedAt: firebase.database.ServerValue.TIMESTAMP
         });
+
+        try {
+            const msg = `💃 *NOUVELLE INSCRIPTION CLUB FITNESS*\n\n` +
+                `👤 *Nom :* ${ins.nom}\n` +
+                `📞 *Téléphone :* ${ins.telephone}\n` +
+                `🎫 *Formule :* ${ins.formuleNom}\n` +
+                `💰 *Inscription :* ${new Intl.NumberFormat('fr-FR').format(ins.montantInscription)} FCFA\n` +
+                `📅 *Début :* ${ins.dateDebut}\n\n` +
+                `✅ *À VALIDER dans l'admin !*`;
+            await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: msg, parse_mode: 'Markdown' })
+            });
+        } catch (err) { console.error(err); }
 
         hideLoader();
         document.getElementById('payment-modal').style.display = 'none';
@@ -467,7 +420,6 @@ window.confirmerPaiement = async function () {
         return;
     }
 
-    // --- FOOTBALL ---
     if (pendingType === 'football' && pendingReservation) {
         showLoader("Vérification du créneau...");
         const res = pendingReservation;
@@ -492,12 +444,11 @@ window.confirmerPaiement = async function () {
 
         const expire_at = Date.now() + VALIDATION_DELAY_MS;
         await database.ref(`kbt_reservations_admin/${res.id}`).set({
-            ...res,
-            statut: 'a_verifier',
-            expire_at: expire_at,
+            ...res, statut: 'a_verifier', expire_at: expire_at,
             confirmedAt: firebase.database.ServerValue.TIMESTAMP
         });
         await database.ref(`kbt_reservations_temp/${res.id}`).remove();
+        await envoyerNotificationTelegram(res);
 
         hideLoader();
         document.getElementById('payment-modal').style.display = 'none';
@@ -512,13 +463,10 @@ window.confirmerPaiement = async function () {
     }
 };
 
-// ============================================
-// INITIALISATION
-// ============================================
 document.addEventListener('DOMContentLoaded', () => {
     const dateInput = document.getElementById('date-match');
     if (dateInput) {
-        const today = dateLocaleISO();
+        const today = new Date().toISOString().split('T')[0];
         dateInput.min = today;
         dateInput.value = today;
     }
@@ -576,17 +524,58 @@ function initialiserApplication() {
         const reserves = reservationsPayees[dateSelectionnee] || [];
         const pending = getCreneauxPending(dateSelectionnee);
 
-        for (let i = 7; i <= 11; i++) creerBoutonCreneau(`${formaterHeure(i)} - ${formaterHeure(i + 1)}`, reserves, pending, dateSelectionnee);
-        creerBoutonCreneau("12h - 12h15", reserves, pending, dateSelectionnee);
+        // Titre Matin
+        const matinTitle = document.createElement('div');
+        matinTitle.className = 'slots-section-title';
+        matinTitle.innerHTML = `<span>🌅</span><span>Matin (1 heure)</span><span>🌅</span>`;
+        slotsContainer.appendChild(matinTitle);
 
+        for (let i = 7; i <= 11; i++) creerBoutonCreneau(`${formaterHeure(i)} - ${formaterHeure(i + 1)}`, reserves, pending, dateSelectionnee, 1);
+        creerBoutonCreneau("12h - 12h15", reserves, pending, dateSelectionnee, 1);
+
+        // Pause
         const pauseDiv = document.createElement('div');
-        pauseDiv.className = 'pause-message';
+        pauseDiv.className = 'slots-section-title';
         pauseDiv.innerHTML = `<span>⏸️</span><span>Fermeture de 12h15 à 16h00</span><span>⏸️</span>`;
         slotsContainer.appendChild(pauseDiv);
 
-        for (let i = 16; i <= 23; i++) creerBoutonCreneau(`${formaterHeure(i)} - ${formaterHeure(i + 1)}`, reserves, pending, dateSelectionnee);
-        creerBoutonCreneau("00h - 01h", reserves, pending, dateSelectionnee);
-        creerBoutonCreneau("01h - 03h15", reserves, pending, dateSelectionnee);
+        // Titre Après-midi / Soir
+        const soirTitle = document.createElement('div');
+        soirTitle.className = 'slots-section-title';
+        soirTitle.innerHTML = `<span>🌙</span><span>Après-midi & Soir (1 heure)</span><span>🌙</span>`;
+        slotsContainer.appendChild(soirTitle);
+
+        for (let i = 16; i <= 23; i++) creerBoutonCreneau(`${formaterHeure(i)} - ${formaterHeure(i + 1)}`, reserves, pending, dateSelectionnee, 1);
+        creerBoutonCreneau("00h - 01h", reserves, pending, dateSelectionnee, 1);
+        creerBoutonCreneau("01h - 03h15", reserves, pending, dateSelectionnee, 1);
+
+        // Forfaits 2h
+        const paires2h = [
+            "07h - 09h", "08h - 10h", "09h - 11h", "10h - 12h",
+            "16h - 18h", "17h - 19h", "18h - 20h", "19h - 21h",
+            "20h - 22h", "21h - 23h", "22h - 00h", "23h - 01h", "00h - 02h"
+        ];
+
+        const separator2h = document.createElement('div');
+        separator2h.className = 'slots-section-title slots-section-2h';
+        separator2h.innerHTML = `<span>⏱️</span><span>Forfaits 2 heures</span><span>⏱️</span>`;
+        slotsContainer.appendChild(separator2h);
+
+        paires2h.forEach(paire => {
+            const [debutStr, finStr] = paire.split(' - ');
+            const debut = parseInt(debutStr.replace('h', ''), 10);
+            const fin = parseInt(finStr.replace('h', ''), 10);
+
+            const slot1 = `${formaterHeure(debut)} - ${formaterHeure(debut + 1)}`;
+            const slot2 = `${formaterHeure(debut + 1)} - ${formaterHeure(fin)}`;
+
+            const bloque = isSlotBlocked(dateSelectionnee, slot1) || isSlotBlocked(dateSelectionnee, slot2);
+            const pris = reserves.includes(slot1) || reserves.includes(slot2) || pending.includes(slot1) || pending.includes(slot2);
+
+            if (!bloque && !pris) {
+                creerBoutonCreneau(paire, reserves, pending, dateSelectionnee, 2);
+            }
+        });
 
         const btns = slotsContainer.querySelectorAll('.slot-btn');
         btns.forEach((btn, i) => { btn.style.animationDelay = `${Math.min(i * 0.03, 0.6)}s`; });
@@ -596,37 +585,39 @@ function initialiserApplication() {
         if (counter) counter.textContent = disponibles.length;
     }
 
-    function creerBoutonCreneau(slotName, reserves, pending, dateSelectionnee) {
+    function creerBoutonCreneau(slotName, reserves, pending, dateSelectionnee, duree = 1) {
         const slotsContainer = document.getElementById('slots-container');
         const btn = document.createElement('button');
         btn.type = "button";
-        btn.className = "slot-btn ripple";
-        btn.innerText = slotName;
-        const isBlocked = isSlotBlocked(dateSelectionnee, slotName);
-        const blockedReason = getBlockedReason(dateSelectionnee, slotName);
+        btn.className = duree === 2 ? "slot-btn ripple is-2h" : "slot-btn ripple";
+        btn.innerText = duree === 2 ? `${slotName} (2h)` : slotName;
+
+        const isBlocked = duree === 1 ? isSlotBlocked(dateSelectionnee, slotName) : false;
+        const blockedReason = duree === 1 ? getBlockedReason(dateSelectionnee, slotName) : null;
 
         if (isBlocked) {
             btn.disabled = true;
             btn.className = "slot-btn disabled blocked-slot";
             btn.innerText = `${slotName} (❌ ${blockedReason})`;
-        } else if (reserves.includes(slotName)) {
+        } else if (duree === 1 && reserves.includes(slotName)) {
             btn.disabled = true;
             btn.className = "slot-btn disabled";
             btn.innerText = `${slotName} (❌ Réservé)`;
-        } else if (pending.includes(slotName)) {
+        } else if (duree === 1 && pending.includes(slotName)) {
             btn.disabled = true;
             btn.className = "slot-btn disabled";
             btn.innerText = `${slotName} (⏳ En attente)`;
-            btn.style.background = 'linear-gradient(135deg, #FFCC00, #E6B800)';
-            btn.style.color = '#000';
-            btn.style.opacity = '0.9';
-            btn.style.border = '2px solid #B38F00';
-            btn.style.textDecoration = 'none';
         } else {
             btn.onclick = function () {
                 document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
                 this.classList.add('selected');
                 selectedSlot = slotName;
+
+                const dureeSelect = document.getElementById('duree');
+                if (dureeSelect) {
+                    dureeSelect.value = String(duree);
+                    window.calculerPrix();
+                }
             };
         }
         slotsContainer.appendChild(btn);
@@ -672,7 +663,7 @@ function initialiserApplication() {
             }
 
             const dateSelectionnee = dateInput.value;
-            if (!dateSelectionnee || dateSelectionnee < dateLocaleISO()) {
+            if (!dateSelectionnee || dateSelectionnee < new Date().toISOString().split('T')[0]) {
                 showToast("Choisissez une date valide à partir d'aujourd'hui.", "error");
                 return;
             }
@@ -682,32 +673,53 @@ function initialiserApplication() {
 
             const reserves = reservationsPayees[dateSelectionnee] || [];
             const pending = getCreneauxPending(dateSelectionnee);
-            if (reserves.includes(selectedSlot) || pending.includes(selectedSlot)) {
-                return showToast("Ce créneau vient d'être réservé.", "error");
+
+            let listeCreneaux = [];
+            let dureeFinale = dureeValue;
+
+            const estForfait2h = selectedSlot.includes('(2h)') || /^\d{2}h - \d{2}h$/.test(selectedSlot);
+
+            if (estForfait2h) {
+                dureeFinale = 2;
+                const parties = selectedSlot.replace(' (2h)', '').split(' - ');
+                const debut = parseInt(parties[0].replace('h', ''), 10);
+                const fin = parseInt(parties[1].replace('h', ''), 10);
+                const slot1 = `${formaterHeure(debut)} - ${formaterHeure(debut + 1)}`;
+                const slot2 = `${formaterHeure(debut + 1)} - ${formaterHeure(fin)}`;
+
+                if (reserves.includes(slot1) || reserves.includes(slot2) || pending.includes(slot1) || pending.includes(slot2)) {
+                    return showToast("Un des créneaux de ce forfait 2h est déjà pris.", "error");
+                }
+                listeCreneaux = [slot1, slot2];
+            } else {
+                if (reserves.includes(selectedSlot) || pending.includes(selectedSlot)) {
+                    return showToast("Ce créneau vient d'être réservé.", "error");
+                }
+                listeCreneaux = [selectedSlot];
+
+                if (dureeValue === 2) {
+                    if (selectedSlot === "12h - 12h15" || selectedSlot === "01h - 03h15") {
+                        return showToast("Impossible de réserver 2h sur ce créneau.", "error");
+                    }
+                    const parties = selectedSlot.split(' - ');
+                    const heureFin = parseInt(parties[1].replace('h', ''), 10);
+                    const secondSlot = `${formaterHeure(heureFin)} - ${formaterHeure(heureFin + 1)}`;
+                    if (reserves.includes(secondSlot) || pending.includes(secondSlot) || isSlotBlocked(dateSelectionnee, secondSlot)) {
+                        return showToast("Le créneau suivant est déjà pris ou bloqué.", "error");
+                    }
+                    listeCreneaux.push(secondSlot);
+                }
             }
 
-            const listeCreneaux = [selectedSlot];
-            if (dureeValue === 2) {
-                if (selectedSlot === "12h - 12h15" || selectedSlot === "01h - 03h15") {
-                    return showToast("Impossible de réserver 2h sur ce créneau.", "error");
-                }
-                const parties = selectedSlot.split(' - ');
-                const heureFin = parseInt(parties[1].replace('h', ''), 10);
-                const secondSlot = `${formaterHeure(heureFin)} - ${formaterHeure(heureFin + 1)}`;
-                if (reserves.includes(secondSlot) || pending.includes(secondSlot) || isSlotBlocked(dateSelectionnee, secondSlot)) {
-                    return showToast("Le créneau suivant est déjà pris ou bloqué.", "error");
-                }
-                listeCreneaux.push(secondSlot);
-            }
-
-            const total = tarifValue * dureeValue;
+            const total = tarifValue * dureeFinale;
             const acompte = Math.round(total / 2);
+
             if (!nameInput.value.trim() || !phoneInput.value.trim() || !equipeAInput.value.trim() || !equipeBInput.value.trim() || !paiementSelect) {
                 showToast("Veuillez remplir correctement tous les champs.", "error");
                 return;
             }
-            const tempId = 'temp_' + Date.now();
 
+            const tempId = 'temp_' + Date.now();
             const reservationData = {
                 id: tempId,
                 name: nameInput.value,
@@ -716,7 +728,7 @@ function initialiserApplication() {
                 equipeA: equipeAInput.value,
                 equipeB: equipeBInput.value,
                 slot: listeCreneaux.join(', '),
-                duree: dureeValue + "h",
+                duree: dureeFinale + "h",
                 prixTotal: total,
                 acompte: acompte,
                 paiement: paiementSelect.value,
@@ -769,9 +781,6 @@ async function nettoyerReservationsExpirees() {
     });
 }
 
-// ============================================
-// ADMIN TERRAIN (Code Simple)
-// ============================================
 function initAdminTerrain() {
     const btn = document.getElementById('btn-ouvrir-admin-terrain');
     if (!btn) return;
@@ -796,9 +805,6 @@ window.fermerAdminTerrain = function () {
     isAdminTerrain = false;
 };
 
-// ============================================
-// ADMIN FITNESS (Code Simple)
-// ============================================
 function initAdminFitness() {
     const btn = document.getElementById('btn-ouvrir-admin-fitness');
     if (!btn) return;
@@ -828,16 +834,13 @@ setInterval(() => {
     if (isAdminFitness) renderAdminFitness();
 }, 1000);
 
-// ============================================
-// STATS ADMIN TERRAIN
-// ============================================
 function renderStats() {
     const grid = document.getElementById('admin-stats-grid');
     if (!grid) return;
     const now = new Date();
     const moisActuel = now.getMonth();
     const anneeActuelle = now.getFullYear();
-    const aujourdhui = dateLocaleISO();
+    const aujourdhui = now.toISOString().split('T')[0];
     const validees = reservationsAdmin.filter(r => r.statut === 'valide');
 
     const revenusMois = validees
@@ -884,18 +887,13 @@ function renderStats() {
     `).join('');
 }
 
-// ============================================
-// RAPPORT PDF
-// ============================================
 window.genererRapportPDF = function() {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
-
     const now = new Date();
     const moisActuel = now.getMonth();
     const anneeActuelle = now.getFullYear();
-    const moisNoms = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
-                     'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+    const moisNoms = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
     const moisNom = moisNoms[moisActuel];
 
     const validees = reservationsAdmin.filter(r => {
@@ -952,10 +950,7 @@ window.genererRapportPDF = function() {
         yPos += 5;
 
         const tableData = validees.map(r => [
-            r.name || '',
-            r.phone || '',
-            r.date || '',
-            r.slot || '',
+            r.name || '', r.phone || '', r.date || '', r.slot || '',
             new Intl.NumberFormat('fr-FR').format(r.acompte) + ' F',
             r.paiement === 'wave' ? 'Wave' : 'OM'
         ]);
@@ -984,96 +979,55 @@ window.genererRapportPDF = function() {
     showToast('✅ Rapport PDF téléchargé !', 'success');
 };
 
-// ============================================
-// EXPORT EXCEL
-// ============================================
 window.exporterReservationsExcel = function () {
-    if (typeof XLSX === 'undefined') {
-        showToast("Erreur : librairie Excel non chargée", "error");
-        return;
-    }
+    if (typeof XLSX === 'undefined') { showToast("Erreur : librairie Excel non chargée", "error"); return; }
 
     const toutes = [...reservationsAdmin].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-    if (toutes.length === 0) {
-        showToast("Aucune réservation à exporter.", "info");
-        return;
-    }
+    if (toutes.length === 0) { showToast("Aucune réservation à exporter.", "info"); return; }
 
     const wb = XLSX.utils.book_new();
-
     const dataAll = toutes.map(r => ({
-        'Date': r.date || '',
-        'Créneau': r.slot || '',
+        'Date': r.date || '', 'Créneau': r.slot || '',
         'Statut': r.statut === 'valide' ? 'Validée' : (r.statut === 'a_verifier' ? 'En attente' : r.statut || ''),
-        'Client': r.name || '',
-        'Téléphone': r.phone || '',
-        'Équipe A': r.equipeA || '',
-        'Équipe B': r.equipeB || '',
-        'Durée': r.duree || '',
-        'Prix total (FCFA)': r.prixTotal || 0,
-        'Acompte (FCFA)': r.acompte || 0,
+        'Client': r.name || '', 'Téléphone': r.phone || '',
+        'Équipe A': r.equipeA || '', 'Équipe B': r.equipeB || '', 'Durée': r.duree || '',
+        'Prix total (FCFA)': r.prixTotal || 0, 'Acompte (FCFA)': r.acompte || 0,
         'Paiement': r.paiement === 'wave' ? 'Wave' : 'Orange Money',
         'Date validation': r.valideAt ? new Date(r.valideAt).toLocaleDateString('fr-FR') : ''
     }));
 
     const wsAll = XLSX.utils.json_to_sheet(dataAll);
-    wsAll['!cols'] = [
-        { wch: 12 }, { wch: 22 }, { wch: 12 }, { wch: 18 }, { wch: 14 },
-        { wch: 15 }, { wch: 15 }, { wch: 8 }, { wch: 16 }, { wch: 16 }, { wch: 14 }, { wch: 15 }
-    ];
+    wsAll['!cols'] = [{ wch: 12 }, { wch: 22 }, { wch: 12 }, { wch: 18 }, { wch: 14 }, { wch: 15 }, { wch: 15 }, { wch: 8 }, { wch: 16 }, { wch: 16 }, { wch: 14 }, { wch: 15 }];
     XLSX.utils.book_append_sheet(wb, wsAll, 'Toutes les réservations');
 
     const parMois = {};
-    toutes.forEach(r => {
-        if (!r.date) return;
-        const key = r.date.substring(0, 7);
-        if (!parMois[key]) parMois[key] = [];
-        parMois[key].push(r);
-    });
-
-    const moisNoms = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
-                      'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+    toutes.forEach(r => { if (!r.date) return; const key = r.date.substring(0, 7); if (!parMois[key]) parMois[key] = []; parMois[key].push(r); });
+    const moisNoms = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
 
     Object.keys(parMois).sort().forEach(key => {
         const [year, month] = key.split('-');
         const nomMois = `${moisNoms[parseInt(month, 10) - 1]} ${year}`;
-
         const data = parMois[key].map(r => ({
-            'Date': r.date || '',
-            'Créneau': r.slot || '',
+            'Date': r.date || '', 'Créneau': r.slot || '',
             'Statut': r.statut === 'valide' ? 'Validée' : 'En attente',
-            'Client': r.name || '',
-            'Téléphone': r.phone || '',
-            'Équipe A': r.equipeA || '',
-            'Équipe B': r.equipeB || '',
+            'Client': r.name || '', 'Téléphone': r.phone || '',
+            'Équipe A': r.equipeA || '', 'Équipe B': r.equipeB || '',
             'Acompte (FCFA)': r.acompte || 0,
             'Paiement': r.paiement === 'wave' ? 'Wave' : 'Orange Money'
         }));
-
         const totalAcompte = data.filter(r => r['Statut'] === 'Validée').reduce((sum, r) => sum + (r['Acompte (FCFA)'] || 0), 0);
-        data.push({
-            'Date': '', 'Créneau': '', 'Statut': '',
-            'Client': '💰 TOTAL VALIDÉ', 'Téléphone': '', 'Équipe A': '', 'Équipe B': '',
-            'Acompte (FCFA)': totalAcompte, 'Paiement': ''
-        });
+        data.push({ 'Date': '', 'Créneau': '', 'Statut': '', 'Client': '💰 TOTAL VALIDÉ', 'Téléphone': '', 'Équipe A': '', 'Équipe B': '', 'Acompte (FCFA)': totalAcompte, 'Paiement': '' });
 
         const ws = XLSX.utils.json_to_sheet(data);
-        ws['!cols'] = [
-            { wch: 12 }, { wch: 22 }, { wch: 12 }, { wch: 18 }, { wch: 14 },
-            { wch: 15 }, { wch: 15 }, { wch: 16 }, { wch: 14 }
-        ];
+        ws['!cols'] = [{ wch: 12 }, { wch: 22 }, { wch: 12 }, { wch: 18 }, { wch: 14 }, { wch: 15 }, { wch: 15 }, { wch: 16 }, { wch: 14 }];
         XLSX.utils.book_append_sheet(wb, ws, nomMois.substring(0, 31));
     });
 
-    const dateStr = dateLocaleISO();
+    const dateStr = new Date().toISOString().split('T')[0];
     XLSX.writeFile(wb, `KBT-SPORT-Reservations-${dateStr}.xlsx`);
-    const nbMois = Object.keys(parMois).length;
-    showToast(`✅ ${toutes.length} réservation(s) exportée(s) sur ${nbMois} mois !`, 'success');
+    showToast(`✅ ${toutes.length} réservation(s) exportée(s) !`, 'success');
 };
 
-// ============================================
-// ADMIN TERRAIN — RENDU
-// ============================================
 function renderAdmin() {
     const adminTbody = document.getElementById('admin-tbody');
     const pendingContainer = document.getElementById('admin-pending-container');
@@ -1166,9 +1120,6 @@ window.supprimerReservation = async function (key) {
     showToast("Réservation archivée", "success");
 };
 
-// ============================================
-// ADMIN FITNESS — RENDU
-// ============================================
 function renderAdminFitness() {
     const statsEl = document.getElementById('admin-fitness-stats');
     const pendingEl = document.getElementById('admin-fitness-pending-container');
@@ -1177,16 +1128,11 @@ function renderAdminFitness() {
 
     const valides = abonnementsFitness.filter(a => a.statut === 'valide');
     const pending = abonnementsFitness.filter(a => a.statut === 'a_verifier');
-
     const now = new Date();
     const moisActuel = now.getMonth();
     const anneeActuelle = now.getFullYear();
     const revenusMois = valides
-        .filter(a => {
-            if (!a.valideAt) return false;
-            const d = new Date(a.valideAt);
-            return d.getMonth() === moisActuel && d.getFullYear() === anneeActuelle;
-        })
+        .filter(a => { if (!a.valideAt) return false; const d = new Date(a.valideAt); return d.getMonth() === moisActuel && d.getFullYear() === anneeActuelle; })
         .reduce((sum, a) => sum + (a.montantInscription || 0), 0);
 
     const mois = valides.filter(a => a.type === 'abonnement').length;
@@ -1194,7 +1140,7 @@ function renderAdminFitness() {
 
     statsEl.innerHTML = `
         <h3 style="color: var(--primary-color); margin-bottom: 15px;">📊 Statistiques Club Fitness</h3>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;">
             <div style="background: linear-gradient(135deg, #1a1a1a, #0f0f0f); border: 1px solid #262626; border-left: 3px solid #28a745; border-radius: 8px; padding: 15px;">
                 <div style="font-size:0.75rem; color:#A0AEC0; text-transform:uppercase; margin-bottom:6px;">💰 Revenus du mois</div>
                 <div style="font-size:1.3rem; font-weight:800; color:#28a745;">${new Intl.NumberFormat('fr-FR').format(revenusMois)} F</div>
@@ -1262,13 +1208,9 @@ window.validerFitness = async function (key) {
     const a = abonnementsFitness.find(x => x.firebaseKey === key);
     if (!a) return;
     showLoader("Validation...");
-    await database.ref(`kbt_fitness_abonnements/${key}`).update({
-        statut: 'valide',
-        valideAt: firebase.database.ServerValue.TIMESTAMP
-    });
+    await database.ref(`kbt_fitness_abonnements/${key}`).update({ statut: 'valide', valideAt: firebase.database.ServerValue.TIMESTAMP });
     hideLoader();
     showToast("✅ Membre validé !", "success");
-
     const phone = a.telephone.startsWith("221") ? a.telephone : "221" + a.telephone;
     const msg = `*KBT SPORT - CLUB FITNESS*%0A%0ABonjour ${a.nom}, votre inscription au *${a.formuleNom}* est validée ! 🎉%0A%0A📅 Début : ${a.dateDebut}%0A💰 Inscription payée : ${new Intl.NumberFormat('fr-FR').format(a.montantInscription)} FCFA%0A%0ABienvenue au Club Fitness KBT SPORT ! 💃`;
     window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
@@ -1286,9 +1228,6 @@ window.supprimerFitness = async function (key) {
     showToast("Membre supprimé.", "info");
 };
 
-// ============================================
-// COMPTEURS ANIMÉS
-// ============================================
 function animerCompteurs() {
     document.querySelectorAll('.stat-number').forEach((el) => {
         const target = +el.dataset.target;
