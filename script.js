@@ -50,6 +50,7 @@ let reservationsPayees = {};
 let reservationsAdmin = [];
 let avisList = [];
 let selectedSlot = null;
+let selectedSlotAssocies = null;
 let isAdminTerrain = false;
 let isAdminFitness = false;
 let pendingReservation = null;
@@ -60,6 +61,9 @@ let noteAvisActuelle = 5;
 let formuleFitnessChoisie = null;
 let abonnementsFitness = [];
 
+// ============================================
+// UTILITAIRES
+// ============================================
 function formaterHeure(h) {
     let num = h >= 24 ? h - 24 : h;
     return num < 10 ? `0${num}h` : `${num}h`;
@@ -81,6 +85,18 @@ function escapeHTML(str) {
     return String(str).replace(/[&<>"']/g, function (m) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
     });
+}
+
+// Affiche "21h - 22h, 22h - 23h" sous la forme "21h - 23h (2h)"
+function formatCreneauxAffichage(slotStr) {
+    if (!slotStr) return '';
+    const parties = slotStr.split(', ');
+    if (parties.length === 2) {
+        const debut = parties[0].split(' - ')[0];
+        const fin = parties[1].split(' - ')[1];
+        return `${debut} - ${fin} (2h)`;
+    }
+    return slotStr;
 }
 
 function showToast(message, type = 'success') {
@@ -112,7 +128,7 @@ async function envoyerNotificationTelegram(reservation) {
             `👤 *Client :* ${reservation.name}\n` +
             `📞 *Téléphone :* ${reservation.phone}\n` +
             `📅 *Date :* ${reservation.date}\n` +
-            `🕐 *Créneau :* ${reservation.slot}\n` +
+            `🕐 *Créneau :* ${formatCreneauxAffichage(reservation.slot)}\n` +
             `⚽ *Match :* ${reservation.equipeA} vs ${reservation.equipeB}\n` +
             `💰 *Acompte :* ${new Intl.NumberFormat('fr-FR').format(reservation.acompte)} FCFA\n` +
             `💳 *Paiement :* ${reservation.paiement === 'wave' ? 'Wave 🌊' : 'Orange Money 🟠'}\n\n` +
@@ -136,6 +152,9 @@ function getCreneauxPending(dateStr) {
     return pending;
 }
 
+// ============================================
+// ÉCRAN DE CHOIX & ONGLETS
+// ============================================
 window.chooseSection = function (section) {
     const choice = document.getElementById('choice-screen');
     if (!choice) return;
@@ -163,6 +182,9 @@ window.switchTab = function (tabName) {
     if (content) content.classList.add('active');
 };
 
+// ============================================
+// CALCUL DU PRIX
+// ============================================
 window.calculerPrix = () => {
     const tarifSelect = document.getElementById('tarif-select');
     const dureeSelect = document.getElementById('duree');
@@ -178,6 +200,9 @@ window.calculerPrix = () => {
     }
 };
 
+// ============================================
+// AVIS CLIENTS
+// ============================================
 window.setNote = function(n) {
     noteAvisActuelle = n;
     document.querySelectorAll('#stars-container span').forEach((span, i) => {
@@ -255,6 +280,9 @@ function renderAvis() {
     }).join('');
 }
 
+// ============================================
+// CLUB FITNESS
+// ============================================
 window.toggleRulesFitness = function () {
     const content = document.getElementById('rules-fitness-content');
     const arrow = document.getElementById('rules-fitness-arrow');
@@ -460,9 +488,13 @@ window.confirmerPaiement = async function () {
         showToast("✅ Réservation envoyée ! En attente de validation (30 min).", "success");
         document.getElementById('reservation-form').reset();
         selectedSlot = null;
+        selectedSlotAssocies = null;
     }
 };
 
+// ============================================
+// INITIALISATION
+// ============================================
 document.addEventListener('DOMContentLoaded', () => {
     const dateInput = document.getElementById('date-match');
     if (dateInput) {
@@ -524,7 +556,6 @@ function initialiserApplication() {
         const reserves = reservationsPayees[dateSelectionnee] || [];
         const pending = getCreneauxPending(dateSelectionnee);
 
-        // Titre Matin
         const matinTitle = document.createElement('div');
         matinTitle.className = 'slots-section-title';
         matinTitle.innerHTML = `<span>🌅</span><span>Matin (1 heure)</span><span>🌅</span>`;
@@ -533,13 +564,11 @@ function initialiserApplication() {
         for (let i = 7; i <= 11; i++) creerBoutonCreneau(`${formaterHeure(i)} - ${formaterHeure(i + 1)}`, reserves, pending, dateSelectionnee, 1);
         creerBoutonCreneau("12h - 12h15", reserves, pending, dateSelectionnee, 1);
 
-        // Pause
         const pauseDiv = document.createElement('div');
         pauseDiv.className = 'slots-section-title';
         pauseDiv.innerHTML = `<span>⏸️</span><span>Fermeture de 12h15 à 16h00</span><span>⏸️</span>`;
         slotsContainer.appendChild(pauseDiv);
 
-        // Titre Après-midi / Soir
         const soirTitle = document.createElement('div');
         soirTitle.className = 'slots-section-title';
         soirTitle.innerHTML = `<span>🌙</span><span>Après-midi & Soir (1 heure)</span><span>🌙</span>`;
@@ -549,7 +578,6 @@ function initialiserApplication() {
         creerBoutonCreneau("00h - 01h", reserves, pending, dateSelectionnee, 1);
         creerBoutonCreneau("01h - 03h15", reserves, pending, dateSelectionnee, 1);
 
-        // Forfaits 2h
         const paires2h = [
             "07h - 09h", "08h - 10h", "09h - 11h", "10h - 12h",
             "16h - 18h", "17h - 19h", "18h - 20h", "19h - 21h",
@@ -573,7 +601,7 @@ function initialiserApplication() {
             const pris = reserves.includes(slot1) || reserves.includes(slot2) || pending.includes(slot1) || pending.includes(slot2);
 
             if (!bloque && !pris) {
-                creerBoutonCreneau(paire, reserves, pending, dateSelectionnee, 2);
+                creerBoutonCreneau(paire, reserves, pending, dateSelectionnee, 2, [slot1, slot2]);
             }
         });
 
@@ -585,7 +613,7 @@ function initialiserApplication() {
         if (counter) counter.textContent = disponibles.length;
     }
 
-    function creerBoutonCreneau(slotName, reserves, pending, dateSelectionnee, duree = 1) {
+    function creerBoutonCreneau(slotName, reserves, pending, dateSelectionnee, duree = 1, slotsAssocies = null) {
         const slotsContainer = document.getElementById('slots-container');
         const btn = document.createElement('button');
         btn.type = "button";
@@ -612,6 +640,7 @@ function initialiserApplication() {
                 document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
                 this.classList.add('selected');
                 selectedSlot = slotName;
+                selectedSlotAssocies = slotsAssocies;
 
                 const dureeSelect = document.getElementById('duree');
                 if (dureeSelect) {
@@ -626,6 +655,7 @@ function initialiserApplication() {
     if (dateInput) {
         dateInput.addEventListener('change', () => {
             selectedSlot = null;
+            selectedSlotAssocies = null;
             genererCreneaux();
             afficherBandeauBlocage(dateInput.value);
         });
@@ -677,16 +707,9 @@ function initialiserApplication() {
             let listeCreneaux = [];
             let dureeFinale = dureeValue;
 
-            const estForfait2h = selectedSlot.includes('(2h)') || /^\d{2}h - \d{2}h$/.test(selectedSlot);
-
-            if (estForfait2h) {
+            if (selectedSlotAssocies && selectedSlotAssocies.length === 2) {
                 dureeFinale = 2;
-                const parties = selectedSlot.replace(' (2h)', '').split(' - ');
-                const debut = parseInt(parties[0].replace('h', ''), 10);
-                const fin = parseInt(parties[1].replace('h', ''), 10);
-                const slot1 = `${formaterHeure(debut)} - ${formaterHeure(debut + 1)}`;
-                const slot2 = `${formaterHeure(debut + 1)} - ${formaterHeure(fin)}`;
-
+                const [slot1, slot2] = selectedSlotAssocies;
                 if (reserves.includes(slot1) || reserves.includes(slot2) || pending.includes(slot1) || pending.includes(slot2)) {
                     return showToast("Un des créneaux de ce forfait 2h est déjà pris.", "error");
                 }
@@ -781,6 +804,9 @@ async function nettoyerReservationsExpirees() {
     });
 }
 
+// ============================================
+// ADMIN TERRAIN
+// ============================================
 function initAdminTerrain() {
     const btn = document.getElementById('btn-ouvrir-admin-terrain');
     if (!btn) return;
@@ -805,6 +831,9 @@ window.fermerAdminTerrain = function () {
     isAdminTerrain = false;
 };
 
+// ============================================
+// ADMIN FITNESS
+// ============================================
 function initAdminFitness() {
     const btn = document.getElementById('btn-ouvrir-admin-fitness');
     if (!btn) return;
@@ -834,6 +863,9 @@ setInterval(() => {
     if (isAdminFitness) renderAdminFitness();
 }, 1000);
 
+// ============================================
+// STATS ADMIN TERRAIN
+// ============================================
 function renderStats() {
     const grid = document.getElementById('admin-stats-grid');
     if (!grid) return;
@@ -887,6 +919,9 @@ function renderStats() {
     `).join('');
 }
 
+// ============================================
+// RAPPORT PDF
+// ============================================
 window.genererRapportPDF = function() {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
@@ -950,7 +985,8 @@ window.genererRapportPDF = function() {
         yPos += 5;
 
         const tableData = validees.map(r => [
-            r.name || '', r.phone || '', r.date || '', r.slot || '',
+            r.name || '', r.phone || '', r.date || '',
+            formatCreneauxAffichage(r.slot),
             new Intl.NumberFormat('fr-FR').format(r.acompte) + ' F',
             r.paiement === 'wave' ? 'Wave' : 'OM'
         ]);
@@ -979,6 +1015,9 @@ window.genererRapportPDF = function() {
     showToast('✅ Rapport PDF téléchargé !', 'success');
 };
 
+// ============================================
+// EXPORT EXCEL
+// ============================================
 window.exporterReservationsExcel = function () {
     if (typeof XLSX === 'undefined') { showToast("Erreur : librairie Excel non chargée", "error"); return; }
 
@@ -987,7 +1026,8 @@ window.exporterReservationsExcel = function () {
 
     const wb = XLSX.utils.book_new();
     const dataAll = toutes.map(r => ({
-        'Date': r.date || '', 'Créneau': r.slot || '',
+        'Date': r.date || '',
+        'Créneau': formatCreneauxAffichage(r.slot),
         'Statut': r.statut === 'valide' ? 'Validée' : (r.statut === 'a_verifier' ? 'En attente' : r.statut || ''),
         'Client': r.name || '', 'Téléphone': r.phone || '',
         'Équipe A': r.equipeA || '', 'Équipe B': r.equipeB || '', 'Durée': r.duree || '',
@@ -1008,7 +1048,8 @@ window.exporterReservationsExcel = function () {
         const [year, month] = key.split('-');
         const nomMois = `${moisNoms[parseInt(month, 10) - 1]} ${year}`;
         const data = parMois[key].map(r => ({
-            'Date': r.date || '', 'Créneau': r.slot || '',
+            'Date': r.date || '',
+            'Créneau': formatCreneauxAffichage(r.slot),
             'Statut': r.statut === 'valide' ? 'Validée' : 'En attente',
             'Client': r.name || '', 'Téléphone': r.phone || '',
             'Équipe A': r.equipeA || '', 'Équipe B': r.equipeB || '',
@@ -1028,6 +1069,9 @@ window.exporterReservationsExcel = function () {
     showToast(`✅ ${toutes.length} réservation(s) exportée(s) !`, 'success');
 };
 
+// ============================================
+// ADMIN TERRAIN — RENDU
+// ============================================
 function renderAdmin() {
     const adminTbody = document.getElementById('admin-tbody');
     const pendingContainer = document.getElementById('admin-pending-container');
@@ -1054,7 +1098,7 @@ function renderAdmin() {
                         <span class="badge-paye" style="background:#dc3545; color:white; padding:2px 10px; border-radius:12px; font-size:0.75rem; font-weight:bold;">⏰ ${minutes}min ${secondes}s</span>
                     </div>
                     <p style="color:#E2E8F0; font-size:0.9rem; margin-bottom:5px;">📞 ${escapeHTML(r.phone)}</p>
-                    <p style="color:#E2E8F0; font-size:0.9rem; margin-bottom:5px;">📅 ${escapeHTML(r.date)} — ${escapeHTML(r.slot)}</p>
+                    <p style="color:#E2E8F0; font-size:0.9rem; margin-bottom:5px;">📅 ${escapeHTML(r.date)} — ${escapeHTML(formatCreneauxAffichage(r.slot))}</p>
                     <p style="color:#E2E8F0; font-size:0.9rem; margin-bottom:5px;">⚽ ${escapeHTML(r.equipeA)} vs ${escapeHTML(r.equipeB)}</p>
                     <p style="color:#FFCC00; font-size:0.9rem; margin-bottom:10px;">💰 Acompte : ${new Intl.NumberFormat('fr-FR').format(r.acompte)} FCFA (${r.paiement === 'wave' ? 'Wave' : 'OM'})</p>
                     <div style="display:flex; gap:8px;">
@@ -1073,7 +1117,7 @@ function renderAdmin() {
         const methode = r.paiement === 'orange-money' ? '🟠 OM' : '🌊 Wave';
         row.innerHTML = `
             <td>${escapeHTML(r.name)} <br><small style="color:#A0AEC0;">${methode} — ${new Intl.NumberFormat('fr-FR').format(r.acompte)} F</small></td>
-            <td>${escapeHTML(r.date)} <br><strong>${escapeHTML(r.slot)}</strong></td>
+            <td>${escapeHTML(r.date)} <br><strong>${escapeHTML(formatCreneauxAffichage(r.slot))}</strong></td>
             <td><button class="ripple" onclick="supprimerReservation('${r.firebaseKey}')" title="Archiver">✅</button></td>
             <td>${escapeHTML(r.equipeA) || '-'}</td>
             <td>${escapeHTML(r.equipeB) || '-'}</td>
@@ -1093,7 +1137,7 @@ window.validerReservation = async function (key) {
     await database.ref(`kbt_reservations_payees/${dateRes}`).set(nouvelles);
     await database.ref(`kbt_reservations_admin/${key}`).update({ statut: 'valide', expire_at: null, valideAt: firebase.database.ServerValue.TIMESTAMP });
     const phone = res.phone.startsWith("221") ? res.phone : "221" + res.phone;
-    const msg = `*KBT SPORT - CONFIRMATION*%0A%0ABonjour ${res.name}, votre paiement a bien été reçu !%0AVotre réservation du ${res.date} sur le créneau *${res.slot}* (${res.equipeA} vs ${res.equipeB}) est validée. 👍`;
+    const msg = `*KBT SPORT - CONFIRMATION*%0A%0ABonjour ${res.name}, votre paiement a bien été reçu !%0AVotre réservation du ${res.date} sur le créneau *${formatCreneauxAffichage(res.slot)}* (${res.equipeA} vs ${res.equipeB}) est validée. 👍`;
     window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
     hideLoader();
     showToast("✅ Réservation validée !", "success");
@@ -1120,6 +1164,9 @@ window.supprimerReservation = async function (key) {
     showToast("Réservation archivée", "success");
 };
 
+// ============================================
+// ADMIN FITNESS — RENDU
+// ============================================
 function renderAdminFitness() {
     const statsEl = document.getElementById('admin-fitness-stats');
     const pendingEl = document.getElementById('admin-fitness-pending-container');
@@ -1228,6 +1275,9 @@ window.supprimerFitness = async function (key) {
     showToast("Membre supprimé.", "info");
 };
 
+// ============================================
+// COMPTEURS ANIMÉS
+// ============================================
 function animerCompteurs() {
     document.querySelectorAll('.stat-number').forEach((el) => {
         const target = +el.dataset.target;
