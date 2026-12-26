@@ -48,7 +48,6 @@ const FORMULES_FITNESS = {
 
 let reservationsPayees = {};
 let reservationsAdmin = [];
-let avisList = [];
 let selectedSlot = null;
 let selectedSlotAssocies = null;
 let isAdminTerrain = false;
@@ -57,7 +56,6 @@ let pendingReservation = null;
 let pendingFitnessInscription = null;
 let pendingType = null;
 let lienPaiementActuel = '';
-let noteAvisActuelle = 5;
 let formuleFitnessChoisie = null;
 let abonnementsFitness = [];
 
@@ -87,7 +85,6 @@ function escapeHTML(str) {
     });
 }
 
-// Affiche "21h - 22h, 22h - 23h" sous la forme "21h - 23h (2h)"
 function formatCreneauxAffichage(slotStr) {
     if (!slotStr) return '';
     const parties = slotStr.split(', ');
@@ -199,86 +196,6 @@ window.calculerPrix = () => {
         depositEl.innerText = new Intl.NumberFormat('fr-FR').format(deposit) + " FCFA";
     }
 };
-
-// ============================================
-// AVIS CLIENTS
-// ============================================
-window.setNote = function(n) {
-    noteAvisActuelle = n;
-    document.querySelectorAll('#stars-container span').forEach((span, i) => {
-        if (i < n) span.classList.add('active');
-        else span.classList.remove('active');
-    });
-    document.getElementById('note-actuelle').textContent = `${n}/5`;
-};
-
-window.ouvrirModaleAvis = function() {
-    document.getElementById('avis-modal').style.display = 'flex';
-    document.getElementById('avis-nom').value = '';
-    document.getElementById('avis-commentaire').value = '';
-    noteAvisActuelle = 5;
-    window.setNote(5);
-};
-
-window.fermerModaleAvis = function() {
-    document.getElementById('avis-modal').style.display = 'none';
-};
-
-window.envoyerAvis = async function() {
-    const nom = document.getElementById('avis-nom').value.trim();
-    const commentaire = document.getElementById('avis-commentaire').value.trim();
-    if (!nom || !commentaire) {
-        showToast("Remplis ton nom et ton commentaire", "error");
-        return;
-    }
-    try {
-        await database.ref('kbt_avis_globaux').push({
-            nom: nom, note: noteAvisActuelle, commentaire: commentaire,
-            date: firebase.database.ServerValue.TIMESTAMP
-        });
-        showToast("✅ Merci pour ton avis !", "success");
-        window.fermerModaleAvis();
-    } catch (err) {
-        showToast("Erreur lors de l'envoi", "error");
-    }
-};
-
-function renderAvis() {
-    const moyenneEl = document.getElementById('avis-moyenne');
-    const listEl = document.getElementById('avis-list');
-    if (!moyenneEl || !listEl) return;
-
-    if (avisList.length === 0) {
-        moyenneEl.innerHTML = '<p style="color:#A0AEC0;">Aucun avis pour l\'instant. Soyez le premier !</p>';
-        listEl.innerHTML = '';
-        return;
-    }
-
-    const somme = avisList.reduce((sum, a) => sum + a.note, 0);
-    const moyenne = (somme / avisList.length).toFixed(1);
-    const etoiles = '⭐'.repeat(Math.round(moyenne));
-
-    moyenneEl.innerHTML = `
-        <div class="note-big">${moyenne}/5</div>
-        <div style="font-size:1.2rem;margin:5px 0;">${etoiles}</div>
-        <div class="avis-count">${avisList.length} avis client(s)</div>
-    `;
-
-    const derniers = avisList.slice(0, 5);
-    listEl.innerHTML = derniers.map(a => {
-        const date = a.date ? new Date(a.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '';
-        return `
-            <div class="avis-item">
-                <div class="avis-header">
-                    <span class="avis-nom">${escapeHTML(a.nom)}</span>
-                    <span class="avis-date">${date}</span>
-                </div>
-                <div class="avis-note">${'⭐'.repeat(a.note)}</div>
-                <p class="avis-commentaire">${escapeHTML(a.commentaire)}</p>
-            </div>
-        `;
-    }).join('');
-}
 
 // ============================================
 // CLUB FITNESS
@@ -533,16 +450,6 @@ function initialiserApplication() {
         }
         genererCreneaux();
         if (isAdminTerrain) renderAdmin();
-    });
-
-    database.ref('kbt_avis_globaux').orderByChild('date').limitToLast(50).on('value', (snapshot) => {
-        avisList = [];
-        const data = snapshot.val();
-        if (data) {
-            Object.keys(data).forEach(key => { avisList.push({ id: key, ...data[key] }); });
-            avisList.reverse();
-        }
-        renderAvis();
     });
 
     setInterval(nettoyerReservationsExpirees, 30000);
